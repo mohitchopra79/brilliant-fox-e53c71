@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter+Tight:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=18">
 <template id="__bundler_thumbnail">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <rect width="200" height="200" fill="#14213d"/>
@@ -88,12 +88,11 @@
 <section class="arc-hero" style="background-image:url('images/udaipur-lake-night.jpg'); padding:0;">
   <div class="container">
     <div>
-      <div class="arc-kicker">Journey Archive · Group Tour · Hosted by Mary Crave</div>
+      <div class="arc-kicker">Journey Archive · Group Tour</div>
       <h1>North India,<br/><em>as we lived it.</em></h1>
-      <p class="lede">Twelve nights from Delhi to Mumbai, 8 – 20 November 2026 — palaces, forts, a jungle safari, a sunset boat across Lake Pichola, and the Taj Mahal at dawn. The departure has come home; this page now belongs to the travellers who made it.</p>
+      <p class="lede">Twelve nights from Delhi to Mumbai, 8 – 20 November 2026. The departure has come home; this page now belongs to the travellers who made it.</p>
       <div class="arc-actions">
-        <a href="#library" class="btn btn-gold">The Photographs →</a>
-        <a href="#stories" class="btn btn-line">Traveller Stories</a>
+        <a href="#journey" class="btn btn-gold">Relive the Journey</a>
         <a href="tour-feb-2027.html" class="btn btn-line">Next Departure · Feb 2027</a>
       </div>
     </div>
@@ -112,41 +111,258 @@
   <div class="ledger" id="arcLedger">
     <div class="cell"><div class="k">Travelled</div><div class="v sm">8 – 20 Nov 2026</div></div>
     <div class="cell"><div class="k">Duration</div><div class="v sm">12 Nights / 13 Days</div></div>
-    <div class="cell"><div class="k">Route</div><div class="v sm">8 Cities · Delhi to Mumbai</div></div>
+    <div class="cell"><div class="k">Route</div><div class="v sm">Delhi to Mumbai</div></div>
     <div class="cell"><div class="k">Hosted By</div><div class="v sm">Mary Crave</div></div>
   </div>
   <nav class="arc-tabs" aria-label="On this page">
     <a href="#journey">The Journey</a>
-    <a href="#stories">Traveller Stories<span id="tabStories"></span></a>
-    <a href="#library">Photo Library<span id="tabPhotos"></span></a>
+    <a href="#route">The Route</a>
+    <a href="#itinerary">Day by Day</a>
+    <a href="#stories" id="tabStoriesLink" hidden>Traveller Stories<span id="tabStories"></span></a>
+    <a href="#library">Photographs<span id="tabPhotos"></span></a>
     <a href="#share">Share Yours</a>
-    <a href="#itinerary">The Itinerary</a>
   </nav>
 </div>
 
-<!-- HOST -->
-<section class="tight" id="journey">
+<!-- THE JOURNEY — opening statement and hosts -->
+<section id="journey" class="arc-sec">
   <div class="container">
-    <div class="split">
-      <div class="img-col" style="background-image:url('images/mary-crave.jpg'); background-size:cover; background-position:center 30%;"></div>
+    <div class="arc-intro">
+      <span class="eyebrow">The Journey</span>
+      <p>Palaces, forts, a jungle safari, a sunset boat across Lake Pichola — and the Taj Mahal at dawn.</p>
+      <div class="hr-gold"></div>
+    </div>
+    <div class="hosts">
+      <div class="portrait" role="img" aria-label="Mary Crave, tour host" style="background-image:url('images/mary-crave.jpg');"></div>
       <div>
         <span class="eyebrow">Hosted By</span>
-        <h2 style="margin-top:16px;">Mary Crave &amp; Narjee Singh</h2>
-        <div class="hr-gold"></div>
-        <p style="margin-bottom:16px; color:var(--ink-soft);">Mary Crave fell in love with India in early 2025 — its diversity, its colours, its culture. After years leading groups to Africa, she brought that same warm, considered hosting to a country she has come to call a second home.</p>
-        <p style="color:var(--ink-soft);">Our guide, Narendra "Narjee" Singh, knows India inside and out. Twenty years a guide, he weaves the typical tourist interests with everyday Indian life — and opens his heart, somewhere between Jaipur and Jodhpur, with the story of his arranged marriage.</p>
-        <div class="route-chips">
-          <span>Delhi</span><span class="arrow">→</span><span>Agra</span><span class="arrow">→</span><span>Jaipur</span><span class="arrow">→</span><span>Pushkar</span><span class="arrow">→</span><span>Jodhpur</span><span class="arrow">→</span><span>Ghanerao</span><span class="arrow">→</span><span>Udaipur</span><span class="arrow">→</span><span>Mumbai</span>
-        </div>
+        <h2>Mary Crave &amp; Narjee Singh</h2>
+        <p>Mary Crave fell in love with India in early 2025 — its diversity, its colours, its culture. After years leading groups to Africa, she brought that same warm, considered hosting to a country she has come to call a second home.</p>
+        <p>Our guide, Narendra "Narjee" Singh, knows India inside and out. Twenty years a guide, he weaves the typical tourist interests with everyday Indian life — and opens his heart, somewhere between Jaipur and Jodhpur, with the story of his arranged marriage.</p>
       </div>
     </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+<!-- THE ROUTE — stops and map -->
+<section id="route" class="arc-sec arc-tint">
+  <div class="container">
+    <div class="route-sec">
+      <div>
+        <span class="eyebrow">The Route</span>
+        <h2 class="arc-h2">Delhi to Mumbai, <em>stop by stop.</em></h2>
+        <div class="hr-gold" style="margin-left:0;"></div>
+        <p class="lede">From the Mughal capital to Bollywood's coast — by air-conditioned mini-coach, dawn flights, cycle rickshaw and metro train.</p>
+        <ol class="stops">
+          <li><b>Delhi</b><span>Empires, alleys, marigolds</span></li>
+          <li><b>Agra</b><span>The Taj at dawn</span></li>
+          <li><b>Jaipur</b><span>Forts, astronomers, and gemstones</span></li>
+          <li><b>Pushkar</b><span>Markets and the holy lake</span></li>
+          <li><b>Jodhpur</b><span>Mehrangarh and the blue alleys</span></li>
+          <li><b>Ghanerao</b><span>Jungle lodge &amp; village high tea</span></li>
+          <li><b>Udaipur</b><span>City Palace, miniatures, lake at sunset</span></li>
+          <li><b>Mumbai</b><span>Bombay by dawn — and home</span></li>
+        </ol>
+      </div>
+      <div>
+    <figure style="margin: 0;">
+      <div class="rmz-viewport" id="rmzViewport">
+        <img class="rmz-img" id="rmzImg" src="images/nov2026-route-map.jpg?v=1" alt="North India · Golden Triangle &amp; Rajasthan — tour route map from Delhi through Rajasthan to Mumbai" draggable="false" />
+        <div class="rmz-controls">
+          <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
+          <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
+        </div>
+        <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
+      </div>
+      <figcaption style="text-align:center; font-family: var(--caps); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta-deep); font-weight: 500; margin-top: 18px;">Delhi · Agra · Jaipur · Pushkar · Jodhpur · Ghanerao · Ranakpur · Udaipur · Mumbai</figcaption>
+    </figure>
+    <style>
+      .rmz-viewport{position:relative;overflow:hidden;border-radius:3px;box-shadow:0 36px 80px -40px rgba(20,33,61,0.45);background:#FBF8F0;touch-action:none;cursor:grab;}
+      .rmz-viewport.is-panning{cursor:grabbing;}
+      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
+      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
+      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
+      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
+      .rmz-reset{font-size:19px;}
+      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-family:var(--caps,system-ui);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
+      .rmz-hint.is-hidden{opacity:0;}
+    </style>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- TRAVELLER STORIES — filled from archive-nov-2026.js -->
-<section class="rv-band" id="stories">
+<!-- DAY BY DAY — the full itinerary, one row per day -->
+<section id="itinerary" class="arc-sec">
+  <div class="container">
+    <div class="tl-wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Day by Day</span>
+        <h2 class="arc-h2">Thirteen days, <em>as they unfolded.</em></h2>
+        <div class="hr-gold"></div>
+      </div>
+      <details class="tl-day" open>
+        <summary>
+          <span class="tl-n">01</span>
+          <span class="tl-date">Sun · 8 Nov</span>
+          <span class="tl-main"><span class="tl-place">Delhi</span><span class="tl-head">Arrival in the capital.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Traditional welcome at Delhi airport with fresh marigold flowers. Air-conditioned private transfer to our hotel.</p>
+          <p>At 6 PM, an informal meet-and-greet in the hotel lobby — drinks and dinner at our own pace.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">02</span>
+          <span class="tl-date">Mon · 9 Nov</span>
+          <span class="tl-main"><span class="tl-place">Old &amp; New Delhi</span><span class="tl-head">Empires, alleys, marigolds.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Narjee leads us through Rashtrapati Bhawan, the Parliament buildings, and India Gate — the Arc-de-Triumph for 70,000 Indian soldiers of the Great War. South to Qutub Minar, the tallest brick minaret in the world (1200 CE), then the Sikh Gurudwara Bangla Sahib and Shah Jahan's Jama Masjid.</p>
+          <p>Lunch at Khan Market. Then the lanes of Old Delhi — Meena Bazaar, the Jain Digambhara temple with its bird hospital, and Chandni Chowk. We hop on cycle rickshaws through the spice market, paper market and jewellers' alley, then ride the metro back to our hotel.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">03</span>
+          <span class="tl-date">Tue · 10 Nov</span>
+          <span class="tl-main"><span class="tl-place">Delhi → Agra · 220 km</span><span class="tl-head">Gandhi's last walk &amp; the Mughal capital.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Morning at Gandhi Smriti — the home where Mahatma Gandhi spent the last 144 days of his life. Then south on the new expressway to Agra.</p>
+          <p>After lunch and downtime, Agra Fort — Akbar's red sandstone capital from 1558. At sunset, Mehtaab Bagh on the far bank of the Yamuna for a slower, second view of the Taj.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">04</span>
+          <span class="tl-date">Wed · 11 Nov</span>
+          <span class="tl-main"><span class="tl-place">Agra → Jaipur · 250 km</span><span class="tl-head">The Taj at dawn. The Pink City by dusk.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>A guided dawn-view of the Taj Mahal — twenty-two years and twenty thousand labourers in the service of one love story. Back to the hotel for breakfast, then west to Jaipur.</p>
+          <p>Enroute we descend into Chand Baori — a 9th-century stepwell, 3,500 stairs cascading thirteen stories into the earth. Evening with a Jaipur family: a cooking demonstration and home-cooked dinner.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">05</span>
+          <span class="tl-date">Thu · 12 Nov</span>
+          <span class="tl-main"><span class="tl-place">Jaipur</span><span class="tl-head">Forts, astronomers, and gemstones.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Up early for Amer Fort by 4×4 open jeep — red sandstone and white marble overlooking Maotha Lake. Then the Anokhi Museum of textile with a hand-block-print workshop, and lunch.</p>
+          <p>An astrologer accompanies us to Jantar Mantar — Jai Singh's astronomical instruments from 1727, the largest such observatory in the world. Late afternoon: a renowned jeweller's shop, where the world's designers come to source.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">06</span>
+          <span class="tl-date">Fri · 13 Nov</span>
+          <span class="tl-main"><span class="tl-place">Jaipur → Pushkar · 150 km</span><span class="tl-head">Markets, women's gem factory, holy lake.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Morning prayers at Govind Dev Ji Temple, then a walk through Muhana Mandi's flower, vegetable and milk markets. A masala chai stop. Mid-morning, a women-only gemstone factory — rubies, emeralds, tourmalines, sapphires.</p>
+          <p>South to Pushkar. At sunset, the ghats of Pushkar Lake and the 14th-century Brahma Temple — the only existing temple to Lord Brahma.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">07</span>
+          <span class="tl-date">Sat · 14 Nov</span>
+          <span class="tl-main"><span class="tl-place">Pushkar → Jodhpur · 190 km</span><span class="tl-head">Village school, farm lunch, the Blue City.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Through the countryside to Jodhpur. We stop at a local village school to spend time with children and teachers, and at a working farm for lunch with wine and beer in a countryside resort.</p>
+          <p>Evening: the Clock Tower walk and Sadar Market in the old city. Dinner overlooks the floodlit Mehrangarh Fort.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">08</span>
+          <span class="tl-date">Sun · 15 Nov</span>
+          <span class="tl-main"><span class="tl-place">Jodhpur</span><span class="tl-head">Mehrangarh, blue alleys, a cursed palace.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Mehrangarh Fort, founded in 1459 — one of the largest forts in India. From its ramparts, a heritage walk into the indigo lanes of the Old City, with a local food-tasting stop.</p>
+          <p>Late afternoon: Umaid Bhawan Palace Museum, and the curious story of a curse, a famine, and the lavish palace built to give farmers work in the 1920s.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">09</span>
+          <span class="tl-date">Mon · 16 Nov</span>
+          <span class="tl-main"><span class="tl-place">Jodhpur → Ghanerao · 147 km</span><span class="tl-head">Jungle lodge &amp; village high tea.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Through shepherds' villages to Aloof Jungle Lodge at the edge of Kumbhalgarh National Park. Afternoon jeep safari for leopards, sloth bears, four-horn deer and Indian wolves.</p>
+          <p>High tea in a hill-tribe village — milking a goat, helping in the fields, a humble "Namaste". Dinner in the jungle with local folk music and dance.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">10</span>
+          <span class="tl-date">Tue · 17 Nov</span>
+          <span class="tl-main"><span class="tl-place">Ghanerao → Ranakpur → Udaipur · 120 km</span><span class="tl-head">Jain temples in the Aravalli glen.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>A stop at Sadri village to visit the Jain community, then on to the Ranakpur Jain temples — one of the five holy palaces of the sect, set in a quiet glen of the Aravalli hills.</p>
+          <p>Lunch in Ranakpur. Late afternoon, into Udaipur — the City of Lakes — for an orientation walk and dinner.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">11</span>
+          <span class="tl-date">Wed · 18 Nov</span>
+          <span class="tl-main"><span class="tl-place">Udaipur</span><span class="tl-head">City Palace, miniatures, lake at sunset.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>The City Palace — Maharana Udai Singh's commission, expanded by every successor without breaking the harmony of the design. Then a miniature-painting workshop. Lunch at Lily Court in modern-contemporary surroundings.</p>
+          <p>An exclusive boat ride on Lake Pichola at sunset, the Lake Palace floating on white marble. Dinner in town.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">12</span>
+          <span class="tl-date">Thu · 19 Nov</span>
+          <span class="tl-main"><span class="tl-place">Udaipur → Mumbai · by air</span><span class="tl-head">South to Bollywood.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Direct afternoon flight to Mumbai. Met on arrival, transferred to our hotel. Evening through the Colaba markets, past the Taj Mahal Palace hotel, with a stop at the famous Leopold Café.</p>
+        </div>
+      </details>
+      <details class="tl-day">
+        <summary>
+          <span class="tl-n">13</span>
+          <span class="tl-date">Fri · 20 Nov</span>
+          <span class="tl-main"><span class="tl-place">Mumbai · Departure</span><span class="tl-head">Bombay by Dawn — and home.</span></span>
+          <span class="tl-pm" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          <p>Pre-dawn drive into the working-class Mumbai that wakes the rest. Chhatrapati Shivaji Terminus, the newspaper and milk-distribution chaos, fresh pav at a bakery, and Sassoon Dock with the fisher-folk.</p>
+          <p>The Dabbawala route, Dhobi Ghat — the open-air laundry — and Victoria Terminus, the UNESCO-listed Italianate-Gothic-Mughal-Hindu hybrid railway station. Late evening transfer for flights home, with sweet memories of Incredible India.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- TRAVELLER STORIES — appears once the first approved review is in archive-nov-2026.js -->
+<section class="rv-band" id="stories" hidden>
   <div class="container">
     <div class="rv-head">
       <div>
@@ -156,40 +372,27 @@
       </div>
       <div class="rv-score" id="rvScore" hidden></div>
     </div>
-    <div id="rvBody">
-      <div class="arc-empty">
-        <div class="orn">✦ ✦ ✦</div>
-        <h3>The first stories are still being written.</h3>
-        <p>The group is only just home. Reviews appear here as travellers share them.</p>
-        <a href="https://client.app.travelpals.us" class="btn btn-gold">Travelled with us? Write yours →</a>
-      </div>
-    </div>
+    <div id="rvBody"></div>
   </div>
 </section>
 
-<!-- PHOTO LIBRARY — filled from archive-nov-2026.js -->
-<section id="library" style="padding:84px 0 76px;">
+<!-- PHOTOGRAPHS — scenes from the route until the group's own library opens -->
+<section id="library" class="arc-sec arc-ivory">
   <div class="container">
     <div class="lib-head">
       <div>
-        <span class="eyebrow">The Photo Library</span>
-        <h2 style="margin-top:16px; font-size:clamp(28px,3vw,44px);">One journey, through the group's eyes.</h2>
-        <p class="lede" style="margin-top:12px; max-width:60ch;">Photographs contributed by the travellers themselves. Filter by stop, open any frame to see it full-size, and find who took it.</p>
+        <span class="eyebrow" id="libEyebrow">In Pictures</span>
+        <h2 class="arc-h2" id="libTitle">Scenes from <em>the route.</em></h2>
+        <p class="lede" id="libLede" style="margin-top:12px; max-width:60ch;">A few scenes from along the way. The group's own photographs will join them here as they are shared.</p>
       </div>
-      <a href="#share" class="btn">Add Your Photographs →</a>
+      <a href="#share" class="btn-text">Add your photographs →</a>
     </div>
     <div id="libBody">
-      <div class="arc-empty">
-        <div class="orn">✦ ✦ ✦</div>
-        <h3>The library opens with the group's first photographs.</h3>
-        <p>Members of the November 2026 group can add theirs through the client portal. Until then, a few scenes from along the route.</p>
-        <a href="https://client.app.travelpals.us" class="btn">Sign in to add photographs →</a>
-      </div>
-      <div class="gallery" style="margin-top:14px;">
-        <div class="g tall" style="background-image:url('https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1600&q=80');"></div>
-        <div class="g" style="background-image:url('images/udaipur-lake-night.jpg');"></div>
-        <div class="g" style="background-image:url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80');"></div>
-        <div class="g wide" style="background-image:url('images/nagaur-cattle-fair.jpg');"></div>
+      <div class="gallery">
+        <div class="g tall" role="img" aria-label="The Taj Mahal, Agra" style="background-image:url('https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="g" role="img" aria-label="Victoria Terminus by night, Mumbai" style="background-image:url('images/mumbai-cstm-night.jpg');"></div>
+        <div class="g" role="img" aria-label="Rajasthan" style="background-image:url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="g wide" role="img" aria-label="The Gateway of India and the Taj Mahal Palace, Mumbai" style="background-image:url('images/mumbai-gateway-taj.jpg');"></div>
       </div>
     </div>
   </div>
@@ -205,12 +408,12 @@
 </div>
 
 <!-- SHARE YOUR MEMORIES — uploads happen in the client portal -->
-<section class="share" id="share">
+<section class="share arc-sec" id="share">
   <div class="container">
     <div class="share-grid">
       <div>
         <span class="eyebrow">For Members of This Group</span>
-        <h2 style="margin-top:16px; font-size:clamp(28px,3vw,42px);">Share your memories of the journey.</h2>
+        <h2 class="arc-h2">Share your memories <em>of the journey.</em></h2>
         <div class="hr-gold" style="margin-left:0;"></div>
         <p style="color:var(--ink-soft);">Travelled with us in November 2026? Add your photographs and a few words. They join this page for good — a keepsake for the group, and an honest picture for those considering the next departure.</p>
         <ol class="steps">
@@ -232,188 +435,6 @@
         <p class="fine">Trouble signing in? Write to <a href="mailto:tours@travelpals.us" style="color:var(--gold-soft);">tours@travelpals.us</a> and we'll help.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ROUTE -->
-<section class="bleed" style="background-image:url('https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=2400&q=80'); padding:0;">
-  <div class="container">
-    <span class="eyebrow">The Route We Took</span>
-    <h2 style="margin-top:16px; max-width:18ch;">Delhi · Agra · Jaipur · Pushkar · Jodhpur · Ghanerao · Udaipur · Mumbai</h2>
-    <p class="lede" style="margin-top:20px; max-width:60ch;">From the Mughal capital to Bollywood's coast — by air-conditioned mini-coach, dawn flights, cycle rickshaw and metro train.</p>
-  </div>
-</section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
-
-
-<!-- ROUTE MAP -->
-<section style="background: var(--linen-2); padding: 60px 0 64px;">
-  <div class="container" style="max-width: 880px; text-align: center;">
-    <span class="eyebrow">The Map</span>
-    <h2 style="margin-top: 14px; margin-bottom: 30px;">Trace the journey, stop by stop</h2>
-    <figure style="margin: 0;">
-      <div class="rmz-viewport" id="rmzViewport">
-        <img class="rmz-img" id="rmzImg" src="images/nov2026-route-map.jpg?v=1" alt="North India · Golden Triangle &amp; Rajasthan — tour route map from Delhi through Rajasthan to Mumbai" draggable="false" />
-        <div class="rmz-controls">
-          <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
-          <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
-          <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
-        </div>
-        <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
-      </div>
-      <figcaption style="font-family: var(--caps); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta-deep); font-weight: 500; margin-top: 18px;">Delhi · Agra · Jaipur · Pushkar · Jodhpur · Ghanerao · Ranakpur · Udaipur · Mumbai</figcaption>
-    </figure>
-    <style>
-      .rmz-viewport{position:relative;overflow:hidden;border-radius:3px;box-shadow:0 36px 80px -40px rgba(20,33,61,0.45);background:#FBF8F0;touch-action:none;cursor:grab;}
-      .rmz-viewport.is-panning{cursor:grabbing;}
-      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
-      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
-      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
-      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
-      .rmz-reset{font-size:19px;}
-      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-family:var(--caps,system-ui);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
-      .rmz-hint.is-hidden{opacity:0;}
-    </style>
-  </div>
-</section>
-
-
-<!-- ITINERARY — kept in full, folded away -->
-<section id="itinerary" style="padding:64px 0;">
-  <div class="container">
-    <details class="fold">
-      <summary><span class="t">The itinerary <em>— thirteen days, day by day</em></span><span class="pm">＋</span></summary>
-      <div class="fold-body">
-    <div class="day">
-      <div class="num"><strong>01</strong>Sun · 8 Nov</div>
-      <div>
-        <div class="place">Delhi</div>
-        <h3>Arrival in the capital.</h3>
-        <p>Traditional welcome at Delhi airport with fresh marigold flowers. Air-conditioned private transfer to our hotel.</p>
-        <p>At 6 PM, an informal meet-and-greet in the hotel lobby — drinks and dinner at our own pace.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>02</strong>Mon · 9 Nov</div>
-      <div>
-        <div class="place">Old &amp; New Delhi</div>
-        <h3>Empires, alleys, marigolds.</h3>
-        <p>Narjee leads us through Rashtrapati Bhawan, the Parliament buildings, and India Gate — the Arc-de-Triumph for 70,000 Indian soldiers of the Great War. South to Qutub Minar, the tallest brick minaret in the world (1200 CE), then the Sikh Gurudwara Bangla Sahib and Shah Jahan's Jama Masjid.</p>
-        <p>Lunch at Khan Market. Then the lanes of Old Delhi — Meena Bazaar, the Jain Digambhara temple with its bird hospital, and Chandni Chowk. We hop on cycle rickshaws through the spice market, paper market and jewellers' alley, then ride the metro back to our hotel.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>03</strong>Tue · 10 Nov</div>
-      <div>
-        <div class="place">Delhi → Agra · 220 km</div>
-        <h3>Gandhi's last walk &amp; the Mughal capital.</h3>
-        <p>Morning at Gandhi Smriti — the home where Mahatma Gandhi spent the last 144 days of his life. Then south on the new expressway to Agra.</p>
-        <p>After lunch and downtime, Agra Fort — Akbar's red sandstone capital from 1558. At sunset, Mehtaab Bagh on the far bank of the Yamuna for a slower, second view of the Taj.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>04</strong>Wed · 11 Nov</div>
-      <div>
-        <div class="place">Agra → Jaipur · 250 km</div>
-        <h3>The Taj at dawn. The Pink City by dusk.</h3>
-        <p>A guided dawn-view of the Taj Mahal — twenty-two years and twenty thousand labourers in the service of one love story. Back to the hotel for breakfast, then west to Jaipur.</p>
-        <p>Enroute we descend into Chand Baori — a 9th-century stepwell, 3,500 stairs cascading thirteen stories into the earth. Evening with a Jaipur family: a cooking demonstration and home-cooked dinner.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>05</strong>Thu · 12 Nov</div>
-      <div>
-        <div class="place">Jaipur</div>
-        <h3>Forts, astronomers, and gemstones.</h3>
-        <p>Up early for Amer Fort by 4×4 open jeep — red sandstone and white marble overlooking Maotha Lake. Then the Anokhi Museum of textile with a hand-block-print workshop, and lunch.</p>
-        <p>An astrologer accompanies us to Jantar Mantar — Jai Singh's astronomical instruments from 1727, the largest such observatory in the world. Late afternoon: a renowned jeweller's shop, where the world's designers come to source.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>06</strong>Fri · 13 Nov</div>
-      <div>
-        <div class="place">Jaipur → Pushkar · 150 km</div>
-        <h3>Markets, women's gem factory, holy lake.</h3>
-        <p>Morning prayers at Govind Dev Ji Temple, then a walk through Muhana Mandi's flower, vegetable and milk markets. A masala chai stop. Mid-morning, a women-only gemstone factory — rubies, emeralds, tourmalines, sapphires.</p>
-        <p>South to Pushkar. At sunset, the ghats of Pushkar Lake and the 14th-century Brahma Temple — the only existing temple to Lord Brahma.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>07</strong>Sat · 14 Nov</div>
-      <div>
-        <div class="place">Pushkar → Jodhpur · 190 km</div>
-        <h3>Village school, farm lunch, the Blue City.</h3>
-        <p>Through the countryside to Jodhpur. We stop at a local village school to spend time with children and teachers, and at a working farm for lunch with wine and beer in a countryside resort.</p>
-        <p>Evening: the Clock Tower walk and Sadar Market in the old city. Dinner overlooks the floodlit Mehrangarh Fort.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>08</strong>Sun · 15 Nov</div>
-      <div>
-        <div class="place">Jodhpur</div>
-        <h3>Mehrangarh, blue alleys, a cursed palace.</h3>
-        <p>Mehrangarh Fort, founded in 1459 — one of the largest forts in India. From its ramparts, a heritage walk into the indigo lanes of the Old City, with a local food-tasting stop.</p>
-        <p>Late afternoon: Umaid Bhawan Palace Museum, and the curious story of a curse, a famine, and the lavish palace built to give farmers work in the 1920s.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>09</strong>Mon · 16 Nov</div>
-      <div>
-        <div class="place">Jodhpur → Ghanerao · 147 km</div>
-        <h3>Jungle lodge &amp; village high tea.</h3>
-        <p>Through shepherds' villages to Aloof Jungle Lodge at the edge of Kumbhalgarh National Park. Afternoon jeep safari for leopards, sloth bears, four-horn deer and Indian wolves.</p>
-        <p>High tea in a hill-tribe village — milking a goat, helping in the fields, a humble "Namaste". Dinner in the jungle with local folk music and dance.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>10</strong>Tue · 17 Nov</div>
-      <div>
-        <div class="place">Ghanerao → Ranakpur → Udaipur · 120 km</div>
-        <h3>Jain temples in the Aravalli glen.</h3>
-        <p>A stop at Sadri village to visit the Jain community, then on to the Ranakpur Jain temples — one of the five holy palaces of the sect, set in a quiet glen of the Aravalli hills.</p>
-        <p>Lunch in Ranakpur. Late afternoon, into Udaipur — the City of Lakes — for an orientation walk and dinner.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>11</strong>Wed · 18 Nov</div>
-      <div>
-        <div class="place">Udaipur</div>
-        <h3>City Palace, miniatures, lake at sunset.</h3>
-        <p>The City Palace — Maharana Udai Singh's commission, expanded by every successor without breaking the harmony of the design. Then a miniature-painting workshop. Lunch at Lily Court in modern-contemporary surroundings.</p>
-        <p>An exclusive boat ride on Lake Pichola at sunset, the Lake Palace floating on white marble. Dinner in town.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>12</strong>Thu · 19 Nov</div>
-      <div>
-        <div class="place">Udaipur → Mumbai · by air</div>
-        <h3>South to Bollywood.</h3>
-        <p>Direct afternoon flight to Mumbai. Met on arrival, transferred to our hotel. Evening through the Colaba markets, past the Taj Mahal Palace hotel, with a stop at the famous Leopold Café.</p>
-      </div>
-    </div>
-
-    <div class="day">
-      <div class="num"><strong>13</strong>Fri · 20 Nov</div>
-      <div>
-        <div class="place">Mumbai · Departure</div>
-        <h3>Bombay by Dawn — and home.</h3>
-        <p>Pre-dawn drive into the working-class Mumbai that wakes the rest. Chhatrapati Shivaji Terminus, the newspaper and milk-distribution chaos, fresh pav at a bakery, and Sassoon Dock with the fisher-folk.</p>
-        <p>The Dabbawala route, Dhobi Ghat — the open-air laundry — and Victoria Terminus, the UNESCO-listed Italianate-Gothic-Mughal-Hindu hybrid railway station. Late evening transfer for flights home, with sweet memories of Incredible India.</p>
-      </div>
-    </div>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -537,6 +558,6 @@
 })();
 </script>
 <script src="archive-nov-2026.js?v=1"></script>
-<script src="archive.js?v=1"></script>
+<script src="archive.js?v=2"></script>
 </body>
 </html>

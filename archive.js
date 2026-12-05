@@ -71,6 +71,10 @@
   if (photos.length && document.getElementById('libBody') && lb) {
     var body = document.getElementById('libBody');
     body.textContent = '';
+    var T = function (id, html) { var n = document.getElementById(id); if (n) n.innerHTML = html; };
+    T('libEyebrow', 'The Photo Library');
+    T('libTitle', 'One journey, <em>through the group\u2019s eyes.</em>');
+    T('libLede', 'Photographs contributed by the travellers themselves. Filter by stop, open any frame to see it full-size, and find who took it.');
     chips = el('div', 'chips'); grid = el('div', 'masonry');
     var foot = el('div', 'lib-foot'); shown = el('span');
     foot.appendChild(shown);
@@ -115,6 +119,8 @@
   /* ---------- Traveller stories ---------- */
   if (reviews.length && document.getElementById('rvBody')) {
     var rb = document.getElementById('rvBody'); rb.textContent = '';
+    var band = document.getElementById('stories'); if (band) band.hidden = false;
+    var tabLink = document.getElementById('tabStoriesLink'); if (tabLink) tabLink.hidden = false;
     var rated = reviews.filter(function (r) { return +r.rating > 0; });
     var avg = rated.length ? rated.reduce(function (t, r) { return t + (+r.rating); }, 0) / rated.length : 0;
     var avgTxt = avg.toFixed(1);
