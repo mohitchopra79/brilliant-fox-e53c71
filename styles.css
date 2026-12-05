@@ -1150,3 +1150,35 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 @media (max-width: 1000px) { .voices-grid.scroll .voice { flex-basis: calc((100% - 26px) / 2); } }
 @media (max-width: 640px) { .voices-grid.scroll { gap: 16px; } .voices-grid.scroll .voice { flex-basis: 86%; padding: 34px 24px 28px; } }
 @media (prefers-reduced-motion: reduce) { .voices-grid.scroll { scroll-behavior: auto; } }
+
+/* ---------- Polish pass ---------- */
+.btn { justify-content: center; text-align: center; }
+.sec-head h1 { margin-bottom: 16px; }
+.bleed .eyebrow { color: var(--gold-soft); }
+.bleed .btn-ghost { background: rgba(20,33,61,0.25); color: var(--linen); border-color: rgba(244,240,230,0.6); }
+.bleed .btn-ghost:hover { background: var(--linen); color: var(--ink); border-color: var(--linen); }
+/* Contact form: the optional extras are labels too, but should read as text */
+.field label.ext-row { display: flex; font-family: inherit; font-size: inherit; letter-spacing: 0; text-transform: none; color: inherit; margin-bottom: 0; font-weight: 400; }
+.field .ext-row-nights { text-transform: uppercase; }
+/* Pure Awakening: its inline desktop grids stack on tablets and phones */
+@media (max-width: 900px) {
+  .pa-page [style*="grid-template-columns"] { grid-template-columns: 1fr !important; grid-template-rows: none !important; gap: 30px !important; }
+  .pa-page [style*="grid-template-columns:repeat(4"] { grid-template-columns: 1fr 1fr !important; }
+  .pa-page [style*="grid-column"] { grid-column: auto !important; grid-row: auto !important; }
+  .pa-page [style*="grid-column"] > div:first-child { flex: none !important; height: 64vw; max-height: 460px; }
+  .pa-page [style*="48px"] { padding-left: 22px !important; padding-right: 22px !important; }
+  .pa-page > section[style*="padding:120px 0"] { padding-top: 72px !important; padding-bottom: 72px !important; }
+  .pa-page > section[style*="padding:112px 0"] { padding-top: 72px !important; }
+}
+/* Two-up card rows written inline (tours, private journeys) stack on phones */
+@media (max-width: 760px) {
+  [style*="grid-template-columns: repeat(2, 1fr)"], [style*="grid-template-columns:repeat(2, 1fr)"] { grid-template-columns: 1fr !important; gap: 28px !important; }
+}
+@media (max-width: 640px) {
+  .portrait-frame { max-width: 290px !important; margin-left: auto !important; margin-right: auto !important; }
+  .mary-portrait { width: min(78vw, 300px) !important; height: min(78vw, 300px) !important; margin-left: auto !important; margin-right: auto !important; }
+  .price-card .price-row { flex-wrap: wrap; gap: 6px 14px; }
+  .price-card .big { font-size: 34px; }
+}
+/* Dark price card: a note styled inline in ink would vanish */
+.price-card p[style*="--ink-soft"] { color: rgba(244,240,230,0.8) !important; }
