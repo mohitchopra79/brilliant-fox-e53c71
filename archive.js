@@ -1,5 +1,7 @@
 /* Journey archive renderer — shared by every completed-tour page.
-   Reads window.TP_ARCHIVE (see archive-<tour>.js) and fills the Traveller
+   Reads window.TP_ARCHIVE — the tour's own archive-<tour>.js, plus the live
+   feed of approved guest memories from the client portal, loaded by a
+   <script> tag just before this file — and fills the Traveller
    Stories band, the Photo Library and the counts. With no data it leaves the
    page's built-in "opening soon" state untouched. All traveller text is
    inserted as text, never as HTML. */
@@ -15,7 +17,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function bg(node, src) { node.style.backgroundImage = 'url("' + encodeURI(src).replace(/"/g, '%22') + '")'; }
+  /* Photograph addresses arrive ready to use (the portal's are signed links), so they are
+     quoted for CSS rather than re-encoded. */
+  function bg(node, src) { node.style.backgroundImage = 'url("' + String(src).replace(/[\\"\n\r]/g, function (c) { return encodeURIComponent(c); }) + '")'; }
   function stars(n) {
     n = Math.max(0, Math.min(5, Math.round(n)));
     var s = el('div', 'stars');
@@ -74,7 +78,9 @@
     var T = function (id, html) { var n = document.getElementById(id); if (n) n.innerHTML = html; };
     T('libEyebrow', 'The Photo Library');
     T('libTitle', 'One journey, <em>through the group\u2019s eyes.</em>');
-    T('libLede', 'Photographs contributed by the travellers themselves. Filter by stop, open any frame to see it full-size, and find who took it.');
+    T('libLede', photos.some(function (p) { return p.stop; })
+      ? 'Photographs contributed by the travellers themselves. Filter by stop, open any frame to see it full-size, and find who took it.'
+      : 'Photographs contributed by the travellers themselves. Open any frame to see it full-size, and find who took it.');
     chips = el('div', 'chips'); grid = el('div', 'masonry');
     var foot = el('div', 'lib-foot'); shown = el('span');
     foot.appendChild(shown);
