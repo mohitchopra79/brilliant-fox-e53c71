@@ -998,3 +998,4 @@ footer.site-footer a:hover { color: var(--terracotta); }
   .tl-body { padding:0 4px 24px 58px; }
   #library .gallery { grid-auto-rows:180px; }
 }
+.past-card .cnt:empty, .past-card .cnt[hidden] { display:none; }
