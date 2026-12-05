@@ -57,8 +57,13 @@
     var nav = el('div', 'voices-nav'), prev = el('button', '', '←'), next = el('button', '', '→'), count = el('span', 'voices-count');
     prev.type = next.type = 'button';
     prev.setAttribute('aria-label', 'Previous reviews'); next.setAttribute('aria-label', 'More reviews');
-    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
-    grid.parentNode.insertBefore(nav, grid.nextSibling);
+    /* Arrows sit on either side of the row; the counter stays beneath it. */
+    var wrap = el('div', 'voices-wrap');
+    grid.parentNode.insertBefore(wrap, grid);
+    wrap.appendChild(prev); wrap.appendChild(grid); wrap.appendChild(next);
+    prev.className = 'voices-arrow va-prev'; next.className = 'voices-arrow va-next';
+    nav.appendChild(count);
+    wrap.parentNode.insertBefore(nav, wrap.nextSibling);
     function step() { var c = grid.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : grid.clientWidth; }
     function atEnd() { return grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4; }
     function show() {
