@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>DRAFT · North India · November 2026 — Journey Archive — Travel Pals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter+Tight:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+  /* ============ ARCHIVE PAGE — draft styles (move into styles.css once approved) ============ */
+  .draft-bar { background:#1B1509; color:var(--gold-soft); font-family:var(--caps); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; text-align:center; padding:10px 20px; }
+  .draft-bar strong { color:#fff; font-weight:600; }
+
+  /* ---- Hero ---- */
+  .arc-hero { position:relative; min-height:78vh; display:flex; align-items:flex-end; background-size:cover; background-position:center; color:var(--linen); }
+  .arc-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,20,40,0.45) 0%, rgba(13,20,40,0.35) 40%, rgba(13,20,40,0.93) 100%); }
+  .arc-hero .container { position:relative; z-index:2; width:100%; padding-top:120px; padding-bottom:84px; display:grid; grid-template-columns:1fr auto; gap:48px; align-items:end; }
+  .arc-kicker { font-family:var(--caps); font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold-soft); display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .arc-kicker::before { content:""; width:44px; height:1px; background:var(--gold-soft); }
+  .arc-hero h1 { color:var(--linen); margin-top:22px; font-size:clamp(40px, 5.6vw, 78px); max-width:13ch; }
+  .arc-hero h1 em { font-family:var(--serif); font-style:italic; font-weight:400; color:var(--gold-soft); }
+  .arc-hero .lede { color:rgba(251,247,238,0.88); margin-top:22px; max-width:56ch; }
+  .arc-actions { margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-gold { background:var(--gold); border-color:var(--gold); color:#14213D; }
+  .btn-gold:hover { background:var(--gold-soft); border-color:var(--gold-soft); color:#14213D; }
+  .btn-line { background:transparent; border-color:rgba(244,240,230,0.55); color:var(--linen); }
+  .btn-line:hover { background:var(--linen); border-color:var(--linen); color:var(--ink); }
+
+  /* the "Journey Completed" seal */
+  .seal { width:168px; height:168px; border-radius:50%; border:1px solid var(--gold-soft); display:grid; place-items:center; text-align:center; position:relative; transform:rotate(-8deg); background:rgba(13,20,40,0.35); backdrop-filter:blur(3px); }
+  .seal::before { content:""; position:absolute; inset:8px; border-radius:50%; border:1px dashed rgba(216,194,138,0.6); }
+  .seal .s-top, .seal .s-bot { font-family:var(--caps); font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-soft); }
+  .seal .s-mid { font-family:var(--display); font-style:italic; font-size:27px; line-height:1.05; color:var(--linen); margin:8px 0; }
+  .seal .s-star { color:var(--gold-soft); font-size:10px; letter-spacing:6px; margin-bottom:6px; }
+
+  /* ---- Ledger (stats) ---- */
+  .ledger { background:var(--paper); border:1px solid rgba(184,146,74,0.45); box-shadow:0 30px 70px -40px rgba(20,33,61,0.45); margin:-44px 0 0; position:relative; z-index:3; display:grid; grid-template-columns:repeat(5,1fr); }
+  .ledger .cell { padding:26px 22px; text-align:center; border-right:1px solid rgba(20,33,61,0.1); }
+  .ledger .cell:last-child { border-right:0; }
+  .ledger .k { font-family:var(--caps); font-size:9.5px; letter-spacing:0.24em; text-transform:uppercase; color:var(--muted); }
+  .ledger .v { font-family:var(--display); font-size:30px; color:var(--ink); line-height:1.1; margin-top:8px; }
+  .ledger .v small { font-size:14px; color:var(--gold); font-style:italic; }
+  .stars { color:var(--gold); letter-spacing:3px; font-size:13px; }
+
+  /* ---- In-page tabs ---- */
+  .arc-tabs { display:flex; justify-content:center; gap:34px; flex-wrap:wrap; padding:34px 0 6px; }
+  .arc-tabs a { font-family:var(--caps); font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); padding-bottom:8px; border-bottom:1px solid transparent; transition:.2s; }
+  .arc-tabs a:hover { color:var(--terracotta-deep); border-color:var(--gold); }
+  .arc-tabs a span { color:var(--gold); font-family:var(--display); font-style:italic; letter-spacing:0; text-transform:none; font-size:14px; margin-left:6px; }
+
+  /* ---- Host's closing letter ---- */
+  .letter { display:grid; grid-template-columns:300px 1fr; gap:56px; align-items:center; }
+  .letter .portrait { aspect-ratio:3/4; background-size:cover; background-position:center 25%; border:1px solid rgba(184,146,74,0.5); outline:1px solid rgba(184,146,74,0.5); outline-offset:8px; }
+  .letter blockquote { font-family:var(--display); font-style:italic; font-size:clamp(20px,2vw,28px); line-height:1.4; color:var(--ink); font-weight:300; }
+  .letter .sig { margin-top:22px; font-family:var(--serif); font-style:italic; font-size:24px; color:var(--terracotta-deep); }
+  .letter .sig small { display:block; font-family:var(--caps); font-style:normal; font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+  .route-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .route-chips span { font-family:var(--caps); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; border:1px solid rgba(20,33,61,0.25); padding:6px 12px; color:var(--ink-soft); }
+  .route-chips span.arrow { border:0; padding:6px 0; color:var(--gold); }
+
+  /* ---- Reviews ---- */
+  .rv-band { background:var(--ink); color:var(--linen); padding:84px 0 88px; position:relative; overflow:hidden; }
+  .rv-band::before { content:""; position:absolute; left:0; right:0; top:0; height:1px; background:var(--gold-line); }
+  .rv-band .eyebrow { color:var(--gold-soft); }
+  .rv-band h2 { color:var(--linen); }
+  .rv-head { display:grid; grid-template-columns:1fr auto; gap:40px; align-items:end; margin-bottom:44px; }
+  .rv-score { text-align:right; }
+  .rv-score .big { font-family:var(--display); font-size:64px; line-height:1; color:var(--gold-soft); }
+  .rv-score .big small { font-size:20px; color:rgba(244,240,230,0.55); }
+  .rv-score .meta { font-family:var(--caps); font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(244,240,230,0.6); margin-top:8px; }
+  .rv-feature { display:grid; grid-template-columns:1.05fr 1fr; gap:0; border:1px solid rgba(216,194,138,0.35); margin-bottom:22px; }
+  .rv-feature .pic { background-size:cover; background-position:center; min-height:380px; }
+  .rv-feature .txt { padding:48px 48px 44px; display:flex; flex-direction:column; justify-content:center; }
+  .rv-feature .mark { font-family:var(--display); font-size:90px; line-height:0.6; color:var(--gold); height:40px; }
+  .rv-feature p.q { font-family:var(--display); font-style:italic; font-weight:300; font-size:clamp(20px,1.9vw,27px); line-height:1.42; color:var(--linen); }
+  .rv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .rv-card { background:rgba(244,240,230,0.04); border:1px solid rgba(244,240,230,0.14); padding:30px 28px 26px; display:flex; flex-direction:column; transition:border-color .25s, transform .25s; }
+  .rv-card:hover { border-color:rgba(216,194,138,0.6); transform:translateY(-3px); }
+  .rv-card h4 { font-family:var(--display); font-size:19px; color:var(--linen); margin:12px 0 10px; font-weight:400; }
+  .rv-card p { font-size:14.5px; line-height:1.7; color:rgba(244,240,230,0.78); }
+  .rv-thumbs { display:flex; gap:6px; margin-top:16px; }
+  .rv-thumbs i { width:54px; height:54px; background-size:cover; background-position:center; display:block; border:1px solid rgba(244,240,230,0.2); cursor:pointer; }
+  .rv-thumbs i.more { display:grid; place-items:center; font-style:normal; font-family:var(--caps); font-size:11px; color:var(--gold-soft); }
+  .rv-who { display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:22px; }
+  .rv-feature .rv-who { margin-top:28px; padding-top:0; }
+  .rv-who .av { width:40px; height:40px; border-radius:50%; border:1px solid var(--gold-soft); display:grid; place-items:center; font-family:var(--display); font-style:italic; color:var(--gold-soft); font-size:17px; flex:none; }
+  .rv-who .n { font-family:var(--display); font-size:16px; color:var(--linen); line-height:1.2; }
+  .rv-who .w { font-family:var(--caps); font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(244,240,230,0.55); margin-top:3px; }
+  .verified { color:var(--gold-soft); }
+  .sample-tag { align-self:flex-start; font-family:var(--caps); font-size:8.5px; letter-spacing:0.22em; text-transform:uppercase; color:#1B1509; background:var(--gold-soft); padding:3px 8px; margin-bottom:12px; }
+  .rv-more { text-align:center; margin-top:36px; }
+
+  /* ---- Photo library ---- */
+  .lib-head { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:end; margin-bottom:26px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
+  .chip { font-family:var(--caps); font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; padding:9px 16px; border:1px solid rgba(20,33,61,0.25); background:transparent; color:var(--ink-soft); cursor:pointer; transition:.2s; }
+  .chip:hover { border-color:var(--gold); color:var(--ink); }
+  .chip.on { background:var(--ink); border-color:var(--ink); color:var(--gold-soft); }
+  .chip b { font-family:var(--display); font-style:italic; font-weight:400; letter-spacing:0; text-transform:none; margin-left:6px; opacity:0.75; }
+  .masonry { columns:4; column-gap:14px; }
+  .masonry figure { break-inside:avoid; margin:0 0 14px; position:relative; overflow:hidden; cursor:zoom-in; background:var(--ivory-2); }
+  .masonry figure.hide { display:none; }
+  .masonry img { width:100%; height:auto; display:block; transition:transform .7s ease; }
+  .masonry figure:hover img { transform:scale(1.05); }
+  .masonry figcaption { position:absolute; left:0; right:0; bottom:0; padding:40px 14px 12px; background:linear-gradient(180deg, rgba(13,20,40,0) 0%, rgba(13,20,40,0.85) 100%); color:var(--linen); opacity:0; transform:translateY(6px); transition:.3s; }
+  .masonry figure:hover figcaption, .masonry figure:focus figcaption { opacity:1; transform:none; }
+  .masonry figcaption .c { font-family:var(--display); font-style:italic; font-size:15px; line-height:1.25; }
+  .masonry figcaption .by { font-family:var(--caps); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-soft); margin-top:4px; }
+  .lib-foot { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-top:22px; padding-top:22px; border-top:1px solid rgba(20,33,61,0.14); font-size:13px; color:var(--muted); }
+
+  /* Lightbox */
+  .lb { position:fixed; inset:0; z-index:500; background:rgba(9,13,26,0.96); display:none; align-items:center; justify-content:center; flex-direction:column; padding:56px 76px 30px; }
+  .lb.open { display:flex; }
+  .lb img { max-width:100%; max-height:calc(100vh - 170px); object-fit:contain; border:1px solid rgba(216,194,138,0.4); }
+  .lb .cap { text-align:center; margin-top:18px; color:var(--linen); }
+  .lb .cap .c { font-family:var(--display); font-style:italic; font-size:20px; }
+  .lb .cap .by { font-family:var(--caps); font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-soft); margin-top:6px; }
+  .lb button { position:absolute; background:none; border:1px solid rgba(216,194,138,0.5); color:var(--gold-soft); width:46px; height:46px; border-radius:50%; font-size:18px; cursor:pointer; transition:.2s; }
+  .lb button:hover { background:var(--gold); color:#14213D; }
+  .lb .x { top:22px; right:24px; } .lb .p { left:18px; top:50%; } .lb .n { right:18px; top:50%; }
+  .lb .count { position:absolute; top:34px; left:28px; font-family:var(--caps); font-size:10px; letter-spacing:0.24em; color:rgba(244,240,230,0.6); }
+
+  /* ---- Share your memories ---- */
+  .share { background:var(--ivory); padding:84px 0; }
+  .share-grid { display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:start; }
+  .steps { list-style:none; margin-top:30px; }
+  .steps li { display:grid; grid-template-columns:46px 1fr; gap:16px; padding:18px 0; border-top:1px solid rgba(20,33,61,0.14); }
+  .steps li:last-child { border-bottom:1px solid rgba(20,33,61,0.14); }
+  .steps .i { font-family:var(--display); font-style:italic; font-size:30px; color:var(--gold); line-height:1; }
+  .steps b { font-family:var(--display); font-weight:500; font-size:17px; display:block; margin-bottom:3px; }
+  .steps span { font-size:14px; color:var(--ink-soft); }
+  .share-card { background:var(--paper); border:1px solid rgba(184,146,74,0.45); padding:42px 42px 38px; box-shadow:0 36px 80px -46px rgba(20,33,61,0.5); position:relative; }
+  .share-card::before { content:""; position:absolute; inset:7px; border:1px solid rgba(184,146,74,0.22); pointer-events:none; }
+  .share-card h3 { font-size:24px; font-weight:400; }
+  .fgrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:24px; }
+  .f { display:flex; flex-direction:column; gap:7px; position:relative; }
+  .f.full { grid-column:1/-1; }
+  .f label, .f .lab { font-family:var(--caps); font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); }
+  .f input[type=text], .f input[type=email], .f textarea, .f select { font:inherit; font-size:15px; color:var(--ink); background:transparent; border:0; border-bottom:1px solid rgba(20,33,61,0.35); padding:8px 0 10px; outline:none; border-radius:0; width:100%; }
+  .f textarea { min-height:104px; resize:vertical; line-height:1.6; }
+  .f input:focus, .f textarea:focus, .f select:focus { border-color:var(--gold); box-shadow:0 1px 0 var(--gold); }
+  .rate { display:flex; flex-direction:row-reverse; justify-content:flex-end; gap:6px; }
+  .rate input { position:absolute; opacity:0; pointer-events:none; }
+  .rate label { font-size:28px; letter-spacing:0; color:rgba(20,33,61,0.2); cursor:pointer; transition:color .15s; line-height:1; }
+  .rate label:hover, .rate label:hover ~ label, .rate input:checked ~ label { color:var(--gold); }
+  .drop { border:1px dashed rgba(184,146,74,0.9); background:rgba(184,146,74,0.06); padding:30px 20px; text-align:center; cursor:pointer; transition:.2s; }
+  .drop:hover, .drop.over { background:rgba(184,146,74,0.14); }
+  label.drop { letter-spacing:0; text-transform:none; }
+  .drop .t { font-family:var(--display); font-style:italic; font-size:19px; color:var(--ink); }
+  .drop .s { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  .previews { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-top:12px; }
+  .previews:empty { display:none; }
+  .previews div { aspect-ratio:1; background-size:cover; background-position:center; position:relative; border:1px solid rgba(20,33,61,0.15); }
+  .previews button { position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; border:0; background:rgba(13,20,40,0.8); color:#fff; font-size:11px; line-height:1; cursor:pointer; }
+  .consent { display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--ink-soft); line-height:1.55; }
+  .consent input { margin-top:4px; accent-color:var(--gold); }
+  .share-card .btn { margin-top:26px; }
+  .share-note { font-size:12.5px; color:var(--muted); margin-top:14px; }
+  .thanks { display:none; text-align:center; padding:36px 10px; }
+  .thanks .orn { color:var(--gold); letter-spacing:10px; font-size:13px; }
+  .thanks h3 { font-size:30px; font-style:italic; margin:14px 0 12px; }
+  .thanks p { color:var(--ink-soft); max-width:42ch; margin:0 auto; }
+  .share-card.sent form { display:none; } .share-card.sent .thanks { display:block; }
+
+  /* ---- Itinerary, folded away ---- */
+  .fold { border-top:1px solid rgba(20,33,61,0.18); border-bottom:1px solid rgba(20,33,61,0.18); }
+  .fold summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:28px 4px; }
+  .fold summary::-webkit-details-marker { display:none; }
+  .fold summary .t { font-family:var(--display); font-size:clamp(22px,2vw,30px); }
+  .fold summary .t em { font-family:var(--serif); color:var(--muted); }
+  .fold summary .pm { width:40px; height:40px; border-radius:50%; border:1px solid var(--ink); display:grid; place-items:center; flex:none; transition:.25s; }
+  .fold[open] summary .pm { transform:rotate(45deg); background:var(--ink); color:var(--linen); }
+  .fold .days { display:grid; grid-template-columns:repeat(2,1fr); gap:0 48px; padding:4px 4px 30px; }
+  .fold .d { display:grid; grid-template-columns:44px 1fr; gap:14px; padding:14px 0; border-top:1px solid rgba(20,33,61,0.1); }
+  .fold .d i { font-family:var(--display); font-size:20px; color:var(--gold); }
+  .fold .d b { font-family:var(--display); font-weight:500; font-size:16px; display:block; }
+  .fold .d span { font-size:13.5px; color:var(--ink-soft); }
+
+  /* ---- Next journeys ---- */
+  .next { background:var(--ink); color:var(--linen); text-align:center; padding:84px 0; position:relative; }
+  .next::before { content:""; position:absolute; left:0; right:0; top:0; height:1px; background:var(--gold-line); }
+  .next .eyebrow { color:var(--gold-soft); } .next h2 { color:var(--linen); font-size:clamp(28px,3.2vw,46px); margin:16px auto 14px; max-width:20ch; }
+  .next h2 em { font-family:var(--serif); color:var(--gold-soft); }
+  .next p { color:rgba(244,240,230,0.75); max-width:54ch; margin:0 auto 30px; }
+
+  /* ---- Part two: how it appears on tours.html ---- */
+  .spec-band { background:var(--linen-2); padding:76px 0 88px; border-top:6px double rgba(184,146,74,0.6); }
+  .spec-note { font-family:var(--caps); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--terracotta-deep); border:1px dashed var(--terracotta-deep); display:inline-block; padding:7px 14px; margin-bottom:22px; }
+  .past-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:38px; }
+  .past-card { background:var(--paper); border:1px solid rgba(184,146,74,0.4); display:flex; flex-direction:column; transition:transform .3s, box-shadow .3s; }
+  .past-card:hover { transform:translateY(-4px); box-shadow:0 30px 60px -34px rgba(20,33,61,0.45); }
+  .past-card .ph { aspect-ratio:4/3; position:relative; overflow:hidden; display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:3px; background:var(--paper); }
+  .past-card .ph i { background-size:cover; background-position:center; display:block; filter:sepia(0.18) saturate(0.95); transition:filter .4s; }
+  .past-card:hover .ph i { filter:none; }
+  .past-card .ph i:first-child { grid-row:span 2; }
+  .past-card .ribbon { position:absolute; top:16px; left:0; background:var(--ink); color:var(--gold-soft); font-family:var(--caps); font-size:9.5px; letter-spacing:0.24em; text-transform:uppercase; padding:7px 14px 7px 16px; }
+  .past-card .cnt { position:absolute; right:10px; bottom:10px; background:rgba(13,20,40,0.82); color:var(--linen); font-family:var(--caps); font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase; padding:6px 10px; }
+  .past-card .bd { padding:26px 26px 28px; display:flex; flex-direction:column; flex:1; }
+  .past-card .dt { font-family:var(--caps); font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--terracotta-deep); }
+  .past-card h3 { font-size:24px; font-weight:400; margin:10px 0 6px; }
+  .past-card .rt { font-family:var(--display); font-style:italic; font-size:14.5px; color:var(--muted); }
+  .past-card .pq { font-family:var(--display); font-style:italic; font-size:16px; line-height:1.5; color:var(--ink-soft); border-left:2px solid var(--gold); padding-left:14px; margin:18px 0 20px; }
+  .past-card .ft { margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:16px; border-top:1px solid rgba(20,33,61,0.12); }
+  .past-card .ft small { font-size:12px; color:var(--muted); margin-left:6px; }
+  .past-card.ghost { border-style:dashed; background:transparent; align-items:center; justify-content:center; text-align:center; padding:40px 30px; color:var(--muted); min-height:320px; }
+  .past-card.ghost b { font-family:var(--display); font-style:italic; font-weight:400; font-size:20px; color:var(--ink-soft); display:block; margin-bottom:8px; }
+
+  @media (max-width: 1000px) {
+    .arc-hero .container { grid-template-columns:1fr; } .seal { width:132px; height:132px; order:-1; } .seal .s-mid { font-size:21px; }
+    .ledger { grid-template-columns:repeat(2,1fr); } .ledger .cell { border-bottom:1px solid rgba(20,33,61,0.1); } .ledger .cell:last-child { grid-column:1/-1; }
+    .letter, .rv-feature, .share-grid, .rv-head, .lib-head { grid-template-columns:1fr; } .letter .portrait { max-width:240px; }
+    .rv-score { text-align:left; } .rv-grid, .past-grid { grid-template-columns:1fr; } .rv-feature .pic { min-height:240px; } .rv-feature .txt { padding:32px 26px; }
+    .masonry { columns:2; } .fold .days, .fgrid { grid-template-columns:1fr; } .share-card { padding:30px 24px; } .previews { grid-template-columns:repeat(4,1fr); }
+    .lb { padding:60px 14px 24px; } .lb .p, .lb .n { top:auto; bottom:20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="draft-bar"><strong>Design draft</strong> · Reviews, names, counts and traveller photos below are placeholders to show the layout — not real guest content</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div>
+      <div>
+        <div class="brand-name">Travel Pals</div>
+        <span class="brand-tag">Curated Journeys</span>
+      </div>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="tours.html" class="active">Group Tours</a><ul class="nav-dropdown-menu"><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027</a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027</a></li><li><a href="golden-triangle.html">Golden Triangle with Extensions</a></li><li><a href="exotic-luxury.html">Exotic Luxury</a></li><li><a href="#past-journeys" style="color:var(--terracotta-deep);">Past Journeys · Archive</a></li><li><a href="tours.html">All group tours →</a></li></ul></li>
+      <li><a href="private.html">Private Journeys</a></li>
+      <li><a href="pure-awakening.html">Pure Awakening</a></li>
+      <li><a href="wildlife.html">Wildlife</a></li>
+      <li><a href="india.html">About India</a></li>
+      <li><a href="guides.html">Travel Tips</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="arc-hero" style="background-image:url('images/udaipur-lake-night.jpg'); padding:0;">
+  <div class="container">
+    <div>
+      <div class="arc-kicker">Journey Archive · Group Tour · Hosted by Mary Crave</div>
+      <h1>North India,<br/><em>as we lived it.</em></h1>
+      <p class="lede">Twelve nights from Delhi to Mumbai, 8 – 20 November 2026. The departure has come home — what remains are the photographs, the stories, and fourteen people who now call each other friends.</p>
+      <div class="arc-actions">
+        <a href="#library" class="btn btn-gold">View the Photographs →</a>
+        <a href="#reviews" class="btn btn-line">Read Traveller Stories</a>
+        <a href="tour-feb-2027.html" class="btn btn-line">Next Departure · Feb 2027</a>
+      </div>
+    </div>
+    <div class="seal" aria-label="Journey completed, November 2026">
+      <div>
+        <div class="s-star">✦ ✦ ✦</div>
+        <div class="s-top">Travel Pals</div>
+        <div class="s-mid">Journey<br/>Completed</div>
+        <div class="s-bot">Nov · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ledger">
+    <div class="cell"><div class="k">Travelled</div><div class="v" style="font-size:22px; padding-top:6px;">8 – 20 Nov 2026</div></div>
+    <div class="cell"><div class="k">Travellers</div><div class="v">14</div></div>
+    <div class="cell"><div class="k">Cities</div><div class="v">8 <small>· 2,100 km</small></div></div>
+    <div class="cell"><div class="k">Photographs Shared</div><div class="v">126</div></div>
+    <div class="cell"><div class="k">Traveller Rating</div><div class="v">4.9 <small>/ 5</small></div><div class="stars">★★★★★</div></div>
+  </div>
+  <nav class="arc-tabs" aria-label="On this page">
+    <a href="#letter">The Journey</a>
+    <a href="#reviews">Traveller Stories <span>11</span></a>
+    <a href="#library">Photo Library <span>126</span></a>
+    <a href="#share">Share Yours</a>
+    <a href="#itinerary">The Route We Took</a>
+  </nav>
+</div>
+
+<!-- ============ HOST'S LETTER ============ -->
+<section id="letter">
+  <div class="container">
+    <div class="letter">
+      <div class="portrait" style="background-image:url('images/mary-crave.jpg');"></div>
+      <div>
+        <span class="eyebrow">A Note from Your Host</span>
+        <div class="hr-gold" style="margin-left:0;"></div>
+        <blockquote>“[Mary's closing note goes here — three or four sentences written after the tour: the moment that stayed with her, a thank-you to the group, and an invitation to keep adding photographs to this page.]”</blockquote>
+        <div class="sig">Mary Crave <small>Host · with Narjee Singh, Guide</small></div>
+        <div class="route-chips">
+          <span>Delhi</span><span class="arrow">→</span><span>Agra</span><span class="arrow">→</span><span>Jaipur</span><span class="arrow">→</span><span>Pushkar</span><span class="arrow">→</span><span>Jodhpur</span><span class="arrow">→</span><span>Ghanerao</span><span class="arrow">→</span><span>Udaipur</span><span class="arrow">→</span><span>Mumbai</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="rv-band" id="reviews">
+  <div class="container">
+    <div class="rv-head">
+      <div>
+        <span class="eyebrow">Traveller Stories</span>
+        <h2 style="margin-top:16px; font-size:clamp(28px,3vw,44px);">In the words of those who came.</h2>
+        <p style="color:rgba(244,240,230,0.7); margin-top:12px; max-width:56ch;">Every review here is written by a member of the November 2026 group and verified against our booking list.</p>
+      </div>
+      <div class="rv-score">
+        <div class="big">4.9<small> / 5</small></div>
+        <div class="stars" style="color:var(--gold-soft); font-size:16px; margin-top:8px;">★★★★★</div>
+        <div class="meta">11 reviews · 14 travellers</div>
+      </div>
+    </div>
+
+    <!-- Featured review: chosen by the team, paired with the reviewer's own photo -->
+    <div class="rv-feature">
+      <div class="pic" style="background-image:url('images/img-11.jpg');"></div>
+      <div class="txt">
+        <span class="sample-tag">Sample · Featured review</span>
+        <div class="mark">“</div>
+        <p class="q">The featured review sits here — the one line a future traveller should read first. A sentence or two about the Taj at dawn, the family dinner in Jaipur, or the moment the group stopped being strangers.</p>
+        <div class="rv-who">
+          <div class="av">L</div>
+          <div><div class="n">Traveller Name</div><div class="w">Madison, Wisconsin · <span class="verified">✓ Verified traveller</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-grid">
+      <article class="rv-card">
+        <span class="sample-tag">Sample</span>
+        <div class="stars" style="color:var(--gold-soft);">★★★★★</div>
+        <h4>Review headline, in the guest's words</h4>
+        <p>Two to four sentences of the review show on the card. Longer reviews truncate with a “Read more” that expands in place, so every card stays the same height.</p>
+        <div class="rv-thumbs">
+          <i style="background-image:url('images/img-13.jpg')"></i><i style="background-image:url('images/img-14.jpg')"></i><i style="background-image:url('images/img-18.jpg')"></i><i class="more">+5</i>
+        </div>
+        <div class="rv-who"><div class="av">R</div><div><div class="n">Traveller Name</div><div class="w">Calgary, Alberta · <span class="verified">✓ Verified</span></div></div></div>
+      </article>
+      <article class="rv-card">
+        <span class="sample-tag">Sample</span>
+        <div class="stars" style="color:var(--gold-soft);">★★★★★</div>
+        <h4>A favourite moment from the road</h4>
+        <p>Reviews can be attached to a favourite stop — this one is tagged Jodhpur — so they also surface beside that city's photographs in the library below.</p>
+        <div class="rv-thumbs">
+          <i style="background-image:url('images/img-19.jpg')"></i><i style="background-image:url('images/roag-chai-jaipur.jpg')"></i>
+        </div>
+        <div class="rv-who"><div class="av">J</div><div><div class="n">Traveller Name</div><div class="w">Austin, Texas · <span class="verified">✓ Verified</span></div></div></div>
+      </article>
+      <article class="rv-card">
+        <span class="sample-tag">Sample</span>
+        <div class="stars" style="color:var(--gold-soft);">★★★★<span style="opacity:.3">★</span></div>
+        <h4>Honest, balanced, still glowing</h4>
+        <p>Four-star reviews are shown too. A short reply from Travel Pals can sit beneath a review where one is helpful — it reads as care, not defence.</p>
+        <div class="rv-who"><div class="av">S</div><div><div class="n">Traveller Name</div><div class="w">Portland, Oregon · <span class="verified">✓ Verified</span></div></div></div>
+      </article>
+    </div>
+    <div class="rv-more"><a href="#reviews" class="btn btn-line">Read all 11 reviews</a></div>
+  </div>
+</section>
+
+<!-- ============ PHOTO LIBRARY ============ -->
+<section id="library" style="padding:84px 0 76px;">
+  <div class="container">
+    <div class="lib-head">
+      <div>
+        <span class="eyebrow">The Photo Library</span>
+        <h2 style="margin-top:16px; font-size:clamp(28px,3vw,44px);">One journey, fourteen pairs of eyes.</h2>
+        <p class="lede" style="margin-top:12px; max-width:60ch;">Photographs contributed by the group. Filter by stop, open any frame to see it full-size, and find who took it.</p>
+      </div>
+      <a href="#share" class="btn">Add Your Photographs →</a>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="masonry" id="masonry"></div>
+
+    <div class="lib-foot">
+      <span>Showing <b id="shown">0</b> of 126 photographs · sample set</span>
+      <a href="#library" class="btn-text">Load more →</a>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <span class="count" id="lbCount"></span>
+  <button class="x" id="lbX" aria-label="Close">✕</button>
+  <button class="p" id="lbP" aria-label="Previous">←</button>
+  <button class="n" id="lbN" aria-label="Next">→</button>
+  <img id="lbImg" alt="" />
+  <div class="cap"><div class="c" id="lbC"></div><div class="by" id="lbBy"></div></div>
+</div>
+
+<!-- ============ SHARE YOUR MEMORIES ============ -->
+<section class="share" id="share">
+  <div class="container">
+    <div class="share-grid">
+      <div>
+        <span class="eyebrow">For Members of This Group</span>
+        <h2 style="margin-top:16px; font-size:clamp(28px,3vw,42px);">Share your memories of the journey.</h2>
+        <div class="hr-gold" style="margin-left:0;"></div>
+        <p style="color:var(--ink-soft);">Travelled with us in November 2026? Add your photographs and a few words. They join this page for good — a keepsake for the group, and an honest picture for those considering the next departure.</p>
+        <ol class="steps">
+          <li><span class="i">i</span><div><b>Confirm it's you</b><span>Enter the email you booked with. Only members of this group can contribute.</span></div></li>
+          <li><span class="i">ii</span><div><b>Upload &amp; write</b><span>Up to 20 photographs at a time, a star rating, and your review.</span></div></li>
+          <li><span class="i">iii</span><div><b>We curate, then publish</b><span>Our team reviews each submission, usually within two working days.</span></div></li>
+        </ol>
+      </div>
+
+      <div class="share-card" id="shareCard">
+        <form id="shareForm" novalidate>
+          <h3>Your review &amp; photographs</h3>
+          <div class="fgrid">
+            <div class="f"><label for="fn">Your name</label><input type="text" id="fn" placeholder="As you'd like it shown" required /></div>
+            <div class="f"><label for="fe">Booking email</label><input type="email" id="fe" placeholder="Used to verify — never shown" required /></div>
+            <div class="f"><label for="fh">Home town</label><input type="text" id="fh" placeholder="City, State / Province" /></div>
+            <div class="f"><label for="fs">Favourite stop</label>
+              <select id="fs"><option value="">Choose one…</option><option>Delhi</option><option>Agra</option><option>Jaipur</option><option>Pushkar</option><option>Jodhpur</option><option>Ghanerao</option><option>Udaipur</option><option>Mumbai</option></select>
+            </div>
+            <div class="f full"><span class="lab">Your rating</span>
+              <div class="rate">
+                <input type="radio" name="r" id="r5" value="5"><label for="r5" title="5 stars">★</label>
+                <input type="radio" name="r" id="r4" value="4"><label for="r4" title="4 stars">★</label>
+                <input type="radio" name="r" id="r3" value="3"><label for="r3" title="3 stars">★</label>
+                <input type="radio" name="r" id="r2" value="2"><label for="r2" title="2 stars">★</label>
+                <input type="radio" name="r" id="r1" value="1"><label for="r1" title="1 star">★</label>
+              </div>
+            </div>
+            <div class="f full"><label for="ft">Review headline</label><input type="text" id="ft" placeholder="One line that sums it up" /></div>
+            <div class="f full"><label for="fr">Your review</label><textarea id="fr" placeholder="What stayed with you? A moment, a meal, a person, a place…"></textarea></div>
+            <div class="f full"><span class="lab">Photographs</span>
+              <label class="drop" id="drop" for="files">
+                <div class="t">Drop photographs here, or browse</div>
+                <div class="s">JPG, PNG or HEIC · up to 20 at a time · 15 MB each</div>
+              </label>
+              <input type="file" id="files" accept="image/*" multiple hidden />
+              <div class="previews" id="previews"></div>
+            </div>
+            <div class="f full"><label class="consent"><input type="checkbox" required /> <span style="font-family:var(--sans); font-size:13px; letter-spacing:0; text-transform:none; color:var(--ink-soft);">I took these photographs (or have permission to share them) and I'm happy for Travel Pals to show them, with my review and first name, on this page.</span></label></div>
+          </div>
+          <button type="submit" class="btn btn-gold">Submit for Review →</button>
+          <p class="share-note">Draft preview — nothing is uploaded or sent from this page yet.</p>
+        </form>
+        <div class="thanks">
+          <div class="orn">✦ ✦ ✦</div>
+          <h3>Thank you — dhanyavaad.</h3>
+          <p>Your review and photographs are with our team. You'll receive an email as soon as they appear on this page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ROUTE, FOLDED AWAY ============ -->
+<section id="itinerary" style="padding:64px 0;">
+  <div class="container">
+    <details class="fold">
+      <summary><span class="t">The route we took <em>— thirteen days, day by day</em></span><span class="pm">＋</span></summary>
+      <div class="days">
+        <div class="d"><i>01</i><div><b>Delhi</b><span>Arrival in the capital.</span></div></div>
+        <div class="d"><i>02</i><div><b>Old &amp; New Delhi</b><span>Empires, alleys, marigolds.</span></div></div>
+        <div class="d"><i>03</i><div><b>Delhi → Agra</b><span>Gandhi's last walk &amp; the Mughal capital.</span></div></div>
+        <div class="d"><i>04</i><div><b>Agra → Jaipur</b><span>The Taj at dawn. The Pink City by dusk.</span></div></div>
+        <div class="d"><i>05</i><div><b>Jaipur</b><span>Forts, astronomers, and gemstones.</span></div></div>
+        <div class="d"><i>06</i><div><b>Jaipur → Pushkar</b><span>Markets, women's gem factory, holy lake.</span></div></div>
+        <div class="d"><i>07</i><div><b>Pushkar → Jodhpur</b><span>Village school, farm lunch, the Blue City.</span></div></div>
+        <div class="d"><i>08</i><div><b>Jodhpur</b><span>Mehrangarh, blue alleys, a cursed palace.</span></div></div>
+        <div class="d"><i>09</i><div><b>Jodhpur → Ghanerao</b><span>Jungle lodge &amp; village high tea.</span></div></div>
+        <div class="d"><i>10</i><div><b>Ghanerao → Udaipur</b><span>Jain temples in the Aravalli glen.</span></div></div>
+        <div class="d"><i>11</i><div><b>Udaipur</b><span>City Palace, miniatures, lake at sunset.</span></div></div>
+        <div class="d"><i>12</i><div><b>Udaipur → Mumbai</b><span>South to Bollywood.</span></div></div>
+        <div class="d"><i>13</i><div><b>Mumbai</b><span>Bombay by Dawn — and home.</span></div></div>
+      </div>
+    </details>
+    <p style="font-size:13px; color:var(--muted); margin-top:14px;">The full day-by-day text of the original tour page stays here, simply folded — pricing, inclusions and the booking card are retired.</p>
+  </div>
+</section>
+
+<!-- ============ NEXT ============ -->
+<section class="next">
+  <div class="container">
+    <span class="eyebrow">This Journey Has Come Home</span>
+    <h2>The next one <em>is taking shape.</em></h2>
+    <p>The spirit of this departure returns in February 2027 — Rajasthan in the season of the Nagaur Cattle Fair, with the same small-group care.</p>
+    <div class="arc-actions" style="justify-content:center; margin-top:0;">
+      <a href="tour-feb-2027.html" class="btn btn-gold">Spirit of Rajasthan · Feb 2027 →</a>
+      <a href="contact.html" class="btn btn-line">Ask for This Route Privately</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART TWO — HOW THE ARCHIVE SHOWS ON tours.html ============ -->
+<section class="spec-band" id="past-journeys">
+  <div class="container">
+    <span class="spec-note">Draft · Part two — this block would live on the Group Tours page, below the upcoming departures</span>
+    <div class="sec-head left" style="margin-bottom:0;">
+      <span class="eyebrow">Past Journeys</span>
+      <h2 style="margin-top:6px; font-size:clamp(28px,3vw,44px);">The archive.</h2>
+      <div class="hr-gold"></div>
+      <p class="lede" style="max-width:60ch;">Departures that have come home — kept here with the group's own photographs and words.</p>
+    </div>
+
+    <div class="past-grid">
+      <a href="#" class="past-card" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <div class="ph">
+          <i style="background-image:url('images/img-11.jpg')"></i>
+          <i style="background-image:url('images/img-17.jpg')"></i>
+          <i style="background-image:url('images/img-14.jpg')"></i>
+          <span class="ribbon">Completed · Nov 2026</span>
+          <span class="cnt">126 photographs</span>
+        </div>
+        <div class="bd">
+          <div class="dt">8 – 20 November 2026 · Hosted by Mary Crave</div>
+          <h3>North India</h3>
+          <p class="rt">Delhi · Agra · Jaipur · Pushkar · Jodhpur · Ghanerao · Udaipur · Mumbai</p>
+          <p class="pq">“A line from the featured review appears here.”</p>
+          <div class="ft">
+            <span><span class="stars">★★★★★</span><small>4.9 · 11 reviews</small></span>
+            <span class="btn-text">Relive the journey →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="past-card" onclick="return false;">
+        <div class="ph">
+          <i style="background-image:url('images/shimla-railcar.jpg')"></i>
+          <i style="background-image:url('images/roag-marwar-viaduct.jpg')"></i>
+          <i style="background-image:url('images/roag-golden-temple.jpg')"></i>
+          <span class="ribbon">Completed · Nov 2026</span>
+          <span class="cnt">Photographs opening soon</span>
+        </div>
+        <div class="bd">
+          <div class="dt">November 2026</div>
+          <h3>Rail on All Gauges</h3>
+          <p class="rt">How a just-returned tour looks before reviews arrive</p>
+          <p class="pq" style="border-color:rgba(20,33,61,0.2); color:var(--muted);">Travelled with this group? Be the first to share your photographs.</p>
+          <div class="ft">
+            <span><small style="margin:0;">Awaiting first reviews</small></span>
+            <span class="btn-text">Open the archive →</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="past-card ghost">
+        <div><b>Spirit of Rajasthan</b>Joins the archive after its return in February 2027.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <div class="brand" style="margin-bottom:20px;">
+        <div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div>
+        <div>
+          <div class="brand-name" style="color:var(--linen);">Travel Pals</div>
+          <span class="brand-tag" style="color: var(--linen-2);">Curated Journeys</span>
+        </div>
+      </div>
+      <p>Bespoke and small-group journeys through Incredible India.</p>
+    </div>
+    <div><h4>Journeys</h4><ul><li><a href="tour-feb-2027.html">Nagaur Cattle Fair · Feb 2027</a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027</a></li><li><a href="private.html">Private Journeys</a></li><li><a href="#past-journeys">Past Journeys · Archive</a></li></ul></div>
+    <div><h4>Discover</h4><ul><li><a href="india.html">About India</a></li><li><a href="about.html">Our Story</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li><li><a href="booking.html">Booking</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="mailto:tours@travelpals.us">tours@travelpals.us</a></li><li><a href="tel:+15875865189">+1 587 586 5189</a></li><li><a href="https://instagram.com/travelpalsindia" target="_blank" rel="noopener">@travelpalsindia</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Travel Pals · Atithi Devo Bhava</span><span>Curated with care</span></div>
+</footer>
+
+<script>
+(function () {
+  /* Sample library. In production this list comes from the approved submissions
+     (one record per photo: src, stop, caption, contributor). */
+  var P = [
+    ['images/img-11.jpg','Agra','The Taj Mahal, a little after sunrise'],
+    ['images/img-13.jpg','Jaipur','Chand Baori — 3,500 steps down'],
+    ['images/roag-chai-jaipur.jpg','Jaipur','Chai stop in the Pink City'],
+    ['images/img-17.jpg','Udaipur','Lake Pichola after dark'],
+    ['images/img-10.jpg','Delhi','Marigolds in Old Delhi'],
+    ['images/mumbai-bmc.jpg','Mumbai','Bombay by dawn'],
+    ['images/img-14.jpg','Pushkar','On the road to Pushkar'],
+    ['images/img-18.jpg','Jodhpur','Umaid Bhawan at golden hour'],
+    ['images/stitching-block-print.jpg','Jaipur','Block-printing, hands on'],
+    ['images/img-06.jpg','Agra','Across the Yamuna from Mehtab Bagh'],
+    ['images/img-19.jpg','Jodhpur','Fort walls in the last light'],
+    ['images/mumbai-cstm-night.jpg','Mumbai','Victoria Terminus, lit up'],
+    ['images/img-07.jpg','Ghanerao','Arches by the pool'],
+    ['images/paul-20220906_123102385_iOS.jpg','Delhi','Fruit seller, Chandni Chowk'],
+    ['images/mumbai-gateway-taj.jpg','Mumbai','Gateway of India from the water']
+  ];
+  var grid = document.getElementById('masonry'), chips = document.getElementById('chips'), shown = document.getElementById('shown');
+  var stops = ['All','Delhi','Agra','Jaipur','Pushkar','Jodhpur','Ghanerao','Udaipur','Mumbai'], current = 'All', visible = [];
+
+  P.forEach(function (p, i) {
+    var f = document.createElement('figure');
+    f.tabIndex = 0; f.dataset.stop = p[1]; f.dataset.i = i;
+    f.innerHTML = '<img loading="lazy" src="' + p[0] + '" alt="' + p[2] + ' — ' + p[1] + '"><figcaption><div class="c">' + p[2] + '</div><div class="by">' + p[1] + ' · Photo by a group member</div></figcaption>';
+    f.addEventListener('click', function () { open(i); });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(i); });
+    grid.appendChild(f);
+  });
+  stops.forEach(function (s) {
+    var n = s === 'All' ? P.length : P.filter(function (p) { return p[1] === s; }).length;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (s === 'All' ? ' on' : ''); b.innerHTML = s + '<b>' + n + '</b>';
+    b.addEventListener('click', function () {
+      current = s;
+      [].forEach.call(chips.children, function (c) { c.classList.toggle('on', c === b); });
+      filter();
+    });
+    chips.appendChild(b);
+  });
+  function filter() {
+    visible = [];
+    [].forEach.call(grid.children, function (f) {
+      var ok = current === 'All' || f.dataset.stop === current;
+      f.classList.toggle('hide', !ok);
+      if (ok) visible.push(+f.dataset.i);
+    });
+    shown.textContent = visible.length;
+  }
+  filter();
+
+  /* Lightbox */
+  var lb = document.getElementById('lb'), pos = 0;
+  function show() {
+    var p = P[visible[pos]];
+    document.getElementById('lbImg').src = p[0];
+    document.getElementById('lbImg').alt = p[2];
+    document.getElementById('lbC').textContent = p[2];
+    document.getElementById('lbBy').textContent = p[1] + ' · Photo by a group member';
+    document.getElementById('lbCount').textContent = (pos + 1) + ' / ' + visible.length;
+  }
+  function open(i) { pos = Math.max(0, visible.indexOf(i)); show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function step(d) { pos = (pos + d + visible.length) % visible.length; show(); }
+  document.getElementById('lbX').onclick = close;
+  document.getElementById('lbP').onclick = function () { step(-1); };
+  document.getElementById('lbN').onclick = function () { step(1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  });
+  /* review thumbnails open the same viewer */
+  [].forEach.call(document.querySelectorAll('.rv-thumbs i:not(.more)'), function (t) {
+    t.addEventListener('click', function () {
+      var src = t.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g, '');
+      var i = P.findIndex(function (p) { return p[0] === src; });
+      if (i > -1) { current = 'All'; [].forEach.call(chips.children, function (c, k) { c.classList.toggle('on', k === 0); }); filter(); open(i); }
+    });
+  });
+
+  /* Upload preview (local only — the draft sends nothing) */
+  var files = document.getElementById('files'), drop = document.getElementById('drop'), prev = document.getElementById('previews');
+  function add(list) {
+    [].forEach.call(list, function (f) {
+      if (!/^image\//.test(f.type) || prev.children.length >= 20) return;
+      var d = document.createElement('div'), u = URL.createObjectURL(f);
+      d.style.backgroundImage = 'url("' + u + '")';
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Remove photograph');
+      x.onclick = function () { URL.revokeObjectURL(u); d.remove(); };
+      d.appendChild(x); prev.appendChild(d);
+    });
+  }
+  files.addEventListener('change', function () { add(files.files); files.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { add(e.dataTransfer.files); });
+  document.getElementById('shareForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    document.getElementById('shareCard').classList.add('sent');
+  });
+})();
+</script>
+</body>
+</html>
