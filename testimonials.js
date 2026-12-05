@@ -8,7 +8,7 @@
    ids) and names each one in data-tour-<id>="Tour name|page.html". */
 (function () {
   var FEED = 'https://app.travelpals.us/api/feedback?archive=';
-  var MAX = 6, LIMIT = 300;
+  var MAX = 12, LIMIT = 300;
 
   /* Reviews added by hand — for example ones guests posted on TripAdvisor.
      Copy the guest's words exactly; never write or reword one.
@@ -49,6 +49,44 @@
     return (m ? m[0] : cut.replace(/\s+\S*$/, '')) + ' …';
   }
 
+  /* More than three reviews: one row that scrolls sideways — by swipe, by the
+     arrows, and slowly on its own until the visitor touches it. */
+  function carousel(total) {
+    grid.setAttribute('tabindex', '0');
+    grid.setAttribute('aria-label', 'Guest reviews');
+    var nav = el('div', 'voices-nav'), prev = el('button', '', '←'), next = el('button', '', '→'), count = el('span', 'voices-count');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Previous reviews'); next.setAttribute('aria-label', 'More reviews');
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+    grid.parentNode.insertBefore(nav, grid.nextSibling);
+    function step() { var c = grid.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : grid.clientWidth; }
+    function atEnd() { return grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4; }
+    function show() {
+      var first = Math.round(grid.scrollLeft / step()) + 1, per = Math.max(1, Math.round(grid.clientWidth / step()));
+      var last = atEnd() ? total : Math.min(total, first + per - 1);
+      count.textContent = (per > 1 ? Math.min(first, last) + '–' + last : last) + ' of ' + total;
+    }
+    function go(dir) {
+      if (dir > 0 && atEnd()) grid.scrollTo({ left: 0 });
+      else if (dir < 0 && grid.scrollLeft < 4) grid.scrollTo({ left: grid.scrollWidth });
+      else grid.scrollBy({ left: dir * step() });
+    }
+    var timer = null, stopped = false;
+    function stop() { stopped = true; clearInterval(timer); }
+    prev.addEventListener('click', function () { stop(); go(-1); });
+    next.addEventListener('click', function () { stop(); go(1); });
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (e) { grid.addEventListener(e, stop, { passive: true }); });
+    grid.addEventListener('scroll', show, { passive: true });
+    window.addEventListener('resize', show);
+    show();
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(function () {
+      if (stopped || document.hidden || grid.matches(':hover')) return;
+      var r = sec.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) go(1);
+    }, 6000);
+  }
+
   Promise.all(ids.map(function (id) {
     return fetch(FEED + encodeURIComponent(id))
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -67,7 +105,8 @@
         String(b.r.date || '').localeCompare(String(a.r.date || ''));
     });
     all = all.slice(0, MAX);
-    grid.className = 'voices-grid n' + Math.min(all.length, 3);
+    var scroll = all.length > 3;
+    grid.className = scroll ? 'voices-grid scroll' : 'voices-grid n' + all.length;
     all.forEach(function (x) {
       var card = el('figure', 'voice');
       var n = Math.max(0, Math.min(5, Math.round(+x.r.rating || 0)));
@@ -88,5 +127,6 @@
       grid.appendChild(card);
     });
     sec.hidden = false;
+    if (scroll) carousel(all.length);
   });
 })();
