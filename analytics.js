@@ -3,7 +3,7 @@
    TO SWITCH IT ON: paste your Measurement ID between the quotes below
    (Google Analytics → Admin → Data streams → your web stream; it looks like
    G-AB12CD34EF). While it is empty this file does nothing at all. */
-var TP_GA_ID = 'G-BSXMYL3RPY';
+var TP_GA_ID = 'G-3V0J6M56XW';
 
 (function () {
   if (!TP_GA_ID || !/^G-[A-Z0-9]+$/.test(TP_GA_ID)) return;
