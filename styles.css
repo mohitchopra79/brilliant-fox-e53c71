@@ -690,16 +690,6 @@ footer.site-footer a:hover { color: var(--terracotta); }
   .nav-dropdown-groups .nav-dropdown-menu { display: block; }
 }
 
-/* Between 1101px and 1290px the full nav fits only once it is tightened up. */
-@media (min-width: 1101px) and (max-width: 1290px) {
-  .nav-links { gap: 10px; }
-  .nav-links > li > a { font-size: 11px; }
-  .nav-cta { font-size: 11px !important; padding: 9px 15px !important; }
-  .nav-login { font-size: 11px !important; padding: 8px 13px !important; }
-  .brand-mark img { height: 36px; }
-  .brand-name { font-size: 16px; }
-}
-
 @media (max-width: 900px) {
   section { padding: 48px 0; }
   .container, .container-narrow { padding: 0 24px; }
@@ -1100,3 +1090,13 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 .voices-more { text-align: center; margin-top: 44px; }
 .voices .btn-text { color: var(--linen); border-color: rgba(216,194,138,0.6); }
 @media (max-width: 1000px) { .voices-grid.n2, .voices-grid.n3 { grid-template-columns: 1fr; } .voices { padding: 72px 0 76px; } }
+
+/* ---------- Navigation: five destinations, the rest in dropdowns ---------- */
+.nav-links > li > a .nav-caret { margin-left: 3px; opacity: 0.6; display: inline-block; }
+@media (max-width: 1100px) {
+  .nav-links.open { max-height: calc(100vh - 76px); overflow-y: auto; -webkit-overflow-scrolling: touch; align-items: stretch; padding: 22px 32px 28px; }
+  .nav-links.open > li > a, .nav-links.open .nav-login { display: inline-block; }
+  .nav-links.open .nav-dropdown-menu { padding-left: 14px; border-left: 1px solid rgba(184,146,74,0.45); margin: 8px 0 4px 2px; }
+  .nav-links > li > a .nav-caret { display: none; }
+  .nav-dropdown-groups .nav-dropdown-menu a { font-size: 13px; opacity: 0.85; }
+}
