@@ -66,6 +66,7 @@ var TP_GA_ID = 'G-3V0J6M56XW';
     '.tp-cc-t{flex:1;min-width:0}' +
     '.tp-cc-h{font-family:Fraunces,"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:400;letter-spacing:-.01em;margin:0 0 6px;color:#F4F0E6}' +
     '.tp-cc-p{font-size:13.5px;line-height:1.6;margin:0;color:rgba(244,240,230,.82)}' +
+    '.tp-cc-p a{color:#D8C28A;text-decoration:underline;text-underline-offset:3px}' +
     '.tp-cc-b{display:flex;gap:10px;flex-shrink:0}' +
     '.tp-cc button{font:500 12px/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;' +
     'padding:14px 22px;border-radius:100px;border:1px solid rgba(216,194,138,.75);background:transparent;color:#F4F0E6;transition:background .2s,color .2s,border-color .2s}' +
@@ -97,7 +98,7 @@ var TP_GA_ID = 'G-3V0J6M56XW';
     banner.setAttribute('aria-label', 'Cookie preferences');
     banner.innerHTML =
       '<div class="tp-cc-t"><p class="tp-cc-h">A note on cookies</p>' +
-      '<p class="tp-cc-p">We use Google Analytics cookies to see which pages our guests find useful, so we can keep improving the site. We set no advertising cookies.</p></div>' +
+      '<p class="tp-cc-p">We use Google Analytics cookies to see which pages our guests find useful, so we can keep improving the site. We set no advertising cookies. <a href="privacy.html">Privacy policy</a></p></div>' +
       '<div class="tp-cc-b"><button type="button" data-v="denied">Decline</button><button type="button" data-v="granted">Accept</button></div>';
     banner.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');

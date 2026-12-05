@@ -1100,3 +1100,15 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
   .nav-links > li > a .nav-caret { display: none; }
   .nav-dropdown-groups .nav-dropdown-menu a { font-size: 13px; opacity: 0.85; }
 }
+
+/* ---------- Privacy policy ---------- */
+.policy { padding-bottom: 96px; }
+.policy h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 52px 0 14px; padding-top: 30px; border-top: 1px solid rgba(184,146,74,0.4); }
+.policy h3 { font-family: var(--display); font-weight: 400; font-size: 19px; color: var(--ink); margin: 26px 0 6px; }
+.policy p, .policy li { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+.policy p { margin-bottom: 14px; }
+.policy ul { margin: 0 0 16px 20px; }
+.policy li { margin-bottom: 8px; }
+.policy a, .policy-cookie-btn { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 3px; }
+.policy-cookie-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.policy-date { font-family: var(--caps); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
