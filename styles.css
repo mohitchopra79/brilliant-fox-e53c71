@@ -1131,3 +1131,17 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
     linear-gradient(180deg, rgba(20,33,61,0.2) 0%, rgba(20,33,61,0.35) 60%, rgba(20,33,61,0.8) 100%);
 }
 .voices-more { display: flex; gap: 14px 40px; justify-content: center; flex-wrap: wrap; }
+
+/* Guest voices as a scrolling row (more than three reviews) */
+.voices-grid.scroll { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.voices-grid.scroll::-webkit-scrollbar { display: none; }
+.voices-grid.scroll .voice { flex: 0 0 calc((100% - 52px) / 3); scroll-snap-align: start; }
+.voices-grid.scroll .voice blockquote { margin-top: auto; }
+.voices-nav { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 34px; }
+.voices-nav button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(216,194,138,0.55); background: none; color: var(--gold-soft); font-size: 18px; line-height: 1; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.voices-nav button:hover, .voices-nav button:focus-visible { background: var(--gold-soft); color: var(--ink); border-color: var(--gold-soft); outline: none; }
+.voices-count { font-family: var(--display); font-style: italic; font-size: 15px; color: rgba(244,240,230,0.75); min-width: 70px; text-align: center; }
+.voices-nav + .voices-more { margin-top: 34px; }
+@media (max-width: 1000px) { .voices-grid.scroll .voice { flex-basis: calc((100% - 26px) / 2); } }
+@media (max-width: 640px) { .voices-grid.scroll { gap: 16px; } .voices-grid.scroll .voice { flex-basis: 86%; padding: 34px 24px 28px; } }
+@media (prefers-reduced-motion: reduce) { .voices-grid.scroll { scroll-behavior: auto; } }
