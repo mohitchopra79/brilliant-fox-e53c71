@@ -1,10 +1,13 @@
 /* Journey archive — North India · 8–20 November 2026
    ---------------------------------------------------------------------------
-   This file holds the APPROVED traveller reviews and photographs shown on
-   tour-nov-2026.html. Travellers submit through the client portal
-   (client.app.travelpals.us); once the team approves a submission, add it
-   here and the page updates itself — counts, rating, filters and all.
-   While both lists are empty the page shows its "opening soon" state.
+   Reviews and photographs reach tour-nov-2026.html by themselves: travellers
+   submit them in the client portal, and each one the team publishes and marks
+   "Show on website" (staff portal → the tour → Guest memories) is added by the
+   portal's feed, loaded on the page right after this file.
+
+   This file sets the tour's stops and can hold extra entries added by hand
+   (for example a review that arrived by email). Leave the lists empty
+   otherwise.
 
    A review:
      { name: "Linda R.", hometown: "Madison, Wisconsin", rating: 5,
