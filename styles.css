@@ -909,3 +909,11 @@ footer.site-footer a:hover { color: var(--terracotta); }
 .fold .fold-body { padding:6px 4px 26px; }
 .past-head { margin-top:96px; padding-top:64px; border-top:1px solid rgba(184,146,74,0.5); }
 @media (max-width: 1000px) { .share-panel { padding:34px 26px; } }
+.past-card.ghost { border-style:dashed; background:transparent; align-items:center; justify-content:center; text-align:center; padding:40px 30px; color:var(--muted); min-height:320px; font-size:14.5px; }
+.past-card.ghost:hover { transform:none; box-shadow:none; }
+.past-card.ghost b { font-family:var(--display); font-style:italic; font-weight:400; font-size:21px; color:var(--ink-soft); display:block; margin-bottom:8px; }
+.past-card.ghost a { display:inline-block; margin-top:14px; font-size:13px; color:var(--terracotta-deep); border-bottom:1px solid currentColor; }
+.cover-hero { min-height:56vh; }
+.cover-hero .container { grid-template-columns:1fr; }
+.cover-hero h1 { max-width:16ch; }
+
