@@ -1130,3 +1130,4 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
     linear-gradient(90deg, rgba(20,33,61,0.78) 0%, rgba(20,33,61,0.5) 38%, rgba(20,33,61,0.08) 72%),
     linear-gradient(180deg, rgba(20,33,61,0.2) 0%, rgba(20,33,61,0.35) 60%, rgba(20,33,61,0.8) 100%);
 }
+.voices-more { display: flex; gap: 14px 40px; justify-content: center; flex-wrap: wrap; }

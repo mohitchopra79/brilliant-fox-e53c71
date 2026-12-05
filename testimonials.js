@@ -9,6 +9,12 @@
 (function () {
   var FEED = 'https://app.travelpals.us/api/feedback?archive=';
   var MAX = 3, LIMIT = 300;
+
+  /* Reviews added by hand — for example ones guests posted on TripAdvisor.
+     Copy the guest's words exactly; never write or reword one.
+       { text: "…", name: "Linda R.", hometown: "Madison, Wisconsin", rating: 5,
+         source: "TripAdvisor · March 2026", url: "https://www.tripadvisor…" }  */
+  var CURATED = [];
   var sec = document.getElementById('guest-voices');
   var grid = document.getElementById('voices-grid');
   if (!sec || !grid || !window.fetch) return;
@@ -32,7 +38,8 @@
       })
       .catch(function () { return []; });
   })).then(function (lists) {
-    var all = [].concat.apply([], lists);
+    var all = [].concat.apply([], lists).concat(CURATED.filter(function (r) { return r && r.text; })
+      .map(function (r) { return { r: r, tour: r.source || '', href: r.url || '' }; }));
     if (!all.length) return;
     all.sort(function (a, b) {
       return (b.r.featured ? 1 : 0) - (a.r.featured ? 1 : 0) || (+b.r.rating || 0) - (+a.r.rating || 0) ||
@@ -53,7 +60,7 @@
       cap.appendChild(el('span', 'who', x.r.name || 'A Travel Pals guest'));
       var meta = [x.r.hometown, x.tour].filter(Boolean).join(' · ');
       if (meta) {
-        if (x.href) { var a = el('a', 'trip', meta); a.href = x.href; cap.appendChild(a); }
+        if (x.href) { var a = el('a', 'trip', meta); a.href = x.href; if (/^https?:/.test(x.href)) { a.target = '_blank'; a.rel = 'noopener'; } cap.appendChild(a); }
         else cap.appendChild(el('span', 'trip', meta));
       }
       card.appendChild(cap);
