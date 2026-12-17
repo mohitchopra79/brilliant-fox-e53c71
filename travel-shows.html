@@ -73,6 +73,7 @@
 .show-when .y { display:block; margin-top:6px; font-family:var(--caps); font-size:10.5px; letter-spacing:0.28em; text-transform:uppercase; color:rgba(244,240,230,0.6); }
 .show-where h3 { font-family:var(--display); font-weight:400; font-size:clamp(24px,2.4vw,34px); color:var(--linen); letter-spacing:-0.018em; line-height:1.1; }
 .show-where p { margin-top:6px; font-family:var(--serif); font-style:italic; font-size:16px; color:rgba(244,240,230,0.7); }
+.show-where .hrs { margin-top:4px; font-family:var(--caps); font-style:normal; font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-soft); }
 .show-booth { min-width:148px; text-align:center; padding:14px 22px 16px; border:1px solid var(--gold-soft); position:relative; }
 .show-booth::before { content:""; position:absolute; inset:4px; border:1px dashed rgba(216,194,138,0.4); pointer-events:none; }
 .show-booth .k { display:block; font-family:var(--caps); font-size:10px; letter-spacing:0.34em; text-transform:uppercase; color:var(--gold-soft); }
@@ -99,6 +100,7 @@
   .show-where { grid-column:1; }
   .show-booth { grid-column:2; grid-row:1 / span 2; min-width:112px; padding:12px 14px 14px; }
   .show-booth .n { font-size:28px; }
+  .show-where .hrs { letter-spacing:0.1em; font-size:10px; white-space:nowrap; }
   .ts-steps, .ts-meet { grid-template-columns:1fr; }
 }
 </style>
@@ -155,66 +157,66 @@
     <ol class="shows">
       <li class="show">
         <div class="show-no">01</div>
-        <div class="show-when"><span class="d">16 – 17 January</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Washington, D.C.</h3></div>
+        <div class="show-when"><span class="d">January 16 &amp; 17</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Washington, D.C.</h3><p>Walter E. Washington Convention Center</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">1210</span></div>
       </li>
       <li class="show">
         <div class="show-no">02</div>
-        <div class="show-when"><span class="d">23 – 24 January</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>New York</h3></div>
+        <div class="show-when"><span class="d">January 23 &amp; 24</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>New York</h3><p>Jacob K. Javits Convention Center</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">309</span></div>
       </li>
       <li class="show">
         <div class="show-no">03</div>
-        <div class="show-when"><span class="d">30 – 31 January</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Phoenix</h3></div>
+        <div class="show-when"><span class="d">January 30 &amp; 31</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Phoenix</h3><p>Phoenix Convention Center</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">604</span></div>
       </li>
       <li class="show">
         <div class="show-no">04</div>
-        <div class="show-when"><span class="d">6 – 7 February</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Chicago</h3></div>
+        <div class="show-when"><span class="d">February 6 &amp; 7</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Chicago</h3><p>Donald E. Stephens Convention Center, Rosemont</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">1309</span></div>
       </li>
       <li class="show">
         <div class="show-no">05</div>
-        <div class="show-when"><span class="d">20 – 21 February</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>South Florida</h3><p>Fort Lauderdale</p></div>
+        <div class="show-when"><span class="d">February 20 &amp; 21</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>South Florida</h3><p>Broward County Convention Center, Fort Lauderdale</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">546</span></div>
       </li>
       <li class="show">
         <div class="show-no">06</div>
-        <div class="show-when"><span class="d">27 – 28 February</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>San Francisco Bay Area</h3></div>
+        <div class="show-when"><span class="d">February 27 &amp; 28</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>San Francisco Bay Area</h3><p>Santa Clara Convention Center, Santa Clara</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">421</span></div>
       </li>
       <li class="show">
         <div class="show-no">07</div>
-        <div class="show-when"><span class="d">6 – 7 March</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Dallas</h3><p>Kay Bailey Hutchison Convention Center</p></div>
+        <div class="show-when"><span class="d">March 6 &amp; 7</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Dallas</h3><p>Kay Bailey Hutchison Convention Center</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">620</span></div>
       </li>
       <li class="show">
         <div class="show-no">08</div>
-        <div class="show-when"><span class="d">13 – 14 March</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Denver</h3></div>
+        <div class="show-when"><span class="d">March 13 &amp; 14</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Denver</h3><p>Colorado Convention Center</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">521</span></div>
       </li>
       <li class="show">
         <div class="show-no">09</div>
-        <div class="show-when"><span class="d">20 – 21 March</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Seattle</h3></div>
+        <div class="show-when"><span class="d">March 20 &amp; 21</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Seattle</h3><p>Seattle Convention Center</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">827</span></div>
       </li>
       <li class="show">
         <div class="show-no">10</div>
-        <div class="show-when"><span class="d">3 – 4 April</span><span class="y">2027 · Sat – Sun</span></div>
-        <div class="show-where"><h3>Los Angeles</h3><p>Long Beach</p></div>
+        <div class="show-when"><span class="d">April 3 &amp; 4</span><span class="y">2027 · Sat &amp; Sun</span></div>
+        <div class="show-where"><h3>Los Angeles</h3><p>Long Beach Convention Center, Long Beach</p><p class="hrs">Sat 10am–5pm · Sun 11am–4pm</p></div>
         <div class="show-booth"><span class="k">Booth</span><span class="n">607</span></div>
       </li>
     </ol>
-    <p class="ts-note">Show dates are set by the organiser and are subject to change. For venues, opening hours and tickets, see <a href="https://travelshows.com/" target="_blank" rel="noopener">travelshows.com</a>.</p>
+    <p class="ts-note">Dates, venues and hours are set by the organiser and are subject to change. For tickets and the latest details, see <a href="https://travelshows.com/" target="_blank" rel="noopener">travelshows.com</a>.</p>
   </div>
 </section>
 
