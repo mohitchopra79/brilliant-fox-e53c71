@@ -82,6 +82,12 @@
 .ts-sign span { font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink-soft); }
 .ts-sign strong { font-family:var(--serif); font-style:italic; font-weight:500; font-size:38px; line-height:1.1; color:var(--terracotta-deep); }
 .ts-sched .lede em { font-family:var(--serif); color:var(--gold-soft); }
+.ts-invite { position:relative; max-width:720px; margin:64px auto 0; padding:48px 44px 46px; text-align:center; border:1px solid var(--gold-soft); background:rgba(216,194,138,0.05); }
+.ts-invite::before { content:""; position:absolute; inset:6px; border:1px solid rgba(216,194,138,0.35); pointer-events:none; }
+.ts-invite .k { font-family:var(--caps); font-size:10.5px; letter-spacing:0.36em; text-transform:uppercase; color:var(--gold-soft); }
+.ts-invite h3 { margin:18px auto 0; max-width:22ch; font-family:var(--display); font-weight:400; font-size:clamp(24px,2.6vw,34px); line-height:1.2; letter-spacing:-0.015em; color:var(--linen); }
+.ts-invite h3 em { font-family:var(--serif); font-style:italic; color:var(--gold-soft); }
+.ts-invite p { margin:16px auto 28px; max-width:46ch; font-family:var(--serif); font-style:italic; font-size:18px; line-height:1.6; color:rgba(244,240,230,0.8); }
 .ts-note { margin-top:28px; font-family:var(--serif); font-style:italic; font-size:15px; color:rgba(244,240,230,0.62); }
 .ts-note a { color:var(--gold-soft); text-decoration:underline; text-underline-offset:3px; }
 .ts-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px; }
@@ -102,6 +108,7 @@
   .show-booth .n { font-size:28px; }
   .show-where .hrs { letter-spacing:0.1em; font-size:10px; white-space:nowrap; }
   .ts-steps, .ts-meet { grid-template-columns:1fr; }
+  .ts-invite { padding:40px 24px; margin-top:48px; }
 }
 </style>
 
@@ -216,7 +223,12 @@
         <div class="show-booth"><span class="k">Booth</span><span class="n">607</span></div>
       </li>
     </ol>
-    <p class="ts-note"><a href="mailto:mohit@travelpals.in?subject=Invitation%20to%20the%20Travel%20%26%20Adventure%20Show&amp;body=Name%3A%0AShow%20city%3A%0ANumber%20of%20guests%3A">Send me your details</a> and I will send you an invitation to the travel show.</p>
+    <div class="ts-invite">
+      <span class="k">By Invitation</span>
+      <h3>It would be my pleasure to welcome you <em>as my guest.</em></h3>
+      <p>Kindly share your name and the show you wish to attend, and your personal invitation will follow.</p>
+      <a class="btn btn-gold" href="mailto:mohit@travelpals.in?subject=Invitation%20request%20%C2%B7%20Travel%20%26%20Adventure%20Show&amp;body=Name%3A%0AShow%20city%3A%0ANumber%20of%20guests%3A">Request Your Invitation</a>
+    </div>
   </div>
 </section>
 
