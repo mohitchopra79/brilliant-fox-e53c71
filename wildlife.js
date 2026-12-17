@@ -36,7 +36,7 @@
   var BIGFIVE = [
     { status: 'Endangered', name: 'Bengal tiger', latin: 'Panthera tigris tigris', img: 'images/wildlife-tiger.jpg', num: 'I', tint: '#3A2C1C', range: '≈3,700 in the wild · India', odds: 'High, in season',
       note: "Around three-quarters of the world's wild tigers live in India. Three or four drives in a good reserve, in the right months, gives most travellers a sighting.", where: 'Bandhavgarh · Ranthambore · Kanha', when: 'March – June' },
-    { status: 'Endangered', name: 'Asiatic lion', latin: 'Panthera leo persica', img: IMG.lion, num: 'II', tint: '#43331F', range: '≈700 · Gir only', odds: 'Very high',
+    { status: 'Endangered', name: 'Asiatic lion', latin: 'Panthera leo persica', img: IMG.lion, num: 'II', tint: '#43331F', range: '≈890 · Gir only', odds: 'Very high',
       note: "Extinct everywhere else on earth. A single population in Gujarat's Gir forest, smaller and shaggier than the African lion and remarkably easy to find.", where: 'Gir, Gujarat', when: 'December – April' },
     { status: 'Vulnerable', name: 'One-horned rhino', latin: 'Rhinoceros unicornis', img: 'images/wildlife-rhino.jpg', num: 'III', tint: '#33301F', range: '≈4,000 · India & Nepal', odds: 'Near certain',
       note: 'Armour-plated and prehistoric, grazing the Brahmaputra floodplain in numbers. Sightings at Kaziranga are close to guaranteed, often within an hour.', where: 'Kaziranga, Assam', when: 'November – April' },
@@ -64,7 +64,7 @@
     { no: '08', name: 'Kabini · Nagarhole', state: 'Karnataka', star: 'Elephant · Black panther', gallery: [IMG.ebDest, IMG.ebRes, IMG.ebJungle, IMG.ebVillas, IMG.ebJeep, IMG.ebBoat, IMG.ebHut], species: ['Asian elephant', 'Black panther', 'Tiger', 'Gaur', 'Dhole'], season: 'Oct – May', airport: 'Mysuru, 2 hrs', nights: '3', lodge: 'Evolve Back Kuruba Safari Lodge',
       note: 'The Kabini river at the cusp of Nagarhole and Bandipur, with the largest congregations of Asian elephant in the country each summer, and the black panther that has made Kabini famous.' },
     { no: '09', name: 'Satpura', state: 'Madhya Pradesh', star: 'Sloth bear · Leopard', gallery: [IMG.ebStories, IMG.m3, IMG.b2], species: ['Sloth bear', 'Leopard', 'Giant squirrel', 'Gaur', 'Tiger'], season: 'Oct – Jun', airport: 'Bhopal, 4 hrs', nights: '3', lodge: 'Bori Safari Lodge',
-      note: 'The only Indian reserve where you can walk, canoe and ride out on foot rather than only drive. It is quieter, wilder, and the best chance in India of a sloth bear.' },
+      note: 'The only Indian reserve where you can walk, canoe and ride out on horseback rather than only drive. It is quieter, wilder, and the best chance in India of a sloth bear.' },
     { no: '10', name: 'Hemis, Ladakh', state: 'Ladakh', star: 'Snow leopard', gallery: [IMG.heroS, IMG.m6], species: ['Snow leopard', 'Blue sheep', 'Ibex', 'Tibetan wolf', 'Golden eagle'], season: 'Jan – Mar', airport: 'Leh, 2 hrs', nights: '7 – 10', lodge: 'Village homestays & camp',
       note: 'A serious expedition rather than a game drive: high-altitude trekking in deep winter with dedicated spotting teams, for the animal most wildlife travellers consider the ultimate sighting on earth.' }
   ];
