@@ -44,18 +44,21 @@
   .dep-card:hover { transform:translateY(-4px); border-color:var(--gold-soft); }
   .dep-card:focus-visible { outline:2px solid var(--gold-soft); outline-offset:3px; }
   .dep-no { font-family:var(--display); font-style:italic; font-weight:300; font-size:40px; line-height:1; color:var(--gold-soft); }
-  .dep-season { font-family:var(--caps); font-size:9.5px; letter-spacing:0.26em; text-transform:uppercase; color:var(--gold-soft); margin-top:20px; }
-  .dep-dates { font-family:var(--display); font-size:clamp(21px,1.65vw,26px); line-height:1.18; letter-spacing:-0.01em; margin-top:10px; }
+  .dep-season { font-family:var(--caps); font-size:9.5px; letter-spacing:0.26em; text-transform:uppercase; color:var(--gold-soft); margin-top:20px; min-height:2.9em; line-height:1.45; display:flex; align-items:flex-end; }
+  .dep-dates { font-family:var(--display); font-size:clamp(21px,1.65vw,26px); line-height:1.18; letter-spacing:-0.01em; margin-top:10px; min-height:2.36em; }
   .dep-year { font-family:var(--serif); font-style:italic; font-size:18px; color:rgba(244,240,230,0.7); margin-top:2px; }
   .dep-note { font-size:13.5px; line-height:1.6; color:rgba(244,240,230,0.74); margin-top:16px; }
-  .dep-foot { margin-top:auto; padding-top:18px; border-top:1px solid rgba(216,194,138,0.25); font-family:var(--caps); font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(244,240,230,0.62); display:flex; flex-direction:column; gap:9px; }
+  .dep-foot { margin-top:auto; padding-top:20px; font-family:var(--caps); font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(244,240,230,0.62); display:flex; flex-direction:column; gap:10px; }
   .dep-foot b { font-weight:500; color:var(--gold-soft); }
-  .dep-add { font-family:var(--sans); font-size:12.5px; letter-spacing:0; text-transform:none; line-height:1.45; color:rgba(244,240,230,0.86); padding-top:9px; border-top:1px solid rgba(216,194,138,0.16); }
-  .dep-add i { font-style:normal; font-family:var(--caps); font-size:8.5px; letter-spacing:0.2em; text-transform:uppercase; color:#14213D; background:var(--gold-soft); padding:2px 6px; margin-right:6px; position:relative; top:-1px; }
-  .dep-add em { display:block; font-family:var(--serif); font-style:italic; font-size:15px; color:var(--gold-soft); }
-  .dep-card[aria-pressed="true"] .dep-add { color:var(--ink-soft); border-color:rgba(20,33,61,0.1); }
-  .dep-card[aria-pressed="true"] .dep-add i { background:var(--terracotta-deep); color:var(--paper); }
-  .dep-card[aria-pressed="true"] .dep-add em { color:var(--terracotta-deep); }
+  .dep-nights { font-family:var(--display); font-style:italic; font-size:17px; letter-spacing:0; text-transform:none; color:var(--gold-soft); }
+  .dep-addh { font-family:var(--caps); font-size:8.5px; letter-spacing:0.24em; text-transform:uppercase; color:rgba(244,240,230,0.55); margin-top:10px; padding-top:14px; border-top:1px solid rgba(216,194,138,0.25); }
+  .dep-add { display:grid; grid-template-columns:11px 1fr; column-gap:7px; letter-spacing:0; text-transform:none; }
+  .dep-add::before { content:"+"; grid-row:1 / span 2; font-family:var(--display); font-size:17px; line-height:1.15; color:var(--gold-soft); }
+  .dep-foot .dep-add b { grid-column:2; font-family:var(--sans); font-weight:500; font-size:12.5px; line-height:1.35; color:var(--linen); white-space:nowrap; }
+  .dep-add em { grid-column:2; font-family:var(--serif); font-style:italic; font-size:15px; line-height:1.3; color:var(--gold-soft); }
+  .dep-card[aria-pressed="true"] .dep-nights, .dep-card[aria-pressed="true"] .dep-add::before, .dep-card[aria-pressed="true"] .dep-add em { color:var(--terracotta-deep); }
+  .dep-card[aria-pressed="true"] .dep-addh { color:var(--muted); border-color:rgba(20,33,61,0.15); }
+  .dep-card[aria-pressed="true"] .dep-foot .dep-add b { color:var(--ink); }
   .dep-flag { position:absolute; top:-1px; right:-1px; background:var(--gold); color:#14213D; font-family:var(--caps); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; font-weight:600; padding:6px 10px; }
   .dep-card[aria-pressed="true"] { background:var(--paper); color:var(--ink); border-color:var(--gold); box-shadow:0 40px 80px -40px rgba(0,0,0,0.7); }
   .dep-card[aria-pressed="true"]::before { border-color:rgba(184,146,74,0.5); }
@@ -145,7 +148,7 @@
   }
   @media (max-width: 620px) {
     .dep-grid { grid-template-columns:1fr; }
-    .dep-card { min-height:0; }
+    .dep-card { min-height:0; } .dep-season, .dep-dates { min-height:0; }
     .ext-table { font-size:13px; }
   }
 </style>
@@ -259,9 +262,10 @@
         <span class="dep-dates">12 – 25 September</span>
         <span class="dep-year">2027 · Sunday to Saturday</span>
         <span class="dep-note">Rajasthan at its greenest, with the lakes of Udaipur full after the rains and the crowds yet to arrive.</span>
-        <span class="dep-foot"><span>13 nights</span>
-          <span class="dep-add"><i>Add</i> Pre-extension to Varanasi<em>11 – 12 Sep</em></span>
-          <span class="dep-add"><i>Add</i> Post-tour to God's Own Country, Kerala</span></span>
+        <span class="dep-foot"><span class="dep-nights">13 nights</span>
+          <span class="dep-addh">Add to your journey</span>
+          <span class="dep-add"><b>Pre-extension to Varanasi</b><em>11 – 12 Sep</em></span>
+          <span class="dep-add"><b>Post-tour to Kerala</b><em>God's Own Country</em></span></span>
       </button>
       <button type="button" class="dep-card" data-dep="2" aria-pressed="false">
         <span class="dep-no">II</span>
@@ -269,9 +273,10 @@
         <span class="dep-dates">15 – 28 October</span>
         <span class="dep-year">2027 · Friday to Thursday</span>
         <span class="dep-note">Clear skies and bazaars dressing for Diwali: lamps, sweets and marigolds in every lane.</span>
-        <span class="dep-foot"><span>13 nights</span>
-          <span class="dep-add"><i>Add</i> Pre-extension to Varanasi<em>14 – 15 Oct</em></span>
-          <span class="dep-add"><i>Add</i> Post-tour to God's Own Country, Kerala</span></span>
+        <span class="dep-foot"><span class="dep-nights">13 nights</span>
+          <span class="dep-addh">Add to your journey</span>
+          <span class="dep-add"><b>Pre-extension to Varanasi</b><em>14 – 15 Oct</em></span>
+          <span class="dep-add"><b>Post-tour to Kerala</b><em>God's Own Country</em></span></span>
       </button>
       <button type="button" class="dep-card" data-dep="3" aria-pressed="false">
         <span class="dep-flag">Pushkar Fair</span>
@@ -280,9 +285,10 @@
         <span class="dep-dates">31 October – 13 November</span>
         <span class="dep-year">2027 · Sunday to Saturday</span>
         <span class="dep-note">Timed for Pushkar as the camel and horse traders gather on the dunes for the great animal fair.</span>
-        <span class="dep-foot"><span>13 nights</span>
-          <span class="dep-add"><i>Add</i> Pre-extension to Varanasi<em>30 – 31 Oct</em></span>
-          <span class="dep-add"><i>Add</i> Post-tour to God's Own Country, Kerala</span></span>
+        <span class="dep-foot"><span class="dep-nights">13 nights</span>
+          <span class="dep-addh">Add to your journey</span>
+          <span class="dep-add"><b>Pre-extension to Varanasi</b><em>30 – 31 Oct</em></span>
+          <span class="dep-add"><b>Post-tour to Kerala</b><em>God's Own Country</em></span></span>
       </button>
       <button type="button" class="dep-card" data-dep="4" aria-pressed="false">
         <span class="dep-no">IV</span>
@@ -290,9 +296,10 @@
         <span class="dep-dates">11 – 24 February</span>
         <span class="dep-year">2028 · Friday to Thursday</span>
         <span class="dep-note">Cool mornings, warm afternoons and clear winter light. The Taj visit falls on Valentine's morning.</span>
-        <span class="dep-foot"><span>13 nights</span>
-          <span class="dep-add"><i>Add</i> Pre-extension to Varanasi<em>10 – 11 Feb</em></span>
-          <span class="dep-add"><i>Add</i> Post-tour to God's Own Country, Kerala</span></span>
+        <span class="dep-foot"><span class="dep-nights">13 nights</span>
+          <span class="dep-addh">Add to your journey</span>
+          <span class="dep-add"><b>Pre-extension to Varanasi</b><em>10 – 11 Feb</em></span>
+          <span class="dep-add"><b>Post-tour to Kerala</b><em>God's Own Country</em></span></span>
       </button>
       <button type="button" class="dep-card" data-dep="5" aria-pressed="false">
         <span class="dep-flag">Holi</span>
@@ -301,9 +308,10 @@
         <span class="dep-dates">6 – 20 March</span>
         <span class="dep-year">2028 · Monday to Monday</span>
         <span class="dep-note">One extra night in Jaipur, so that we celebrate Holi in the Pink City on Saturday 11 March.</span>
-        <span class="dep-foot"><span>14 nights</span>
-          <span class="dep-add"><i>Add</i> Pre-extension to Varanasi<em>5 – 6 Mar</em></span>
-          <span class="dep-add"><i>Add</i> Post-tour to God's Own Country, Kerala</span></span>
+        <span class="dep-foot"><span class="dep-nights">14 nights</span>
+          <span class="dep-addh">Add to your journey</span>
+          <span class="dep-add"><b>Pre-extension to Varanasi</b><em>5 – 6 Mar</em></span>
+          <span class="dep-add"><b>Post-tour to Kerala</b><em>God's Own Country</em></span></span>
       </button>
     </div>
     <p class="dep-hint">Select a departure to see its dates throughout the page.</p>
