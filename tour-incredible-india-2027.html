@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter+Tight:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v=24">
   <meta name="description" content="Incredible India, a 13-night small-group journey from Delhi to Mumbai through Agra and Rajasthan. Five departures from September 2027 to March 2028, including the Pushkar Fair and Holi in Jaipur." />
   <link rel="canonical" href="https://travelpals.us/tour-incredible-india-2027.html" />
@@ -164,6 +165,73 @@
   .reserve .sel { font-family:var(--display); font-style:italic; font-size:19px; color:var(--gold-soft); margin-top:18px; }
   .reserve .cta { display:flex; flex-direction:column; gap:12px; position:relative; }
   .reserve .cta .btn { text-align:center; justify-content:center; }
+
+
+  /* ---- Typography for this page: a classic book serif for headings and a plain,
+     generously sized sans for reading. Scoped to the page content so the shared
+     menu and footer keep the site's fonts. ---- */
+  body > section, body > .container {
+    --display:'Libre Baskerville', Baskerville, Georgia, serif;
+    --serif:'Libre Baskerville', Baskerville, Georgia, serif;
+    --sans:'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+    --caps:'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif;
+    --muted:#555A70;
+    font-family:var(--sans); font-size:18px; line-height:1.7;
+  }
+  body > section h1, body > section h2, body > section h3 { font-family:var(--display); font-weight:400; letter-spacing:-0.005em; font-variation-settings:normal; }
+  .ii-hero h1 { font-size:clamp(36px,4.4vw,62px); line-height:1.12; max-width:14ch; }
+  .arc-hero .lede { font-size:clamp(18px,1.35vw,20px); line-height:1.65; max-width:54ch; }
+  body > section .lede { font-size:18.5px; line-height:1.7; }
+  body > section .eyebrow, .arc-kicker { font-size:12.5px; letter-spacing:0.2em; font-weight:600; }
+  body > section .btn { font-size:15px; }
+  .arc-h2, .dep-band h2 { font-size:clamp(26px,2.6vw,38px); line-height:1.2; }
+  .ledger .k { font-size:11.5px; letter-spacing:0.16em; font-weight:600; }
+  .ledger .v.sm, .ledger:has(.cell:nth-child(5)) .v.sm { font-size:16.5px; line-height:1.3; }
+  .arc-tabs a { font-size:12.5px; letter-spacing:0.14em; font-weight:600; }
+  .arc-intro p { font-weight:400; font-size:clamp(21px,2.1vw,29px); line-height:1.45; letter-spacing:0; font-variation-settings:normal; }
+  .hosts h2 { font-size:clamp(24px,2.2vw,31px); }
+  .hosts p { font-size:18px; }
+  .dep-band .sec-head p { font-size:18px; }
+  .dep-yr .y { font-weight:400; font-size:clamp(38px,3.6vw,52px); font-variation-settings:normal; letter-spacing:0; }
+  .dep-yr .l { font-size:11.5px; letter-spacing:0.16em; font-weight:600; color:rgba(244,240,230,0.75); }
+  .dep-no { font-style:italic; font-weight:400; font-size:30px; }
+  .dep-season { font-size:11px; letter-spacing:0.16em; font-weight:600; }
+  .dep-dates { font-size:clamp(18px,1.4vw,21px); line-height:1.3; min-height:2.6em; letter-spacing:0; }
+  .dep-year { font-size:13.5px; }
+  .dep-note { font-size:15.5px; line-height:1.55; color:rgba(244,240,230,0.86); }
+  .dep-nights { font-size:15.5px; }
+  .dep-addh { font-size:10.5px; letter-spacing:0.16em; font-weight:600; color:rgba(244,240,230,0.7); }
+  .dep-foot .dep-add b { font-size:14px; font-weight:600; }
+  .dep-add em { font-size:13px; }
+  .dep-flag { font-size:10.5px; letter-spacing:0.14em; }
+  .dep-hint { font-size:15.5px; }
+  .stops b { font-size:19px; }
+  .stops span { font-family:var(--sans); font-style:normal; font-size:16px; color:var(--ink-soft); }
+  .dep-bar .lbl { font-size:11.5px; letter-spacing:0.16em; font-weight:600; }
+  .dep-bar .cur { font-size:19px; }
+  .dep-pills button { font-size:12px; letter-spacing:0.1em; font-weight:600; padding:10px 14px; }
+  .tl-n { font-size:30px; letter-spacing:0; }
+  .tl-date, .tl-place { font-size:12px; letter-spacing:0.14em; font-weight:600; }
+  .tl-head { font-size:clamp(18px,1.55vw,21px); line-height:1.35; letter-spacing:0; }
+  .tl-body p { font-size:18px; line-height:1.7; }
+  .tl-body .tl-meta { font-size:12px; letter-spacing:0.14em; font-weight:600; }
+  .tl-special { font-size:17px; } .tl-special b { font-size:11.5px; letter-spacing:0.16em; }
+  .tl-fine { font-size:15.5px; line-height:1.7; }
+  .fest .k { font-size:11.5px; letter-spacing:0.18em; font-weight:600; }
+  .fest h3 { font-size:clamp(24px,2.2vw,31px); }
+  .fest p { font-size:17px; color:rgba(244,240,230,0.92); }
+  .fest .when { font-size:15.5px; }
+  .ext .tag { font-size:11.5px; letter-spacing:0.18em; font-weight:600; }
+  .ext h3 { font-size:clamp(24px,2.2vw,32px); }
+  .ext .sub { font-size:15.5px; line-height:1.6; margin-top:6px; }
+  .ext p { font-size:17.5px; }
+  .ext p b { font-size:11.5px; letter-spacing:0.16em; }
+  .ext-table { font-size:16px; } .ext-table th { font-size:11px; letter-spacing:0.14em; font-weight:600; }
+  .reserve h2 { font-size:clamp(26px,2.6vw,36px); }
+  .reserve p { font-size:17.5px; color:rgba(244,240,230,0.88); }
+  .reserve .sel { font-size:16px; }
+  .rmz-hint { font-size:11px !important; }
+  @media (max-width: 1000px) { .tl-n { font-size:24px; } .dep-dates { min-height:0; } }
 
   @media (max-width: 1180px) {
     .dep-grid { grid-template-columns:repeat(3,1fr); }
@@ -376,7 +444,7 @@
       <div>
         <figure style="margin: 0;">
           <div class="rmz-viewport" id="rmzViewport">
-            <img class="rmz-img" id="rmzImg" src="images/incredible-india-route-map.jpg?v=1" alt="Incredible India tour route map: by train from Delhi to Agra, by road through Jaipur, Pushkar, Jodhpur, Ghanerao, Ranakpur and Udaipur, and by air to Mumbai" draggable="false" />
+            <img class="rmz-img" id="rmzImg" src="images/incredible-india-route-map.jpg?v=2" alt="Incredible India tour route map: by train from Delhi to Agra, by road through Jaipur, Pushkar, Jodhpur, Ghanerao, Ranakpur and Udaipur, and by air to Mumbai" draggable="false" />
             <div class="rmz-controls">
               <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
               <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
