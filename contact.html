@@ -84,6 +84,10 @@
           <input type="hidden" name="_subject" value="Query from travelpals.us" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
+          <!-- Spam trap: hidden from people, filled in by bots. FormSubmit discards any submission where it has a value. -->
+          <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+            <label>Leave this field empty <input type="text" name="_honey" id="hp-field" tabindex="-1" autocomplete="off" /></label>
+          </div>
           <input type="hidden" name="_next" value="https://travelpals.us/contact.html?sent=1" />
           <input type="hidden" name="Selected Extensions" id="selected-extensions-summary" value="" />
           <div class="field">
@@ -152,9 +156,13 @@
           <p style="margin-top:16px; font-size:13px; color:var(--muted);">Or write to us directly at <a href="mailto:tours@travelpals.us" style="color:var(--gold-deep); border-bottom:1px solid var(--terracotta-deep);">tours@travelpals.us</a></p>
         </form>
         <script>
+          var formShownAt = Date.now();
           function prepareSubmit(){
             try {
               var form = document.querySelector('form.form-card');
+              /* Spam checks: the hidden trap field must be empty, and nobody fills this form in under three seconds. */
+              if (document.getElementById('hp-field').value) return false;
+              if (Date.now() - formShownAt < 3000) return false;
               var visibleField = null;
               ['ext-nov2026','ext-gt','ext-exotic'].forEach(function(id){
                 var el = document.getElementById(id);
