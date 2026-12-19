@@ -180,6 +180,15 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://travelpals.us/tour-incredible-india-2027.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <image:image>
+      <image:loc>https://travelpals.us/images/taj-mahal-reflecting-pool.jpg</image:loc>
+      <image:caption>Incredible India — Delhi to Mumbai group tour</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://travelpals.us/wildlife.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
