@@ -39,6 +39,19 @@
   .dep-band h2 em { font-family:var(--serif); font-style:italic; font-weight:400; color:var(--gold-soft); }
   .dep-band .sec-head p { color:rgba(244,240,230,0.74); max-width:60ch; margin:18px auto 0; }
   .dep-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:56px; }
+  .dep-yr { display:flex; align-items:center; gap:16px; padding:0 2px 8px; }
+  .dep-yr .y { font-family:var(--display); font-weight:300; font-size:clamp(44px,4.2vw,62px); line-height:1; letter-spacing:-0.02em; color:var(--gold-soft); font-variation-settings:"opsz" 144, "SOFT" 40; }
+  .dep-yr .l { font-family:var(--caps); font-size:9.5px; letter-spacing:0.24em; line-height:1.7; text-transform:uppercase; color:rgba(244,240,230,0.62); white-space:nowrap; }
+  .dep-yr .r { flex:1; height:1px; background:linear-gradient(90deg, rgba(216,194,138,0.7), rgba(216,194,138,0)); position:relative; }
+  .dep-yr .r::before { content:""; position:absolute; left:0; top:-3px; width:7px; height:7px; background:var(--gold-soft); transform:rotate(45deg); }
+  @media (min-width: 1181px) {
+    .dep-grid { grid-template-rows:auto 1fr; row-gap:22px; }
+    .dep-yr { grid-row:1; } .dep-yr-a { grid-column:1 / 4; } .dep-yr-b { grid-column:4 / 6; padding-left:2px; }
+    .dep-grid .dep-card { grid-row:2; }
+  }
+  @media (max-width: 1180px) {
+    .dep-yr { grid-column:1 / -1; margin-top:10px; } .dep-yr-b { margin-top:30px; }
+  }
   .dep-card { font:inherit; text-align:left; cursor:pointer; color:var(--linen); background:rgba(244,240,230,0.035); border:1px solid rgba(216,194,138,0.32); padding:30px 22px 24px; position:relative; display:flex; flex-direction:column; min-height:372px; transition:background .3s, color .3s, transform .3s, border-color .3s; }
   .dep-card::before { content:""; position:absolute; inset:6px; border:1px solid rgba(216,194,138,0.16); pointer-events:none; transition:border-color .3s; }
   .dep-card:hover { transform:translateY(-4px); border-color:var(--gold-soft); }
@@ -256,6 +269,7 @@
       <p>Every departure follows the same route. Choose the season that suits you, and the itinerary below will show your own dates, day by day.</p>
     </div>
     <div class="dep-grid" id="depGrid">
+      <div class="dep-yr dep-yr-a"><span class="y">2027</span><span class="l">Three departures<br/>September to November</span><span class="r" aria-hidden="true"></span></div>
       <button type="button" class="dep-card" data-dep="1" aria-pressed="true">
         <span class="dep-no">I</span>
         <span class="dep-season">Early Autumn</span>
@@ -290,6 +304,7 @@
           <span class="dep-add"><b>Pre-extension to Varanasi</b><em>30 – 31 Oct</em></span>
           <span class="dep-add"><b>Post-tour to Kerala</b><em>God's Own Country</em></span></span>
       </button>
+      <div class="dep-yr dep-yr-b"><span class="y">2028</span><span class="l">Two departures<br/>February and March</span><span class="r" aria-hidden="true"></span></div>
       <button type="button" class="dep-card" data-dep="4" aria-pressed="false">
         <span class="dep-no">IV</span>
         <span class="dep-season">Winter Light</span>
