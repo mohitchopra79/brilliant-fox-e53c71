@@ -20,7 +20,7 @@ Static website for Travel Pals (travelpals.us) — bespoke and small-group tours
 
 - `index.html` — homepage
 - `tours.html` — group tours overview
-- `tour-nov-2026.html`, `tour-nov-2026-rail.html`, `tour-feb-2027.html`, `tour-feb-2027-stitching.html` — individual group tours
+- `tour-nov-2026.html`, `tour-nov-2026-rail.html`, `tour-feb-2027.html`, `tour-feb-2027-stitching.html`, `tour-incredible-india-2027.html` — individual group tours
 - `private.html` — private journeys overview
 - `private-quintessential.html`, `private-three-kingdoms.html`, `private-north-kerala.html`, `golden-triangle.html`, `exotic-luxury.html` — individual private journeys
 - `india.html` — about India
