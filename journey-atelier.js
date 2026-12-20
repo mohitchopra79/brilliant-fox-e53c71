@@ -19,7 +19,8 @@
   if (!root) return;
 
   var DAYS = {
-    d10: { label: 'up to 10 days', mid: 9, note: 'One region, seen properly' },
+    d7:  { label: 'about a week', mid: 7, note: 'A first taste of India' },
+    d10: { label: '8 to 10 days', mid: 9, note: 'One region, seen properly' },
     d14: { label: '11 to 14 days', mid: 13, note: 'The classic first journey' },
     d18: { label: '15 to 18 days', mid: 17, note: 'North and south together' },
     d22: { label: '19 days or more', mid: 22, note: 'The grand tour' }
@@ -69,7 +70,7 @@
       fit: { culture: 3, heritage: 3, art: 1, history: 2, wildlife: 2, wellness: 0 } },
     { id: 'gt', name: 'The Golden Triangle', url: 'golden-triangle.html', img: 'images/taj-mahal-archway.jpg',
       alt: 'The Taj Mahal framed by a sandstone archway', days: 8, range: [7, 14], pace: 'balanced', tier: ['luxury', 'deluxe'], first: true,
-      modes: ['group'], when: 'Every Saturday, October to March', group: '2 to 16 guests, guaranteed with two', enquiry: 'Golden Triangle · Weekly Departures',
+      modes: ['group', 'private'], when: 'Every Saturday, October to March', group: '2 to 16 guests, guaranteed with two', enquiry: 'Golden Triangle · Weekly Departures',
       length: '7 nights, extendable to 21', route: 'Delhi · Agra · Jaipur',
       blurb: 'Three Mughal cities in eight days, with proper time in each: the Taj at dawn, Amber Fort, the spice lanes of Old Delhi. Varanasi, Udaipur, Ranthambore or Kerala can be added as chapters.',
       fit: { culture: 2, heritage: 3, art: 1, history: 3, wildlife: 1, wellness: 0 } },
