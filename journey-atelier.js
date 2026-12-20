@@ -98,8 +98,8 @@
       length: '13 nights', route: 'Three forests of central India · Agra',
       blurb: 'Thirteen nights, three forests and one Taj Mahal. Two drives a day in an open 4\u00d74 with your own naturalist, and lodges of a dozen suites rather than sixty rooms.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 3, wellness: 0 } },
-    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: 'email-images/m-meditate.jpg',
-      alt: 'A group meditating in a forest stream', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
+    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/Gallery/gallerylandscape44/General/ae38ab2c-f81a-41c5-9176-fa0d8f872906.jpg',
+      alt: 'The valley below Ananda in the Himalayas, Narendra Nagar', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
       length: '5 to 21 nights', route: 'Ananda in the Himalayas, above Rishikesh',
       blurb: 'A palace estate in the Himalayan foothills and a doctor who writes your week: Ayurveda, yoga and meditation, with the rest of India built around it.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 0, wellness: 3 } }
