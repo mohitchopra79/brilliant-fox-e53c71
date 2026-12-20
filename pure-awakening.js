@@ -1,7 +1,7 @@
 /* Pure Awakening — programme selector, length ladder and list rendering. */
 (function () {
-  var L = 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/Gallery/gallerylandscape44/General/';
-  var S = 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/PanelImages/General/';
+  var L = 'images/ananda/';
+  var S = 'images/ananda/panel/';
 
   var STEPS = [
     { n: '01', img: L + 'Wellness_International_Therapy_2.jpg', t: 'You tell us how you feel', b: 'A short call, in ordinary language. No diagnosis, no jargon, no commitment.', who: 'Fifteen minutes' },
