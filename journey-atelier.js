@@ -40,8 +40,7 @@
   };
   var TIER = {
     luxury:  { label: 'Luxury', n: 0, note: 'palace and landmark hotels of the Oberoi and Taj order' },
-    deluxe:  { label: 'Deluxe', n: 1, note: 'five-star and boutique heritage hotels' },
-    first:   { label: 'First Class', n: 2, note: 'well-chosen four-star hotels with character' }
+    deluxe:  { label: 'Deluxe', n: 1, note: 'five-star and boutique heritage hotels' }
   };
 
   var MODE = {
