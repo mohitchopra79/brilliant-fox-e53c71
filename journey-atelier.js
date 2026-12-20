@@ -7,10 +7,12 @@
    when     = dates line, shown for group departures;  group = who travels
    days     = length as published;  range = lengths it bends to comfortably
    fit      = how strongly it answers each interest, 0 (not at all) to 3 (its whole point); 2 or more
-              keeps it on the list. History, culture and heritage are 2+ on every sightseeing journey,
+              keeps it on the list. History, culture and heritage are 2+ on every journey,
               so ticking those keeps them all; art, wildlife and wellness single out the specialists.
    pace     = its natural tempo;  tier = the category it is published in (a list when the same
-              itinerary is offered in more than one);  first = favoured for a first visit to India */
+              itinerary is offered in more than one);  first = favoured for a first visit to India
+   core     = for a specialist journey, the one interest it is really about: it still appears under
+              the others, ranked a little lower and described honestly */
 (function () {
   var root = document.getElementById('atelier');
   if (!root) return;
@@ -92,15 +94,15 @@
       blurb: 'India, Nepal and Bhutan: Everest from a mountain flight, Tiger\u2019s Nest above Paro, the desert citadels of Rajasthan and the Golden Temple at Amritsar.',
       fit: { culture: 3, heritage: 3, art: 1, history: 2, wildlife: 0, wellness: 1 } },
     { id: 'safari', name: 'The Great Indian Safari', url: 'wildlife.html', img: 'images/wildlife-tiger.jpg',
-      alt: 'A Bengal tiger in the forest', days: 14, range: [9, 18], pace: 'balanced', tier: 'luxury', modes: ['private'],
+      alt: 'A Bengal tiger in the forest', days: 14, range: [9, 18], pace: 'balanced', tier: 'luxury', modes: ['private'], core: 'wildlife',
       length: '13 nights', route: 'Three forests of central India · Agra',
       blurb: 'Thirteen nights, three forests and one Taj Mahal. Two drives a day in an open 4\u00d74 with your own naturalist, and lodges of a dozen suites rather than sixty rooms.',
-      fit: { culture: 0, heritage: 1, art: 0, history: 0, wildlife: 3, wellness: 0 } },
+      fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 3, wellness: 0 } },
     { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: 'images/munnar-tea-hills.jpg',
-      alt: 'Green hills in morning light', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'],
+      alt: 'Green hills in morning light', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
       length: '5 to 21 nights', route: 'Ananda in the Himalayas, above Rishikesh',
       blurb: 'A palace estate in the Himalayan foothills and a doctor who writes your week: Ayurveda, yoga and meditation, with the rest of India built around it.',
-      fit: { culture: 0, heritage: 1, art: 0, history: 0, wildlife: 0, wellness: 3 } }
+      fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 0, wellness: 3 } }
   ];
 
   /* Interests are tick-boxes: a journey answers them if it answers any one that is ticked.
@@ -125,6 +127,7 @@
     if (a.pace) s += [6, 3, 0][Math.abs(PACE[j.pace].n - PACE[a.pace].n)];
     if (a.tier) s += [4, 2, 0][tierGap(j, a.tier)];
     if (j.first) s += 3;
+    if (j.core && a.interest && a.interests.indexOf(j.core) < 0) s -= 6;
     return s;
   }
 
@@ -143,7 +146,8 @@
   function reasons(j, a) {
     var it = pick(j, a), out = [], f = j.fit[it], name = INTEREST[it].label;
     var fixed = a.as === 'group';
-    out.push(f === 3 ? 'It is built around your interest: ' + name.toLowerCase() + '.'
+    if (j.core && a.interests.indexOf(j.core) < 0) out.push('This is a ' + INTEREST[j.core].label.toLowerCase() + ' journey first. The ' + name.toLowerCase() + ' comes from the India we build around it.');
+    else out.push(f === 3 ? 'It is built around your interest: ' + name.toLowerCase() + '.'
       : f === 2 ? 'Your interest, ' + name.toLowerCase() + ', runs through most of its chapters.'
       : fixed ? 'It is the closest of our group departures to your answers, though ' + name.toLowerCase() + ' is only a small part of it.'
       : 'It is the closest of our journeys to your dates, and ' + name.toLowerCase() + ' can be written into it.');
