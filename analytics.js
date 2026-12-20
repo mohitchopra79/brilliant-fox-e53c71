@@ -1,15 +1,20 @@
-/* Google Analytics 4 and the cookie-consent banner for travelpals.us — loaded on every page.
+/* Google Analytics 4, Google Ads measurement and the cookie-consent banner for travelpals.us — loaded on every page.
 
    Measurement ID: Google Analytics → Admin → Data streams → the web stream.
    With an empty ID this file does nothing at all.
 
-   Consent:
+   Google Ads ID (optional): Google Ads → Goals → Conversions → set up the Google tag; it looks like AW-1234567890.
+   Leave it empty while conversions are imported from Google Analytics; the linked Analytics property is enough for that.
+
+   Consent (one choice covers both analytics and advertising measurement):
    - Visitors in the UK, EU and the rest of Europe (judged by the browser's time
      zone): nothing is loaded and no cookie is set until they press Accept.
-   - Everyone else: analytics runs, and the same banner lets them decline.
+   - Everyone else: analytics and advertising measurement run, and the same banner lets them decline.
+   - Decline switches both off and clears the Google Analytics and Google Ads cookies.
    - The choice is remembered in the browser. "Cookie preferences" in the footer
      reopens the banner so the choice can be changed at any time. */
 var TP_GA_ID = 'G-3V0J6M56XW';
+var TP_ADS_ID = '';
 
 (function () {
   if (!TP_GA_ID || !/^G-[A-Z0-9]+$/.test(TP_GA_ID)) return;
@@ -26,16 +31,21 @@ var TP_GA_ID = 'G-3V0J6M56XW';
     } catch (e) { return true; }
   }
   function gtag() { window.dataLayer.push(arguments); }
+  var adsId = /^AW-[0-9]+$/.test(TP_ADS_ID || '') ? TP_ADS_ID : '';
+  var ALL_ON = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' };
+  var ALL_OFF = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
 
   function loadAnalytics() {
     window['ga-disable-' + TP_GA_ID] = false;
-    if (loaded || local) { if (loaded) gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+    if (loaded || local) { if (loaded) gtag('consent', 'update', ALL_ON); return; }
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = gtag;
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    /* This only runs once the visitor is allowed to be measured (see Start, below), so consent starts as granted. */
+    gtag('consent', 'default', ALL_ON);
     gtag('js', new Date());
     gtag('config', TP_GA_ID);
+    if (adsId) gtag('config', adsId);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(TP_GA_ID);
@@ -43,11 +53,11 @@ var TP_GA_ID = 'G-3V0J6M56XW';
   }
   function stopAnalytics() {
     window['ga-disable-' + TP_GA_ID] = true;
-    if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+    if (loaded) gtag('consent', 'update', ALL_OFF);
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (/^_ga($|_)/.test(n)) {
+      if (/^_ga($|_)/.test(n) || /^_gcl_/.test(n) || /^_gac_/.test(n)) {
         ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
           document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
         });
@@ -98,7 +108,7 @@ var TP_GA_ID = 'G-3V0J6M56XW';
     banner.setAttribute('aria-label', 'Cookie preferences');
     banner.innerHTML =
       '<div class="tp-cc-t"><p class="tp-cc-h">A note on cookies</p>' +
-      '<p class="tp-cc-p">We use Google Analytics cookies to see which pages our guests find useful, so we can keep improving the site. We set no advertising cookies. <a href="privacy.html">Privacy policy</a></p></div>' +
+      '<p class="tp-cc-p">We use Google Analytics cookies to see which pages our guests find useful, and Google Ads cookies to learn which of our advertisements lead to an enquiry. We never sell your information. <a href="privacy.html">Privacy policy</a></p></div>' +
       '<div class="tp-cc-b"><button type="button" data-v="denied">Decline</button><button type="button" data-v="granted">Accept</button></div>';
     banner.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');
