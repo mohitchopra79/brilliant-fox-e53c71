@@ -236,7 +236,11 @@
 
 <script>
   (function(){
-    var key = new URLSearchParams(location.search).get('interest');
+    var params = new URLSearchParams(location.search);
+    /* A brief handed over by the Journey Atelier on private.html opens the message */
+    var brief = params.get('brief'), msg = document.querySelector('textarea[name="Message"]');
+    if (brief && msg && !msg.value) msg.value = brief.slice(0, 400) + '\n\n';
+    var key = params.get('interest');
     if (!key) return;
     var map = {
       'nov2026': 'North India · November 2026',
