@@ -1,0 +1,159 @@
+/* Enquiry drawer for travelpals.us: a "Request itinerary & price" tab that stays with the visitor as they scroll,
+   and a form that slides in when they ask for it. Loaded by the ad landing page (private-india-tours.html) and
+   the private itinerary pages.
+
+   Open it from anywhere on a page that loads this file:
+     <a href="#" data-enquire="Quintessential India">Request itinerary and price</a>     (journey pre-selected)
+     window.tpEnquire.open({ journey: 'North to Kerala', brief: 'Notes to send with the enquiry' });
+
+   The form posts to FormSubmit, like contact.html, and lands on thank-you.html. */
+(function () {
+  if (window.tpEnquire) return;
+
+  var TO = 'mohit@travelpals.in', CC = 'amit@travelpals.in';
+  var PAGE = location.pathname.split('/').pop() || 'index.html';
+  /* On an itinerary page the form opens with that journey already chosen. */
+  var PAGE_JOURNEY = {
+    'private-quintessential.html': 'Quintessential India',
+    'private-north-kerala.html': 'North to Kerala',
+    'private-three-kingdoms.html': 'Three Kingdoms (India, Nepal and Bhutan)',
+    'exotic-luxury.html': 'Exotic Luxury'
+  };
+  var JOURNEYS = ['Help me decide', 'Golden Triangle: Delhi, Agra, Jaipur', 'Royal Rajasthan', 'Kerala and the South',
+    'Wildlife and tiger safaris', 'Himalayan North', 'Wellness at Ananda in the Himalayas', 'Quintessential India', 'North to Kerala',
+    'Three Kingdoms (India, Nepal and Bhutan)', 'Exotic Luxury'];
+  /* Names used by the journey planner, matched to the list above. */
+  var ALIAS = { 'Three Kingdoms': 'Three Kingdoms (India, Nepal and Bhutan)', 'The Golden Triangle': 'Golden Triangle: Delhi, Agra, Jaipur',
+    'The Great Indian Safari': 'Wildlife and tiger safaris', 'Pure Awakening': 'Wellness at Ananda in the Himalayas' };
+
+  var CSS =
+    '.tpe-tab{position:fixed;right:0;top:50%;z-index:900;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;' +
+    'background:#B8924A;color:#14213D;border:0;cursor:pointer;padding:22px 13px;font:600 12.5px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;' +
+    'letter-spacing:.2em;text-transform:uppercase;box-shadow:0 14px 36px -12px rgba(10,16,32,.55);transition:background .2s,padding .2s}' +
+    '.tpe-tab:hover,.tpe-tab:focus-visible{background:#D8C28A;padding-left:17px;outline:none}' +
+    '.tpe-open .tpe-tab{display:none}' +
+    '.tpe-back{position:fixed;inset:0;z-index:950;background:rgba(10,16,32,.55);opacity:0;pointer-events:none;transition:opacity .3s}' +
+    '.tpe-open .tpe-back{opacity:1;pointer-events:auto}' +
+    '.tpe-drawer{position:fixed;top:0;right:0;bottom:0;z-index:960;width:min(480px,100vw);background:#FBF8F0;color:#14213D;' +
+    'border-left:3px solid #B8924A;box-shadow:-30px 0 80px -30px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .35s ease;' +
+    'overflow-y:auto;-webkit-overflow-scrolling:touch;padding:34px 34px 40px;visibility:hidden}' +
+    '.tpe-open .tpe-drawer{transform:none;visibility:visible}' +
+    '.tpe-x{position:absolute;top:14px;right:16px;background:none;border:0;font-size:30px;line-height:1;color:#2D3654;cursor:pointer;padding:6px 10px}' +
+    '.tpe-x:hover{color:#9E532B}' +
+    '.tpe-drawer h2{font-size:25px;line-height:1.2;margin:0 34px 6px 0;color:#14213D}' +
+    '.tpe-sub{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;color:#2D3654;font-size:15.5px;margin:0 0 20px}' +
+    '.tpe-for{display:none;margin:0 0 18px;padding:12px 16px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#2D3654}' +
+    '.tpe-for b{color:#14213D;font-weight:600}' +
+    '.tpe-drawer .field{margin-bottom:14px}' +
+    '.tpe-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}' +
+    '.tpe-drawer button.btn{width:100%;cursor:pointer;margin-top:6px;white-space:normal;line-height:1.35}' +
+    '.tpe-fine{font-size:13.5px;color:#2D3654;text-align:center;margin:14px 0 0}' +
+    '@media (max-width:760px){' +
+    '.tpe-tab{top:auto;bottom:0;left:0;right:0;transform:none;writing-mode:horizontal-tb;padding:17px 12px;text-align:center;font-size:13px;box-shadow:0 -10px 30px -12px rgba(10,16,32,.5)}' +
+    '.tpe-tab:hover,.tpe-tab:focus-visible{padding-left:12px}' +
+    'body.tpe-has-tab{padding-bottom:52px}' +
+    '.tpe-drawer{padding:30px 22px 34px;border-left:0;border-top:3px solid #B8924A}' +
+    '}' +
+    '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}';
+
+  var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null;
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  function build() {
+    if (drawer) return;
+    var st = el('style'); st.textContent = CSS; document.head.appendChild(st);
+
+    tab = el('button', 'tpe-tab'); tab.type = 'button'; tab.textContent = 'Request itinerary & price';
+    tab.addEventListener('click', function () { open({}); });
+
+    back = el('div', 'tpe-back'); back.addEventListener('click', close);
+
+    var opts = JOURNEYS.map(function (j) { return '<option>' + j.replace(/&/g, '&amp;') + '</option>'; }).join('');
+    drawer = el('aside', 'tpe-drawer');
+    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', 'Request your itinerary and price');
+    drawer.innerHTML =
+      '<button type="button" class="tpe-x" aria-label="Close">×</button>' +
+      '<h2>Request your itinerary and price</h2>' +
+      '<p class="tpe-sub">Tell us a little. We reply personally within one business day.</p>' +
+      '<p class="tpe-for"></p>' +
+      '<form action="https://formsubmit.co/' + TO + '" method="POST">' +
+        '<input type="hidden" name="_subject" value="Private India enquiry from travelpals.us" />' +
+        '<input type="hidden" name="_cc" value="' + CC + '" />' +
+        '<input type="hidden" name="_template" value="table" />' +
+        '<input type="hidden" name="_captcha" value="false" />' +
+        '<input type="hidden" name="_next" value="https://travelpals.us/thank-you.html" />' +
+        '<input type="hidden" name="Source page" value="' + PAGE + '" />' +
+        '<input type="hidden" name="Planner answers" value="" />' +
+        /* Spam trap: hidden from people and from browser autofill; filled in by bots. */
+        '<div style="display:none;" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" /></div>' +
+        '<div class="field"><label for="tpe-name">Your Name</label><input id="tpe-name" type="text" name="Name" placeholder="Full name" autocomplete="name" required /></div>' +
+        '<div class="tpe-two">' +
+          '<div class="field"><label for="tpe-email">Email Address</label><input id="tpe-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" required /></div>' +
+          '<div class="field"><label for="tpe-phone">Phone (optional)</label><input id="tpe-phone" type="tel" name="Phone" placeholder="+1 555 555 5555" autocomplete="tel" /></div>' +
+        '</div>' +
+        '<div class="tpe-two">' +
+          '<div class="field"><label for="tpe-when">When would you travel?</label><input id="tpe-when" type="text" name="Travel dates" placeholder="e.g. October 2027" /></div>' +
+          '<div class="field"><label for="tpe-pax">Travellers</label><select id="tpe-pax" name="Travellers"><option>2</option><option>1</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>' +
+        '</div>' +
+        '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
+          '<option value="">Please choose</option><option>US$2,000 – 4,000</option><option>US$4,000 – 7,000</option><option>US$7,000 – 12,000</option><option>US$12,000 or more</option><option>Not sure yet</option></select></div>' +
+        '<div class="field"><label for="tpe-journey">Journey</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
+        '<div class="field"><label for="tpe-msg">Anything you would love to see or do?</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="Palaces, tigers, textiles, food, a special occasion…"></textarea></div>' +
+        '<button type="submit" class="btn">Request a detailed itinerary with price →</button>' +
+        '<p class="tpe-fine">No obligation. We never share your details.</p>' +
+      '</form>';
+    form = drawer.querySelector('form');
+    drawer.querySelector('.tpe-x').addEventListener('click', close);
+
+    /* Real typing, clicking or tapping in the form marks the visitor as a person. Scripts that fill fields directly do not fire these. */
+    ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) {
+      drawer.addEventListener(ev, function (e) { if (e.isTrusted) human++; }, true);
+    });
+    form.addEventListener('submit', function (e) {
+      var hp = form.elements._honey;
+      if (Date.now() - shownAt < 3000) { e.preventDefault(); return; }
+      /* Browser autofill sometimes fills the hidden trap for a real visitor. If a person has been using the form, empty it and send. */
+      if (hp.value) { if (human < 2) { e.preventDefault(); return; } hp.value = ''; }
+    });
+
+    document.body.appendChild(back); document.body.appendChild(drawer); document.body.appendChild(tab);
+    document.body.classList.add('tpe-has-tab');
+  }
+
+  function setJourney(name) {
+    var sel = form.elements['Journey of interest'], want = ALIAS[name] || name, i;
+    if (!want) return;
+    for (i = 0; i < sel.options.length; i++) if (sel.options[i].text === want) { sel.selectedIndex = i; return; }
+    var o = document.createElement('option'); o.text = want; sel.add(o); sel.selectedIndex = sel.options.length - 1;
+  }
+
+  function open(o) {
+    build(); o = o || {};
+    var journey = o.journey || PAGE_JOURNEY[PAGE] || '';
+    if (journey) setJourney(journey);
+    form.elements['Planner answers'].value = o.brief || '';
+    var note = drawer.querySelector('.tpe-for');
+    if (journey && journey !== 'Help me decide') { note.innerHTML = 'Your starting point: <b></b>. We will tailor it to you.'; note.querySelector('b').textContent = ALIAS[journey] || journey; note.style.display = 'block'; }
+    else note.style.display = 'none';
+    lastFocus = document.activeElement;
+    document.documentElement.classList.add('tpe-open');
+    setTimeout(function () { try { document.getElementById('tpe-name').focus({ preventScroll: true }); } catch (e) {} }, 360);
+  }
+  function close() {
+    document.documentElement.classList.remove('tpe-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  window.tpEnquire = { open: open, close: close };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-enquire]');
+    if (!t) return;
+    e.preventDefault();
+    open({ journey: t.getAttribute('data-enquire') || '' });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
