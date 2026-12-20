@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="styles.css?v=28">
   <meta name="description" content="Travel Pals designs small-group and private India tours: Rajasthan, the Golden Triangle, Kerala and beyond. Boutique journeys hosted with 30 years&#x27; expertise." />
   <link rel="canonical" href="https://travelpals.us/" />
   <meta property="og:type" content="website" />
@@ -214,6 +214,90 @@
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+
+<!-- JOURNEY PLANNER: five questions over every journey, group and private (logic in journey-atelier.js) -->
+<section class="atelier" id="atelier">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Never been to India? Let us help you begin your planning</span>
+      <h2 style="margin-top:16px;">Your India, <em>in five steps.</em></h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">India is vast, and a first visit can be hard to begin. Answer five questions and watch our journeys narrow to the one or two that suit you.</p>
+    </div>
+    <form class="atelier-form" novalidate>
+      <div class="atelier-fields atelier-fields-5">
+        <div class="atelier-field">
+          <span class="num">i.</span>
+          <label for="at-mode">How you travel</label>
+          <select id="at-mode" name="mode" required>
+            <option value="">Choose your company</option>
+            <option value="group">With a small group</option>
+            <option value="private">Privately</option>
+          </select>
+          <p class="atelier-note"></p>
+        </div>
+        <div class="atelier-field">
+          <span class="num">ii.</span>
+          <label for="at-days">Your time</label>
+          <select id="at-days" name="days" required>
+            <option value="">Choose a length</option>
+            <option value="d10">Up to 10 days</option>
+            <option value="d14">11 to 14 days</option>
+            <option value="d18">15 to 18 days</option>
+            <option value="d22">19 days or more</option>
+          </select>
+          <p class="atelier-note"></p>
+        </div>
+        <div class="atelier-field">
+          <span class="num">iii.</span>
+          <span class="atelier-label" id="at-interest-label">What draws you</span>
+          <div class="atelier-ticks" role="group" aria-labelledby="at-interest-label">
+            <label><input type="checkbox" name="interest" value="history"><span>History</span></label>
+            <label><input type="checkbox" name="interest" value="culture"><span>Culture</span></label>
+            <label><input type="checkbox" name="interest" value="heritage"><span>Heritage</span></label>
+            <label><input type="checkbox" name="interest" value="art"><span>Art &amp; Craft</span></label>
+            <label><input type="checkbox" name="interest" value="wildlife"><span>Wildlife</span></label>
+            <label><input type="checkbox" name="interest" value="wellness"><span>Wellness</span></label>
+          </div>
+          <p class="atelier-note">Tick all that apply</p>
+        </div>
+        <div class="atelier-field">
+          <span class="num">iv.</span>
+          <label for="at-pace">Your pace</label>
+          <select id="at-pace" name="pace" required>
+            <option value="">Choose a tempo</option>
+            <option value="leisurely">Leisurely</option>
+            <option value="balanced">Balanced</option>
+            <option value="spirited">Spirited</option>
+          </select>
+          <p class="atelier-note"></p>
+        </div>
+        <div class="atelier-field">
+          <span class="num">v.</span>
+          <label for="at-tier">Your category</label>
+          <select id="at-tier" name="tier" required>
+            <option value="">Choose a category</option>
+            <option value="luxury">Luxury</option>
+            <option value="deluxe">Deluxe</option>
+            <option value="first">First Class</option>
+          </select>
+          <p class="atelier-note"></p>
+        </div>
+      </div>
+      <div class="atelier-narrow">
+        <p class="atelier-count" role="status" aria-live="polite"></p>
+        <ul class="atelier-field-list"></ul>
+      </div>
+      <div class="atelier-submit">
+        <button type="submit" class="atelier-btn">Show my journey</button>
+        <p class="atelier-hint" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="atelier-result" aria-live="polite" hidden></div>
+    <p class="atelier-aside">Certain you want to travel privately? <a href="private.html">See the private journeys →</a></p>
+  </div>
+</section>
+<script src="journey-atelier.js?v=5" defer></script>
 
 <!-- BLEED -->
 <section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/hawa-mahal-jaipur.jpg" alt="Decorated horses passing the Hawa Mahal, Jaipur" loading="lazy" decoding="async">

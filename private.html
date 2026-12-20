@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Private India Tours — Tailor-Made Luxury Journeys | Travel Pals</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=28">
   <meta name="description" content="Tailor-made private India tours by Travel Pals: design your own journey through Rajasthan, Kerala, the Himalayas and more, at your own pace." />
   <link rel="canonical" href="https://travelpals.us/private.html" />
   <meta property="og:type" content="website" />
@@ -154,14 +154,14 @@
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
-<!-- The Journey Atelier: four questions, one suggested itinerary (logic in journey-atelier.js) -->
-<section class="atelier" id="atelier">
+<!-- Journey planner, private journeys only: four questions, one suggested itinerary (logic in journey-atelier.js) -->
+<section class="atelier" id="atelier" data-mode="private">
   <div class="container">
     <div class="sec-head">
-      <span class="eyebrow">The Journey Atelier</span>
-      <h2 style="margin-top:16px;">Four questions, <em>and a place to begin.</em></h2>
+      <span class="eyebrow">Let us help you begin your planning</span>
+      <h2 style="margin-top:16px;">Your private journey, <em>in four steps.</em></h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">Tell us how long you have, what draws you, and how you like to travel. We will suggest the journey to start from, and how we would shape it around you.</p>
+      <p class="lede">Answer four questions and watch our private journeys narrow to the one that suits you, with a note on how we would shape it around you.</p>
     </div>
     <form class="atelier-form" novalidate>
       <div class="atelier-fields">
@@ -179,17 +179,16 @@
         </div>
         <div class="atelier-field">
           <span class="num">ii.</span>
-          <label for="at-interest">What draws you</label>
-          <select id="at-interest" name="interest" required>
-            <option value="">Choose an interest</option>
-            <option value="culture">Culture &amp; Living Traditions</option>
-            <option value="heritage">Heritage &amp; Palaces</option>
-            <option value="art">Art, Craft &amp; Textiles</option>
-            <option value="history">History &amp; Empires</option>
-            <option value="wildlife">Wildlife &amp; Wilderness</option>
-            <option value="wellness">Wellness &amp; Stillness</option>
-          </select>
-          <p class="atelier-note"></p>
+          <span class="atelier-label" id="at-interest-label">What draws you</span>
+          <div class="atelier-ticks" role="group" aria-labelledby="at-interest-label">
+            <label><input type="checkbox" name="interest" value="history"><span>History</span></label>
+            <label><input type="checkbox" name="interest" value="culture"><span>Culture</span></label>
+            <label><input type="checkbox" name="interest" value="heritage"><span>Heritage</span></label>
+            <label><input type="checkbox" name="interest" value="art"><span>Art &amp; Craft</span></label>
+            <label><input type="checkbox" name="interest" value="wildlife"><span>Wildlife</span></label>
+            <label><input type="checkbox" name="interest" value="wellness"><span>Wellness</span></label>
+          </div>
+          <p class="atelier-note">Tick all that apply</p>
         </div>
         <div class="atelier-field">
           <span class="num">iii.</span>
@@ -214,15 +213,19 @@
           <p class="atelier-note"></p>
         </div>
       </div>
+      <div class="atelier-narrow">
+        <p class="atelier-count" role="status" aria-live="polite"></p>
+        <ul class="atelier-field-list"></ul>
+      </div>
       <div class="atelier-submit">
-        <button type="submit" class="atelier-btn">Compose my journey</button>
+        <button type="submit" class="atelier-btn">Show my journey</button>
         <p class="atelier-hint" role="status" aria-live="polite"></p>
       </div>
     </form>
     <div class="atelier-result" aria-live="polite" hidden></div>
   </div>
 </section>
-<script src="journey-atelier.js?v=1" defer></script>
+<script src="journey-atelier.js?v=5" defer></script>
 
 
 <!-- Suggestive Itinerary feature -->

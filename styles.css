@@ -1192,20 +1192,54 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 .atelier h2 { color: var(--cream); }
 .atelier h2 em { font-style: italic; color: var(--gold-soft); }
 .atelier .lede { color: rgba(244,240,230,0.8); }
+.section-divider + .atelier { padding-top: 84px; }
+.atelier-cross { font-family: var(--display); font-style: italic; font-size: 15px; color: var(--terracotta-deep); margin: -10px 0 24px; }
+.atelier-aside { text-align: center; margin-top: 30px; font-size: 15px; color: rgba(244,240,230,0.72); }
+.atelier-aside a { color: var(--gold-soft); border-bottom: 1px solid rgba(203,176,121,0.5); padding-bottom: 2px; }
+#atelier { scroll-margin-top: 90px; }
 .atelier-form { max-width: 1080px; margin: 0 auto; }
 .atelier-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid rgba(203,176,121,0.4); background: rgba(251,248,240,0.035); }
 .atelier-field { padding: 24px 26px 20px; border-right: 1px solid rgba(203,176,121,0.28); position: relative; transition: background .25s ease; }
 .atelier-field:last-child { border-right: 0; }
+.atelier-fields-5 { grid-template-columns: repeat(6, 1fr); }
+.atelier-fields-5 .atelier-field { grid-column: span 2; }
+.atelier-fields-5 .atelier-field:nth-child(3) { border-right: 0; }
+.atelier-fields-5 .atelier-field:nth-child(-n+3) { border-bottom: 1px solid rgba(203,176,121,0.28); }
+.atelier-fields-5 .atelier-field:nth-child(n+4) { grid-column: span 3; }
 .atelier-field:focus-within { background: rgba(203,176,121,0.08); }
 .atelier-field .num { display: block; font-family: var(--display); font-style: italic; font-size: 15px; color: var(--sandstone); margin-bottom: 6px; }
-.atelier-field label { display: block; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(244,240,230,0.72); margin-bottom: 10px; }
+.atelier-field > label, .atelier-label { display: block; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(244,240,230,0.72); margin-bottom: 10px; }
 .atelier-field select { width: 100%; appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23CBB079' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center; border: 0; border-bottom: 1px solid rgba(203,176,121,0.55); color: var(--cream); font-family: var(--display); font-size: 17px; padding: 8px 22px 10px 0; cursor: pointer; border-radius: 0; text-overflow: ellipsis; }
 .atelier-field select:focus { outline: none; border-bottom-color: var(--gold-soft); }
 .atelier-field select:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 4px; }
 .atelier-field select:invalid, .atelier-field select option[value=""] { color: rgba(244,240,230,0.55); }
 .atelier-field select option { color: var(--ink); background: var(--cream); font-family: var(--sans); }
+.atelier-ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 14px; padding: 6px 0 2px; }
+.atelier-ticks label { display: flex; align-items: center; gap: 9px; font-family: var(--display); font-size: 15.5px; color: var(--cream); cursor: pointer; }
+.atelier-ticks input { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; border: 1px solid var(--sandstone); background: transparent; cursor: pointer; position: relative; transition: background .2s ease; }
+.atelier-ticks input:checked { background: var(--sandstone); }
+.atelier-ticks input:checked::after { content: ""; position: absolute; left: 4.5px; top: 1px; width: 4px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.atelier-ticks input:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 3px; }
+.atelier-field.is-missing .atelier-ticks input { border-color: var(--terracotta); }
 .atelier-note { min-height: 21px; margin-top: 9px; font-size: 13.5px; line-height: 1.5; color: rgba(244,240,230,0.66); font-style: italic; }
 .atelier-field.is-missing select { border-bottom-color: var(--terracotta); }
+.atelier-narrow { margin-top: 30px; text-align: center; }
+.atelier-count { font-family: var(--display); font-style: italic; font-size: 16px; color: var(--gold-soft); margin-bottom: 18px; min-height: 26px; }
+.atelier-field-list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.atelier-field-list li { transition: opacity .45s ease, transform .45s ease; }
+.atelier-field-list a { display: block; padding: 10px 18px 11px; border: 1px solid rgba(203,176,121,0.5); background: rgba(203,176,121,0.07); text-align: left; transition: background .25s ease; }
+.atelier-field-list a:hover { background: rgba(203,176,121,0.16); }
+.atelier-field-list .n { display: block; font-family: var(--display); font-size: 15px; color: var(--cream); line-height: 1.3; }
+.atelier-field-list .m { display: block; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sandstone); margin-top: 3px; }
+.atelier-field-list li.is-out { opacity: 0.26; transform: scale(0.97); }
+.atelier-field-list li.is-out a { border-color: rgba(203,176,121,0.2); background: none; }
+.atelier-field-list li.is-out .n { text-decoration: line-through; text-decoration-color: rgba(203,176,121,0.6); }
+@media (prefers-reduced-motion: reduce) { .atelier-field-list li { transition: none; } }
+.atelier-next { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 20px; border: 1px solid rgba(203,176,121,0.4); counter-reset: nx; }
+.atelier-next li { counter-increment: nx; padding: 20px 24px; font-size: 14.5px; line-height: 1.55; color: rgba(244,240,230,0.8); border-right: 1px solid rgba(203,176,121,0.28); }
+.atelier-next li:last-child { border-right: 0; }
+.atelier-next li::before { content: counter(nx, lower-roman) "."; display: block; font-family: var(--display); font-style: italic; color: var(--sandstone); margin-bottom: 4px; }
+.atelier-next b { font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--cream); margin-right: 4px; }
 .atelier-submit { text-align: center; margin-top: 34px; }
 .atelier-btn { display: inline-block; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; color: var(--ink); background: linear-gradient(180deg, #E2CD95 0%, var(--sandstone) 55%, var(--gold) 100%); border: 1px solid var(--gold-soft); padding: 17px 40px; cursor: pointer; border-radius: 0; transition: filter .2s ease, transform .2s ease; }
 .atelier-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -1243,16 +1277,25 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 @media (max-width: 900px) {
   .atelier { padding: 64px 0 68px; }
   .atelier::before { inset: 10px; } .atelier::after { display: none; }
-  .atelier-fields { grid-template-columns: 1fr 1fr; }
+  .atelier-fields, .atelier-fields-5 { grid-template-columns: 1fr 1fr; }
+  .atelier-fields-5 .atelier-field, .atelier-fields-5 .atelier-field:nth-child(n+4) { grid-column: auto; }
+  .atelier-fields-5 .atelier-field:nth-child(odd) { border-right: 1px solid rgba(203,176,121,0.28); }
+  .atelier-fields-5 .atelier-field:nth-child(even) { border-right: 0; }
+  .atelier-fields-5 .atelier-field:nth-child(-n+4) { border-bottom: 1px solid rgba(203,176,121,0.28); }
+  .atelier-fields-5 .atelier-field:last-child { grid-column: 1 / -1; border-right: 0; }
   .atelier-field:nth-child(2) { border-right: 0; }
   .atelier-field:nth-child(-n+2) { border-bottom: 1px solid rgba(203,176,121,0.28); }
   .atelier-card { grid-template-columns: 1fr; }
+  .atelier-next { grid-template-columns: 1fr; }
+  .atelier-next li { border-right: 0; border-bottom: 1px solid rgba(203,176,121,0.28); }
+  .atelier-next li:last-child { border-bottom: 0; }
   .atelier-photo { min-height: 0; height: 62vw; max-height: 380px; }
   .atelier-body { padding: 32px 26px 30px; }
 }
 @media (max-width: 560px) {
-  .atelier-fields { grid-template-columns: 1fr; }
-  .atelier-field { border-right: 0; border-bottom: 1px solid rgba(203,176,121,0.28); }
+  .atelier-fields, .atelier-fields-5 { grid-template-columns: 1fr; }
+  .atelier-fields-5 .atelier-field:last-child { grid-column: auto; }
+  .atelier-field, .atelier-fields-5 .atelier-field:nth-child(odd) { border-right: 0; border-bottom: 1px solid rgba(203,176,121,0.28); }
   .atelier-field:last-child { border-bottom: 0; }
   .atelier-cols { grid-template-columns: 1fr; gap: 18px; }
   .atelier-btn { padding: 16px 26px; letter-spacing: 0.22em; }
