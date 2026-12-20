@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Private India Tours — Tailor-Made Luxury Journeys | Travel Pals</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
   <meta name="description" content="Tailor-made private India tours by Travel Pals: design your own journey through Rajasthan, Kerala, the Himalayas and more, at your own pace." />
   <link rel="canonical" href="https://travelpals.us/private.html" />
   <meta property="og:type" content="website" />
@@ -179,17 +179,16 @@
         </div>
         <div class="atelier-field">
           <span class="num">ii.</span>
-          <label for="at-interest">What draws you</label>
-          <select id="at-interest" name="interest" required>
-            <option value="">Choose an interest</option>
-            <option value="culture">Culture &amp; Living Traditions</option>
-            <option value="heritage">Heritage &amp; Palaces</option>
-            <option value="art">Art, Craft &amp; Textiles</option>
-            <option value="history">History &amp; Empires</option>
-            <option value="wildlife">Wildlife &amp; Wilderness</option>
-            <option value="wellness">Wellness &amp; Stillness</option>
-          </select>
-          <p class="atelier-note"></p>
+          <span class="atelier-label" id="at-interest-label">What draws you</span>
+          <div class="atelier-ticks" role="group" aria-labelledby="at-interest-label">
+            <label><input type="checkbox" name="interest" value="history"><span>History</span></label>
+            <label><input type="checkbox" name="interest" value="culture"><span>Culture</span></label>
+            <label><input type="checkbox" name="interest" value="heritage"><span>Heritage</span></label>
+            <label><input type="checkbox" name="interest" value="art"><span>Art &amp; Craft</span></label>
+            <label><input type="checkbox" name="interest" value="wildlife"><span>Wildlife</span></label>
+            <label><input type="checkbox" name="interest" value="wellness"><span>Wellness</span></label>
+          </div>
+          <p class="atelier-note">Tick all that apply</p>
         </div>
         <div class="atelier-field">
           <span class="num">iii.</span>
@@ -226,7 +225,7 @@
     <div class="atelier-result" aria-live="polite" hidden></div>
   </div>
 </section>
-<script src="journey-atelier.js?v=3" defer></script>
+<script src="journey-atelier.js?v=4" defer></script>
 
 
 <!-- Suggestive Itinerary feature -->

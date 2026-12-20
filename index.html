@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
   <meta name="description" content="Travel Pals designs small-group and private India tours: Rajasthan, the Golden Triangle, Kerala and beyond. Boutique journeys hosted with 30 years&#x27; expertise." />
   <link rel="canonical" href="https://travelpals.us/" />
   <meta property="og:type" content="website" />
@@ -250,17 +250,16 @@
         </div>
         <div class="atelier-field">
           <span class="num">iii.</span>
-          <label for="at-interest">What draws you</label>
-          <select id="at-interest" name="interest" required>
-            <option value="">Choose an interest</option>
-            <option value="culture">Culture &amp; Living Traditions</option>
-            <option value="heritage">Heritage &amp; Palaces</option>
-            <option value="art">Art, Craft &amp; Textiles</option>
-            <option value="history">History &amp; Empires</option>
-            <option value="wildlife">Wildlife &amp; Wilderness</option>
-            <option value="wellness">Wellness &amp; Stillness</option>
-          </select>
-          <p class="atelier-note"></p>
+          <span class="atelier-label" id="at-interest-label">What draws you</span>
+          <div class="atelier-ticks" role="group" aria-labelledby="at-interest-label">
+            <label><input type="checkbox" name="interest" value="history"><span>History</span></label>
+            <label><input type="checkbox" name="interest" value="culture"><span>Culture</span></label>
+            <label><input type="checkbox" name="interest" value="heritage"><span>Heritage</span></label>
+            <label><input type="checkbox" name="interest" value="art"><span>Art &amp; Craft</span></label>
+            <label><input type="checkbox" name="interest" value="wildlife"><span>Wildlife</span></label>
+            <label><input type="checkbox" name="interest" value="wellness"><span>Wellness</span></label>
+          </div>
+          <p class="atelier-note">Tick all that apply</p>
         </div>
         <div class="atelier-field">
           <span class="num">iv.</span>
@@ -298,7 +297,7 @@
     <p class="atelier-aside">Certain you want to travel privately? <a href="private.html">See the private journeys →</a></p>
   </div>
 </section>
-<script src="journey-atelier.js?v=3" defer></script>
+<script src="journey-atelier.js?v=4" defer></script>
 
 <!-- BLEED -->
 <section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/hawa-mahal-jaipur.jpg" alt="Decorated horses passing the Hawa Mahal, Jaipur" loading="lazy" decoding="async">

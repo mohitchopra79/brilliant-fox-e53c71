@@ -6,7 +6,9 @@
    modes    = 'group' (fixed small-group departure), 'private', or both
    when     = dates line, shown for group departures;  group = who travels
    days     = length as published;  range = lengths it bends to comfortably
-   fit      = how strongly it answers each interest, 0 (not at all) to 3 (its whole point)
+   fit      = how strongly it answers each interest, 0 (not at all) to 3 (its whole point); 2 or more
+              keeps it on the list. History, culture and heritage are 2+ on every sightseeing journey,
+              so ticking those keeps them all; art, wildlife and wellness single out the specialists.
    pace     = its natural tempo;  tier = the category it is published in (a list when the same
               itinerary is offered in more than one);  first = favoured for a first visit to India */
 (function () {
@@ -49,13 +51,13 @@
       modes: ['group'], when: '8 to 21 February 2027', group: '10 to 15 travellers, hosted by Mary Crave', enquiry: 'Nagaur Cattle Fair · February 2027',
       length: '13 nights', route: 'Delhi · Agra · Jaipur · Nagaur · Jodhpur · Ghanerao · Udaipur · Mumbai',
       blurb: 'Rajasthan timed to the second-largest cattle fair in India: moustaches, marigolds, camel races and the Mirchi Bazaar, the country\u2019s largest red-chilli market.',
-      fit: { culture: 3, heritage: 2, art: 1, history: 1, wildlife: 0, wellness: 0 } },
+      fit: { culture: 3, heritage: 2, art: 1, history: 2, wildlife: 0, wellness: 0 } },
     { id: 'stitching', name: 'Stitching Tracks', url: 'tour-feb-2027-stitching.html', img: 'images/stitching-kantha-circle.jpg',
       alt: 'Women stitching kantha embroidery', days: 18, range: [16, 20], pace: 'balanced', tier: 'deluxe',
       modes: ['group'], when: '10 to 27 February 2027', group: '10 to 15 travellers, hosted by Pat Archibald', enquiry: 'Stitching Tracks · February 2027',
       length: '17 nights', route: 'Kolkata · Varanasi · Lucknow · Chandigarh · Shimla · Amritsar',
       blurb: 'A textile journey across India: kantha, brocade, chikankari, Himachali knit and phulkari, joined by vintage railways and the narrow-gauge climb to Shimla.',
-      fit: { culture: 2, heritage: 1, art: 3, history: 1, wildlife: 0, wellness: 0 } },
+      fit: { culture: 2, heritage: 2, art: 3, history: 2, wildlife: 0, wellness: 0 } },
     { id: 'incredible', name: 'Incredible India', url: 'tour-incredible-india-2027.html', img: 'images/udaipur-lake-night.jpg',
       alt: 'Lake Pichola at Udaipur by night', days: 14, range: [12, 16], pace: 'balanced', tier: 'deluxe', first: true,
       modes: ['group'], when: 'Five departures, September 2027 to March 2028', group: 'A small group, with Pushkar Fair and Holi departures', enquiry: 'General enquiry',
@@ -73,12 +75,12 @@
       modes: ['group', 'private'], when: 'Year-round, guaranteed with two travellers', group: 'Escorted, with private guides at every stop', enquiry: 'Exotic Luxury · Bespoke Departures',
       length: '13 nights', route: 'Delhi · Agra · Ranthambore · Jaipur · Udaipur · Mumbai',
       blurb: 'Five thousand years of India told through its landmark hotels: Rajput citadels, the marble of the Mughals, Lutyens\u2019 Delhi and colonial Bombay, with an Oberoi or a Taj in every city.',
-      fit: { culture: 1, heritage: 3, art: 1, history: 3, wildlife: 2, wellness: 0 } },
+      fit: { culture: 2, heritage: 3, art: 1, history: 3, wildlife: 2, wellness: 0 } },
     { id: 'kerala', name: 'North to Kerala', url: 'private-north-kerala.html', img: 'images/kerala-houseboat-backwaters.jpg',
       alt: 'A houseboat on the Kerala backwaters', days: 19, range: [15, 22], pace: 'leisurely', tier: 'luxury', first: true, modes: ['private'],
       length: '18 nights', route: 'Delhi · Agra · Ranthambore · Jaipur · Udaipur · Mumbai · Cochin · Backwaters · Kumarakom',
       blurb: 'Both Indias in one journey: Mughal forts, tiger country and the lake palaces of the north, then a houseboat through the green waterways of the south.',
-      fit: { culture: 3, heritage: 2, art: 2, history: 1, wildlife: 2, wellness: 1 } },
+      fit: { culture: 3, heritage: 2, art: 2, history: 2, wildlife: 2, wellness: 1 } },
     { id: 'quint', name: 'Quintessential India', url: 'private-quintessential.html', img: 'images/varanasi-ghats.jpg',
       alt: 'The ghats of Varanasi on the Ganges', days: 22, range: [17, 24], pace: 'balanced', tier: ['luxury', 'deluxe'], modes: ['private'],
       length: '21 nights', route: 'Delhi · Shimla · Mumbai · Pench · Kanha · Varanasi · Agra · Ranthambore · Jaipur · Udaipur',
@@ -101,6 +103,12 @@
       fit: { culture: 0, heritage: 1, art: 0, history: 0, wildlife: 0, wellness: 3 } }
   ];
 
+  /* Interests are tick-boxes: a journey answers them if it answers any one that is ticked.
+     pick() is the ticked interest a given journey answers best. */
+  function pick(j, a) { return a.interests.slice().sort(function (x, y) { return j.fit[y] - j.fit[x]; })[0]; }
+  function fitOf(j, a) { return j.fit[pick(j, a)]; }
+  function names(keys, joiner) { return keys.map(function (k) { return INTEREST[k].label; }).join(joiner); }
+
   function tiers(j) { return [].concat(j.tier); }
   function tierGap(j, t) { return Math.min.apply(null, tiers(j).map(function (x) { return Math.abs(TIER[x].n - TIER[t].n); })); }
   function hasTier(j, t) { return tiers(j).indexOf(t) > -1; }
@@ -109,7 +117,7 @@
   /* Scoring and narrowing both cope with questions not yet answered. */
   function score(j, a) {
     var s = 0;
-    if (a.interest) s += j.fit[a.interest] * 10;
+    if (a.interest) s += fitOf(j, a) * 10 + a.interests.filter(function (k) { return j.fit[k] >= 2; }).length;
     if (a.days) {
       var mid = DAYS[a.days].mid, gap = mid < j.range[0] ? j.range[0] - mid : (mid > j.range[1] ? mid - j.range[1] : 0);
       s += Math.max(-10, 14 - gap * 3);
@@ -124,7 +132,7 @@
   function fits(j, a) {
     if (a.mode && j.modes.indexOf(a.mode) < 0) return false;
     if (a.days && (DAYS[a.days].mid < j.range[0] || DAYS[a.days].mid > j.range[1])) return false;
-    if (a.interest && j.fit[a.interest] < 2) return false;
+    if (a.interest && fitOf(j, a) < 2) return false;
     /* a private journey is re-timed and re-cast to order, so pace and category only rule out fixed departures */
     if (a.mode === 'private') return true;
     if (a.pace && Math.abs(PACE[j.pace].n - PACE[a.pace].n) > 1) return false;
@@ -133,7 +141,7 @@
   }
 
   function reasons(j, a) {
-    var out = [], f = j.fit[a.interest], name = INTEREST[a.interest].label;
+    var it = pick(j, a), out = [], f = j.fit[it], name = INTEREST[it].label;
     var fixed = a.as === 'group';
     out.push(f === 3 ? 'It is built around your interest: ' + name.toLowerCase() + '.'
       : f === 2 ? 'Your interest, ' + name.toLowerCase() + ', runs through most of its chapters.'
@@ -160,7 +168,9 @@
     else if (mid > j.range[1]) out.push('Published at ' + j.length + '. With ' + DAYS[a.days].label + ' in hand, we would add a chapter or lengthen the stays you care about most.');
     if (j.pace !== a.pace) out.push('Re-timed to a ' + PACE[a.pace].label.toLowerCase() + ' pace: ' + PACE[a.pace].note + '.');
     if (!hasTier(j, a.tier)) out.push('Hotels re-cast in ' + TIER[a.tier].label + ': ' + TIER[a.tier].note + '.');
-    if (j.fit[a.interest] < 3) out.push('For ' + INTEREST[a.interest].label.toLowerCase() + ', we would add ' + INTEREST[a.interest].add + '.');
+    a.interests.filter(function (k) { return j.fit[k] < 3; }).slice(0, 2).forEach(function (k) {
+      out.push('For ' + INTEREST[k].label.toLowerCase() + ', we would add ' + INTEREST[k].add + '.');
+    });
     if (!out.length) out.push('Very little. Your dates, your hotels of choice and the small things that make it yours.');
     return out;
   }
@@ -186,7 +196,9 @@
 
   function answers() {
     var a = {};
-    fields.forEach(function (k) { a[k] = form.elements[k].value; });
+    fields.forEach(function (k) { if (k !== 'interest') a[k] = form.elements[k].value; });
+    a.interests = Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (c) { return c.value; });
+    a.interest = a.interests.join(',');
     if (fixedMode) a.mode = fixedMode;
     return a;
   }
@@ -202,8 +214,8 @@
     else {
       top = mine[0].j;
       /* nothing of the kind they asked for is built around their interest: cross over, and say so */
-      var better = ranked.filter(function (r) { return a.interest && r.j.fit[a.interest] >= 2; })[0];
-      if (a.interest && top.fit[a.interest] < 2 && better) { top = better.j; crossed = mode && !runs(top, mode); }
+      var better = ranked.filter(function (r) { return a.interest && fitOf(r.j, a) >= 2; })[0];
+      if (a.interest && fitOf(top, a) < 2 && better) { top = better.j; crossed = mode && !runs(top, mode); }
     }
     var rest = (left.length > 1 ? left : ranked).filter(function (r) { return r.j !== top; });
     return { top: top, next: rest[0].j, left: left.map(function (r) { return r.j; }), crossed: crossed };
@@ -227,9 +239,9 @@
   function compose(scroll) {
     var a = answers(), missing = false;
     fields.forEach(function (k) {
-      var el = form.elements[k];
-      el.parentNode.classList.toggle('is-missing', !el.value);
-      if (!el.value) missing = true;
+      var cell = k === 'interest' ? form.querySelector('.atelier-ticks').parentNode : form.elements[k].parentNode;
+      cell.classList.toggle('is-missing', !a[k]);
+      if (!a[k]) missing = true;
     });
     if (missing) { hint.textContent = 'Please answer every question, and we will suggest a journey.'; return; }
     hint.textContent = '';
@@ -239,12 +251,12 @@
     var nextAs = runs(next, mode) ? mode : next.modes[0];
 
     var brief = 'From the journey planner: ' + top.name + ' as a starting point. '
-      + 'Travelling: ' + MODE[mode].label + '. Time: ' + DAYS[a.days].label + '. Interest: ' + INTEREST[a.interest].label + '. Pace: ' + PACE[a.pace].label + '. Category: ' + TIER[a.tier].label + '.';
+      + 'Travelling: ' + MODE[mode].label + '. Time: ' + DAYS[a.days].label + '. Interests: ' + names(a.interests, ', ') + '. Pace: ' + PACE[a.pace].label + '. Category: ' + TIER[a.tier].label + '.';
     var topic = a.as === 'group' && top.enquiry ? top.enquiry : 'A private, tailor-made journey';
     var enquire = 'contact.html?interest=' + encodeURIComponent(topic) + '&brief=' + encodeURIComponent(brief);
     var kind = { group: 'Small-group departure', 'private': 'Private journey' };
     var cross = crossed ? '<p class="atelier-cross">We have no ' + (mode === 'group' ? 'group departure' : 'private journey') + ' built around '
-      + esc(INTEREST[a.interest].label.toLowerCase()) + ', so this one is a ' + kind[a.as].toLowerCase() + '.</p>' : '';
+      + esc(names(a.interests, ' or ').toLowerCase()) + ', so this one is a ' + kind[a.as].toLowerCase() + '.</p>' : '';
 
     out.innerHTML =
       '<div class="atelier-rule"><span>Our suggestion</span></div>' +
@@ -285,7 +297,8 @@
   form.addEventListener('change', function (e) {
     var note = e.target.parentNode.querySelector('.atelier-note'), o = (NOTES[e.target.name] || {})[e.target.value];
     if (note) note.textContent = o && o.note ? cap(o.note) : '';
-    if (e.target.value) e.target.parentNode.classList.remove('is-missing');
+    var cellOf = e.target.closest('.atelier-field');
+    if (cellOf && e.target.value) cellOf.classList.remove('is-missing');
     var done = narrow();
     if (done) compose(out.hidden);
     else if (!out.hidden) { out.hidden = true; }
