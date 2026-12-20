@@ -59,16 +59,16 @@ var TP_GA_ID = 'G-3V0J6M56XW';
   /* ---- Banner ---- */
   var CSS = '.tp-cc{position:fixed;left:24px;right:24px;bottom:24px;z-index:2147483000;max-width:760px;margin:0 auto;' +
     'background:#14213D;color:#F4F0E6;border:1px solid rgba(216,194,138,.55);box-shadow:0 30px 70px -24px rgba(10,16,32,.7);' +
-    'padding:26px 30px 24px;display:flex;gap:26px;align-items:center;font-family:"Inter Tight",Inter,system-ui,sans-serif;' +
+    'padding:26px 30px 24px;display:flex;gap:26px;align-items:center;font-family:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;' +
     'opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}' +
     '.tp-cc.in{opacity:1;transform:none}' +
     '.tp-cc:before{content:"";position:absolute;left:30px;right:30px;top:9px;height:1px;background:linear-gradient(90deg,rgba(184,146,74,0),rgba(216,194,138,.9),rgba(184,146,74,0))}' +
     '.tp-cc-t{flex:1;min-width:0}' +
-    '.tp-cc-h{font-family:Fraunces,"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:400;letter-spacing:-.01em;margin:0 0 6px;color:#F4F0E6}' +
-    '.tp-cc-p{font-size:13.5px;line-height:1.6;margin:0;color:rgba(244,240,230,.82)}' +
+    '.tp-cc-h{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-size:21px;font-weight:400;letter-spacing:-.01em;margin:0 0 6px;color:#F4F0E6}' +
+    '.tp-cc-p{font-size:15.5px;line-height:1.6;margin:0;color:rgba(244,240,230,.82)}' +
     '.tp-cc-p a{color:#D8C28A;text-decoration:underline;text-underline-offset:3px}' +
     '.tp-cc-b{display:flex;gap:10px;flex-shrink:0}' +
-    '.tp-cc button{font:500 12px/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;' +
+    '.tp-cc button{font:600 13px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;' +
     'padding:14px 22px;border-radius:100px;border:1px solid rgba(216,194,138,.75);background:transparent;color:#F4F0E6;transition:background .2s,color .2s,border-color .2s}' +
     '.tp-cc button:hover,.tp-cc button:focus-visible{background:#F4F0E6;color:#14213D;border-color:#F4F0E6;outline:none}' +
     '.tp-cc-link{background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85}' +
