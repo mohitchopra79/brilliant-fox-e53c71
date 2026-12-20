@@ -1192,6 +1192,9 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 .atelier h2 { color: var(--cream); }
 .atelier h2 em { font-style: italic; color: var(--gold-soft); }
 .atelier .lede { color: rgba(244,240,230,0.8); }
+.atelier-invite { padding: 72px 0 76px; }
+.section-divider + .atelier-invite { padding-top: 72px; }
+#atelier { scroll-margin-top: 90px; }
 .atelier-form { max-width: 1080px; margin: 0 auto; }
 .atelier-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid rgba(203,176,121,0.4); background: rgba(251,248,240,0.035); }
 .atelier-field { padding: 24px 26px 20px; border-right: 1px solid rgba(203,176,121,0.28); position: relative; transition: background .25s ease; }
