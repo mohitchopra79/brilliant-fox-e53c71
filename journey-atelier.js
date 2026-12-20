@@ -19,7 +19,8 @@
   if (!root) return;
 
   var DAYS = {
-    d10: { label: 'up to 10 days', mid: 9, note: 'One region, seen properly' },
+    d7:  { label: 'about a week', mid: 7, note: 'A first taste of India' },
+    d10: { label: '8 to 10 days', mid: 9, note: 'One region, seen properly' },
     d14: { label: '11 to 14 days', mid: 13, note: 'The classic first journey' },
     d18: { label: '15 to 18 days', mid: 17, note: 'North and south together' },
     d22: { label: '19 days or more', mid: 22, note: 'The grand tour' }
@@ -39,17 +40,13 @@
   };
   var TIER = {
     luxury:  { label: 'Luxury', n: 0, note: 'palace and landmark hotels of the Oberoi and Taj order' },
-    deluxe:  { label: 'Deluxe', n: 1, note: 'five-star and boutique heritage hotels' },
-    first:   { label: 'First Class', n: 2, note: 'well-chosen four-star hotels with character' }
+    deluxe:  { label: 'Deluxe', n: 1, note: 'five-star and boutique heritage hotels' }
   };
 
   var MODE = {
     group:   { label: 'Small group', note: 'A handful of fellow travellers, one trusted guide, set dates' },
     'private': { label: 'Private', note: 'Your own dates, your own car and guide' }
   };
-
-  /* Ananda in the Himalayas' own photographs, as used on pure-awakening.html */
-  var ANANDA = 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/Gallery/gallerylandscape44/General/';
 
   var JOURNEYS = [
     { id: 'nagaur', name: 'Spirit of Rajasthan & the Nagaur Fair', url: 'tour-feb-2027.html', img: 'images/nagaur-cattle-fair.jpg',
@@ -72,7 +69,7 @@
       fit: { culture: 3, heritage: 3, art: 1, history: 2, wildlife: 2, wellness: 0 } },
     { id: 'gt', name: 'The Golden Triangle', url: 'golden-triangle.html', img: 'images/taj-mahal-archway.jpg',
       alt: 'The Taj Mahal framed by a sandstone archway', days: 8, range: [7, 14], pace: 'balanced', tier: ['luxury', 'deluxe'], first: true,
-      modes: ['group'], when: 'Every Saturday, October to March', group: '2 to 16 guests, guaranteed with two', enquiry: 'Golden Triangle · Weekly Departures',
+      modes: ['group', 'private'], when: 'Every Saturday, October to March', group: '2 to 16 guests, guaranteed with two', enquiry: 'Golden Triangle · Weekly Departures',
       length: '7 nights, extendable to 21', route: 'Delhi · Agra · Jaipur',
       blurb: 'Three Mughal cities in eight days, with proper time in each: the Taj at dawn, Amber Fort, the spice lanes of Old Delhi. Varanasi, Udaipur, Ranthambore or Kerala can be added as chapters.',
       fit: { culture: 2, heritage: 3, art: 1, history: 3, wildlife: 1, wellness: 0 } },
@@ -102,7 +99,7 @@
       length: '13 nights', route: 'Three forests of central India · Agra',
       blurb: 'Thirteen nights, three forests and one Taj Mahal. Two drives a day in an open 4\u00d74 with your own naturalist, and lodges of a dozen suites rather than sixty rooms.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 3, wellness: 0 } },
-    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: [ANANDA + 'Wellness_Yoga_Meditation_1.jpg', ANANDA + 'Wellness_Yoga_3.jpg', ANANDA + 'Wellness_Ayurveda_therapy_2.jpg'],
+    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: ['images/ananda-meditation.jpg', 'images/ananda-yoga.jpg', 'images/ananda-ayurveda.jpg'],
       alt: ['Meditation between the palace columns at Ananda in the Himalayas', 'A yoga session at Ananda', 'An Ayurvedic oil treatment at Ananda'], days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
       length: '5 to 21 nights', route: 'Ananda in the Himalayas, above Rishikesh',
       blurb: 'A palace estate in the Himalayan foothills and a doctor who writes your week: Ayurveda, yoga and meditation, with the rest of India built around it.',

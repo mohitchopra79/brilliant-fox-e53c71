@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=31">
   <meta name="description" content="Travel Pals designs small-group and private India tours: Rajasthan, the Golden Triangle, Kerala and beyond. Boutique journeys hosted with 30 years&#x27; expertise." />
   <link rel="canonical" href="https://travelpals.us/" />
   <meta property="og:type" content="website" />
@@ -109,10 +109,13 @@
     <div class="hr-gold" style="width:54px; margin:16px 0 0;"></div>
     <h1 class="hero-title">Incredible India,<br/><em>quietly curated.</em></h1>
     <p class="hero-sub">Private and small-group journeys through India's palaces, deserts and lake cities, with nights in the finest heritage hotels and palace suites. We arrange each detail, from the marigold welcome to a candle-lit dinner on the water.</p>
+    <!-- The invitation to the journey planner: a line that keeps changing its promise, then the gold button -->
+    <p class="hero-dream" aria-label="Picture the Taj Mahal at first light">Picture <span class="hero-dream-word" id="hero-dream-word" aria-hidden="true">the Taj Mahal at first light</span></p>
     <div class="hero-actions">
-      <a href="tours.html" class="btn">Explore Group Tours</a>
-      <a href="private.html" class="btn btn-ghost">Plan a Private Journey</a>
+      <a href="#atelier" class="btn btn-gold">Start Dreaming of India <span aria-hidden="true">→</span></a>
+      <a href="tours.html" class="btn btn-ghost">Explore Group Tours</a>
     </div>
+    <p class="hero-dream-note">Five questions, and we will show you the journey that is yours.</p>
   </div>
   <div class="hero-meta">
     Established 1994 · Delhi<br/>30+ years of bespoke India travel
@@ -215,6 +218,34 @@
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
+<!-- Floating invitation: follows the visitor between the hero and the planner -->
+<a href="#atelier" class="dream-float" id="dream-float" hidden><span class="dream-float-k">Never been to India?</span><span class="dream-float-t">Start dreaming <span aria-hidden="true">→</span></span></a>
+<script>
+(function () {
+  /* the hero line cycles through the moments our journeys are built around */
+  var word = document.getElementById('hero-dream-word');
+  var dreams = ['the Taj Mahal at first light', 'a palace afloat on a lake', 'a tiger crossing the track', 'a houseboat on the backwaters', 'a desert fair in full colour', 'a week of Himalayan stillness'];
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (word && !still) {
+    var n = 0;
+    setInterval(function () {
+      word.classList.add('is-leaving');
+      setTimeout(function () { n = (n + 1) % dreams.length; word.textContent = dreams[n]; word.classList.remove('is-leaving'); }, 520);
+    }, 3200);
+  }
+  /* the floating invitation shows once the hero button has scrolled away, and steps aside at the planner */
+  var pill = document.getElementById('dream-float'), cta = document.querySelector('.hero .btn-gold'), planner = document.getElementById('atelier');
+  if (!pill || !cta || !('IntersectionObserver' in window)) return;
+  var seen = { cta: true, planner: false, past: false };
+  function update() { var on = !seen.cta && !seen.planner && !seen.past; pill.hidden = false; pill.classList.toggle('is-on', on); pill.tabIndex = on ? 0 : -1; }
+  new IntersectionObserver(function (e) { seen.cta = e[0].isIntersecting; update(); }).observe(cta);
+  document.addEventListener('DOMContentLoaded', function () {
+    planner = document.getElementById('atelier');
+    if (planner) new IntersectionObserver(function (e) { seen.planner = e[0].isIntersecting; seen.past = !seen.planner && e[0].boundingClientRect.top < 0; update(); }).observe(planner);
+  });
+})();
+</script>
+
 <!-- JOURNEY PLANNER: five questions over every journey, group and private (logic in journey-atelier.js) -->
 <section class="atelier" id="atelier">
   <div class="container">
@@ -241,7 +272,8 @@
           <label for="at-days">Your time</label>
           <select id="at-days" name="days" required>
             <option value="">Choose a length</option>
-            <option value="d10">Up to 10 days</option>
+            <option value="d7">7 days</option>
+            <option value="d10">8 to 10 days</option>
             <option value="d14">11 to 14 days</option>
             <option value="d18">15 to 18 days</option>
             <option value="d22">19 days or more</option>
@@ -279,7 +311,6 @@
             <option value="">Choose a category</option>
             <option value="luxury">Luxury</option>
             <option value="deluxe">Deluxe</option>
-            <option value="first">First Class</option>
           </select>
           <p class="atelier-note"></p>
         </div>
@@ -297,7 +328,7 @@
     <p class="atelier-aside">Certain you want to travel privately? <a href="private.html">See the private journeys →</a></p>
   </div>
 </section>
-<script src="journey-atelier.js?v=8" defer></script>
+<script src="journey-atelier.js?v=11" defer></script>
 
 <!-- BLEED -->
 <section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/hawa-mahal-jaipur.jpg" alt="Decorated horses passing the Hawa Mahal, Jaipur" loading="lazy" decoding="async">
