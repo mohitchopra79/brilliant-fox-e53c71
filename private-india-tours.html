@@ -34,7 +34,8 @@
   .lp-form .sub { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 15.5px; margin: 0 0 22px; }
   .lp-form .field { margin-bottom: 14px; }
   .lp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .lp-form button.btn { width: 100%; cursor: pointer; margin-top: 6px; }
+  .lp-form button.btn { width: 100%; cursor: pointer; margin-top: 6px; white-space: normal; line-height: 1.35; }
+  #enquire { scroll-margin-top: 104px; }
   .lp-form .fine { font-size: 13.5px; color: var(--ink-soft); text-align: center; margin: 14px 0 0; }
   .lp-mob-cta { display: none; margin-top: 26px; background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .lp-cards { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -88,7 +89,7 @@
 
       <div id="enquire">
         <form class="form-card lp-form" action="https://formsubmit.co/mohit@travelpals.in" method="POST" onsubmit="return lpSubmit();">
-          <h2>Request your proposal</h2>
+          <h2>Request your itinerary and price</h2>
           <p class="sub">Tell us a little. We reply personally within one business day.</p>
           <input type="hidden" name="_subject" value="Private India enquiry (ad page) from travelpals.us" />
           <input type="hidden" name="_cc" value="amit@travelpals.in" />
@@ -97,8 +98,8 @@
           <input type="hidden" name="_next" value="https://travelpals.us/thank-you.html" />
           <input type="hidden" name="Source page" value="private-india-tours.html" />
           <!-- Spam trap: hidden from people, filled in by bots. FormSubmit discards any submission where it has a value. -->
-          <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-            <label>Leave this field empty <input type="text" name="_honey" id="hp-field" tabindex="-1" autocomplete="off" /></label>
+          <div style="display:none;" aria-hidden="true">
+            <input type="text" name="_honey" id="hp-field" tabindex="-1" autocomplete="new-password" />
           </div>
           <div class="field">
             <label for="f-name">Your Name</label>
@@ -156,7 +157,7 @@
             <label for="f-msg">Anything you would love to see or do?</label>
             <textarea id="f-msg" name="Message" rows="3" placeholder="Palaces, tigers, textiles, food, a special occasion…"></textarea>
           </div>
-          <button type="submit" class="btn">Request my proposal →</button>
+          <button type="submit" class="btn">Request a detailed itinerary with price →</button>
           <p class="fine">No obligation. We never share your details.</p>
         </form>
       </div>
@@ -360,10 +361,19 @@
 <script>
   var lpShownAt = Date.now();
   /* Spam checks, as on contact.html: the hidden trap must be empty, and nobody fills this form in under three seconds. */
+  var lpHuman = 0;
+  /* Real typing, clicking or tapping inside the form marks the visitor as a person. Scripts that fill fields directly do not fire these. */
+  ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (e.isTrusted && e.target && e.target.closest && e.target.closest('form.lp-form')) lpHuman++;
+    }, true);
+  });
   function lpSubmit() {
     try {
-      if (document.getElementById('hp-field').value) return false;
+      var hp = document.getElementById('hp-field');
       if (Date.now() - lpShownAt < 3000) return false;
+      /* Browser autofill sometimes fills the hidden trap for a real visitor. If a person has been using the form, empty it and send. */
+      if (hp.value) { if (lpHuman < 2) return false; hp.value = ''; }
     } catch (e) {}
     return true;
   }
