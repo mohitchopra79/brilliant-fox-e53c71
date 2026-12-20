@@ -48,9 +48,6 @@
     'private': { label: 'Private', note: 'Your own dates, your own car and guide' }
   };
 
-  /* Ananda in the Himalayas' own photographs, as used on pure-awakening.html */
-  var ANANDA = 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/Gallery/gallerylandscape44/General/';
-
   var JOURNEYS = [
     { id: 'nagaur', name: 'Spirit of Rajasthan & the Nagaur Fair', url: 'tour-feb-2027.html', img: 'images/nagaur-cattle-fair.jpg',
       alt: 'Decorated cattle and turbaned herders at the Nagaur fair', days: 14, range: [12, 16], pace: 'balanced', tier: 'deluxe',
@@ -102,7 +99,7 @@
       length: '13 nights', route: 'Three forests of central India · Agra',
       blurb: 'Thirteen nights, three forests and one Taj Mahal. Two drives a day in an open 4\u00d74 with your own naturalist, and lodges of a dozen suites rather than sixty rooms.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 3, wellness: 0 } },
-    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: [ANANDA + 'Wellness_Yoga_Meditation_1.jpg', ANANDA + 'Wellness_Yoga_3.jpg', ANANDA + 'Wellness_Ayurveda_therapy_2.jpg'],
+    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: ['images/ananda-meditation.jpg', 'images/ananda-yoga.jpg', 'images/ananda-ayurveda.jpg'],
       alt: ['Meditation between the palace columns at Ananda in the Himalayas', 'A yoga session at Ananda', 'An Ayurvedic oil treatment at Ananda'], days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
       length: '5 to 21 nights', route: 'Ananda in the Himalayas, above Rishikesh',
       blurb: 'A palace estate in the Himalayan foothills and a doctor who writes your week: Ayurveda, yoga and meditation, with the rest of India built around it.',
