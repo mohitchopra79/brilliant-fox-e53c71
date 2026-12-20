@@ -98,8 +98,8 @@
       length: '13 nights', route: 'Three forests of central India · Agra',
       blurb: 'Thirteen nights, three forests and one Taj Mahal. Two drives a day in an open 4\u00d74 with your own naturalist, and lodges of a dozen suites rather than sixty rooms.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 3, wellness: 0 } },
-    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: 'images/munnar-tea-hills.jpg',
-      alt: 'Green hills in morning light', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
+    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: 'email-images/m-meditate.jpg',
+      alt: 'A group meditating in a forest stream', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
       length: '5 to 21 nights', route: 'Ananda in the Himalayas, above Rishikesh',
       blurb: 'A palace estate in the Himalayan foothills and a doctor who writes your week: Ayurveda, yoga and meditation, with the rest of India built around it.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 0, wellness: 3 } }
@@ -152,7 +152,7 @@
       : fixed ? 'It is the closest of our group departures to your answers, though ' + name.toLowerCase() + ' is only a small part of it.'
       : 'It is the closest of our journeys to your dates, and ' + name.toLowerCase() + ' can be written into it.');
     var mid = DAYS[a.days].mid;
-    if (mid >= j.range[0] && mid <= j.range[1]) out.push('At ' + j.length + ', it sits comfortably within your ' + DAYS[a.days].label + '.');
+    if (mid >= j.range[0] && mid <= j.range[1]) out.push('At ' + j.length + ', it sits comfortably within the time you have (' + DAYS[a.days].label + ').');
     if (j.pace === a.pace) out.push('Its natural tempo is ' + PACE[a.pace].label.toLowerCase() + ': ' + PACE[a.pace].note + '.');
     if (hasTier(j, a.tier)) out.push((tiers(j).length > 1 ? 'The same itinerary is offered in ' + tierNames(j) + '. Yours would be ' : fixed ? 'It stays in ' : 'It is already composed in ') + TIER[a.tier].label + ': ' + TIER[a.tier].note + '.');
     return out;
