@@ -3,6 +3,7 @@
      index.html    five questions, including Group or Private, over every journey
      private.html  four questions, private journeys only (data-mode="private" on the section)
    To change what is recommended, edit JOURNEYS below:
+   img      = one photo, or a list of three for a collage (with a matching list in alt)
    modes    = 'group' (fixed small-group departure), 'private', or both
    when     = dates line, shown for group departures;  group = who travels
    days     = length as published;  range = lengths it bends to comfortably
@@ -46,6 +47,9 @@
     group:   { label: 'Small group', note: 'A handful of fellow travellers, one trusted guide, set dates' },
     'private': { label: 'Private', note: 'Your own dates, your own car and guide' }
   };
+
+  /* Ananda in the Himalayas' own photographs, as used on pure-awakening.html */
+  var ANANDA = 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/Gallery/gallerylandscape44/General/';
 
   var JOURNEYS = [
     { id: 'nagaur', name: 'Spirit of Rajasthan & the Nagaur Fair', url: 'tour-feb-2027.html', img: 'images/nagaur-cattle-fair.jpg',
@@ -98,8 +102,8 @@
       length: '13 nights', route: 'Three forests of central India · Agra',
       blurb: 'Thirteen nights, three forests and one Taj Mahal. Two drives a day in an open 4\u00d74 with your own naturalist, and lodges of a dozen suites rather than sixty rooms.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 3, wellness: 0 } },
-    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: 'https://scdn.aro.ie/Sites/50/anandaspa/uploads/images/Gallery/gallerylandscape44/General/ae38ab2c-f81a-41c5-9176-fa0d8f872906.jpg',
-      alt: 'The valley below Ananda in the Himalayas, Narendra Nagar', days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
+    { id: 'ananda', name: 'Pure Awakening', url: 'pure-awakening.html', img: [ANANDA + 'Wellness_Yoga_Meditation_1.jpg', ANANDA + 'Wellness_Yoga_3.jpg', ANANDA + 'Wellness_Ayurveda_therapy_2.jpg'],
+      alt: ['Meditation between the palace columns at Ananda in the Himalayas', 'A yoga session at Ananda', 'An Ayurvedic oil treatment at Ananda'], days: 10, range: [6, 22], pace: 'leisurely', tier: 'luxury', modes: ['private'], core: 'wellness',
       length: '5 to 21 nights', route: 'Ananda in the Himalayas, above Rishikesh',
       blurb: 'A palace estate in the Himalayan foothills and a doctor who writes your week: Ayurveda, yoga and meditation, with the rest of India built around it.',
       fit: { culture: 2, heritage: 2, art: 0, history: 2, wildlife: 0, wellness: 3 } }
@@ -265,7 +269,7 @@
     out.innerHTML =
       '<div class="atelier-rule"><span>Our suggestion</span></div>' +
       '<article class="atelier-card">' +
-        '<div class="atelier-photo"><img src="' + top.img + '" alt="' + esc(top.alt) + '"><span class="atelier-tag">' + kind[a.as] + '</span></div>' +
+        '<div class="atelier-photo' + (top.img.join ? ' is-collage' : '') + '">' + [].concat(top.img).map(function (src, n) { return '<img src="' + src + '" alt="' + esc([].concat(top.alt)[n]) + '">'; }).join('') + '<span class="atelier-tag">' + kind[a.as] + '</span></div>' +
         '<div class="atelier-body">' +
           '<div class="atelier-meta">' + esc(top.length) + ' · ' + (a.as === 'group' ? '' : 'published in ') + tierNames(top) + '</div>' +
           '<h3>' + esc(top.name) + '</h3>' +
