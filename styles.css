@@ -683,11 +683,13 @@ footer.site-footer a:hover { color: var(--terracotta); }
     opacity: 1; visibility: visible; transform: none; display: none;
   }
   .nav-dropdown.open .nav-dropdown-menu { display: block; }
-  .nav-dropdown:hover .nav-dropdown-menu { display: none; }
+  .nav-dropdown:not(.nav-dropdown-groups):hover .nav-dropdown-menu { display: none; }
   .nav-dropdown.open:hover .nav-dropdown-menu { display: block; }
   /* Group Tours submenu shows expanded inline on mobile (touch has no hover) */
   .nav-dropdown-groups { display: block; }
-  .nav-dropdown-groups .nav-dropdown-menu { display: block; }
+  /* Must also hold while touched: a tap applies :hover, and hiding the list then makes the tap miss its link */
+  .nav-dropdown-groups .nav-dropdown-menu,
+  .nav-dropdown-groups:hover .nav-dropdown-menu { display: block; }
 }
 
 @media (max-width: 900px) {
