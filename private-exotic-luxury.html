@@ -18,14 +18,14 @@
   color: var(--linen); padding: 120px 0 80px;
 }
 .lux-hero .crumb { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 28px; }
-.lux-hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 84px); line-height: 1.14; color: var(--linen); max-width: 14ch; letter-spacing: -0.015em; margin-bottom: 24px; }
+.lux-hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 84px); line-height: 1.14; color: var(--linen); letter-spacing: -0.015em; margin-bottom: 24px; }
 .lux-hero h1 em { font-family: var(--serif); font-style: italic; color: var(--linen-2); font-weight: 400; }
 .lux-hero h1 { text-shadow: 0 2px 28px rgba(14,17,34,0.45); }
-.lux-hero .lede { font-family: var(--serif); font-style: italic; color: var(--linen); max-width: 30ch; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.38; position: relative; padding-top: 28px; }
+.lux-hero .lede { font-family: var(--serif); font-style: italic; color: var(--linen); max-width: 44ch; text-wrap: balance; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.38; position: relative; padding-top: 28px; }
 .lux-hero .lede::before { content: ''; position: absolute; top: 0; left: 0; width: 56px; height: 1px; background: var(--linen-2); }
 .lux-hero .hero-route { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 0; margin: 28px 0 0; padding: 0; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); }
 .lux-hero .hero-route li + li::before { content: '·'; margin: 0 14px; color: rgba(212,184,150,0.7); }
-.lux-hero .hero-note { margin-top: 22px; max-width: 54ch; font-size: 17.5px; line-height: 1.7; color: rgba(251,247,238,0.9); }
+.lux-hero .hero-note { margin-top: 22px; max-width: 58ch; text-wrap: balance; font-size: 17.5px; line-height: 1.7; color: rgba(251,247,238,0.9); }
 @media (max-width: 600px) { .lux-hero .hero-route { font-size: 11px; letter-spacing: 0.24em; } .lux-hero .hero-route li + li::before { margin: 0 9px; } .lux-hero .hero-note { font-size: 16px; } }
 .lux-hero .meta { display: flex; gap: 48px; margin-top: 48px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid rgba(212,184,150,0.3); }
 .lux-hero .meta div .k { display: block; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 8px; }
@@ -264,7 +264,7 @@
 <section class="lux-hero">
   <div class="container">
     <div class="crumb">Private Journeys · Five-Star Throughout</div>
-    <h1>Exotic <em>Luxury,</em> end to end.</h1>
+    <h1>Exotic <em>Luxury,</em><br>end to end.</h1>
     <p class="lede">Thirteen nights through five thousand years of India.</p>
     <ul class="hero-route" aria-label="The route"><li>Delhi</li><li>Agra</li><li>Ranthambore</li><li>Jaipur</li><li>Udaipur</li><li>Mumbai</li></ul>
     <p class="hero-note">An Oberoi or Taj landmark in every city, private guides at every stop, and the soft, slow pace of a journey nothing has been rushed for.</p>
@@ -390,12 +390,12 @@
       <span class="eyebrow">The Route</span>
       <h2 style="margin-top:16px;">From the Mughal north to the Arabian Sea.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">By private car through Delhi, Agra, the tiger forests of Ranthambore and Jaipur, then two short flights: to the lakes of Udaipur and on to Mumbai.</p>
+      <p class="lede">By express train from Delhi to Agra, then your own car through the tiger forests of Ranthambore to Jaipur, and two short flights: to the lakes of Udaipur and on to Mumbai.</p>
     </div>
     <div class="rm-grid">
       <figure class="rm-map">
         <div class="rmz-viewport" id="rmzViewport">
-          <img class="rmz-img" id="rmzImg" src="images/exotic-luxury-route-map.jpg" alt="Map of India showing the Exotic Luxury route: Delhi, Agra, Ranthambore and Jaipur by road, then by air to Udaipur and Mumbai" width="1700" height="2169" draggable="false">
+          <img class="rmz-img" id="rmzImg" src="images/private-exotic-luxury-route-map.jpg" alt="Map of India showing the Exotic Luxury route: Delhi to Agra by train, on to Ranthambore and Jaipur by road, then by air to Udaipur and Mumbai" width="1700" height="2169" draggable="false">
           <div class="rmz-controls">
             <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
             <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
@@ -406,7 +406,7 @@
       </figure>
       <div class="rm-side">
         <div class="rm-total">6 stops · 13 nights · 14 days</div>
-        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>3 nights</span><em>By road to Agra</em></div></li><li><b>2</b><div><strong>Agra</strong><span>2 nights</span><em>By road to Ranthambore, via Fatehpur Sikri</em></div></li><li><b>3</b><div><strong>Ranthambore</strong><span>2 nights</span><em>By road to Jaipur</em></div></li><li><b>4</b><div><strong>Jaipur</strong><span>2 nights</span><em>By air to Udaipur</em></div></li><li><b>5</b><div><strong>Udaipur</strong><span>2 nights</span><em>By air to Mumbai</em></div></li><li><b>6</b><div><strong>Mumbai</strong><span>2 nights</span></div></li></ol>
+        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>3 nights</span><em>Gatimaan Express to Agra · about 1 hr 40 min</em></div></li><li><b>2</b><div><strong>Agra</strong><span>2 nights</span><em>By road to Ranthambore, via Fatehpur Sikri</em></div></li><li><b>3</b><div><strong>Ranthambore</strong><span>2 nights</span><em>By road to Jaipur</em></div></li><li><b>4</b><div><strong>Jaipur</strong><span>2 nights</span><em>By air to Udaipur</em></div></li><li><b>5</b><div><strong>Udaipur</strong><span>2 nights</span><em>By air to Mumbai</em></div></li><li><b>6</b><div><strong>Mumbai</strong><span>2 nights</span></div></li></ol>
         <p class="rm-credit">Base map: Incredible India tourist map, © MapsofIndia.com</p>
       </div>
     </div>
@@ -524,11 +524,13 @@
       <div class="day-card">
         <div>
           <div class="day-num">Days 04 – 05</div>
-          <div class="day-where">Delhi <span class="arrow">→</span> Agra</div>
+          <div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by train, 1 hr 40 min</span></div>
           <div class="day-hotel">The Oberoi Amarvilas, Taj-facing</div>
         </div>
         <div class="day-body">
-          <p>South down the Yamuna Expressway. Every room at Amarvilas faces the Taj, with sunrise on marble that is six hundred metres away. The west gate at first light, two unhurried hours with the Taj before the crowds, then Agra Fort and Itmad-ud-Daula. Sunset from Mehtab Bagh, across the river.</p>
+          <p>The Gatimaan Express from Hazrat Nizamuddin station at 08:10, in Executive Chair Car, reaching Agra at 09:50.</p>
+          <p>You board with nothing to carry. Your luggage travels ahead in your own car, and car, driver and bags are waiting for you in Agra, so the train is simply a pleasure: a window seat, breakfast at your table, and India going by.</p>
+          <p>Every room at Amarvilas faces the Taj, with sunrise on marble that is six hundred metres away. The west gate at first light, two unhurried hours with the Taj before the crowds, then Agra Fort and Itmad-ud-Daula. Sunset from Mehtab Bagh, across the river.</p>
           <p class="moment">A second dawn at the Taj from your terrace, chai in hand, the marble already warm.</p>
         </div>
         <figure class="day-photo"><img src="images/taj-mahal-agra.jpg" alt="The Taj Mahal, Agra" loading="lazy" decoding="async"><figcaption>The Taj Mahal, Agra</figcaption></figure>
