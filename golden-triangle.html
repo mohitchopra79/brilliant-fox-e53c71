@@ -118,8 +118,13 @@
 .tier-box .btn-ghost { color: var(--linen); border-color: rgba(212,184,150,0.6); }
 .tier-box.deluxe { background: var(--linen); color: var(--ink); border-color: var(--terracotta-deep); text-align: center; }
 .tier-box.deluxe h3 { color: var(--ink); }
-.tier-box.deluxe .price-sub { color: var(--gold-deep); }
-.tier-box.deluxe p.note { max-width: 56ch; margin: 0 auto; color: var(--ink-soft); font-size: 16px; line-height: 1.7; }
+.tier-box.deluxe .price-sub { color: var(--gold-deep); margin-bottom: 16px; }
+.tier-box.deluxe p.note { max-width: 56ch; margin: 0 auto 32px; color: var(--ink-soft); font-size: 16px; line-height: 1.7; }
+.tier-box.deluxe .season { text-align: left; border-color: var(--ivory-2); }
+.tier-box.deluxe .season .k { color: var(--ink-soft); }
+.tier-box.deluxe .season .when, .tier-box.deluxe .season .amt { color: var(--ink); }
+.tier-box.deluxe .season .amt small { color: var(--ink-soft); }
+.tier-box.deluxe .season .show-price .k, .tier-box.deluxe .season .show-price .amt { color: var(--gold-deep); }
 .tier-box.deluxe .btn-ghost { color: var(--ink); border-color: var(--ink); }
 .show-offer { margin-top: 32px; background: var(--linen); border: 1px solid var(--gold); padding: 48px 56px; }
 .show-offer .eyebrow { color: var(--gold-deep); }
@@ -520,11 +525,41 @@
           <a href="#show-offer" class="btn btn-ghost">How the show price works</a>
         </div>
       </div>
+    </div>
 
+    <div class="tier-panel" id="panel-deluxe" role="tabpanel" aria-labelledby="tab-deluxe" hidden>
+      <div class="tier-box deluxe">
+        <div class="tier-k">Category II</div>
+        <h3>Deluxe</h3>
+        <p class="price-sub">Six nights in five-star hotels · Delhi, Agra, Jaipur</p>
+        <p class="note">The same itinerary, car, driver and guides, with a five-star hotel in each city.</p>
+        <div class="season">
+          <div><span class="k">Season 2026 – 27</span><div class="when">October 1, 2026 – April 15, 2027</div></div>
+          <div><span class="k">Starting from</span><div class="amt">$2,129<small>per person, double sharing</small></div></div>
+          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,369<small>per person, double sharing</small></div></div>
+        </div>
+        <div class="season">
+          <div><span class="k">Summer 2027</span><div class="when">April 16 – September 30, 2027</div></div>
+          <div><span class="k">Starting from</span><div class="amt">$1,823<small>per person, double sharing</small></div></div>
+          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,072<small>per person, double sharing</small></div></div>
+        </div>
+        <div class="season">
+          <div><span class="k">Season 2027 – 28</span><div class="when">October 1, 2027 – March 31, 2028</div></div>
+          <div><span class="k">Starting from</span><div class="amt">$2,266<small>per person, double sharing</small></div></div>
+          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,515<small>per person, double sharing</small></div></div>
+        </div>
+        <div class="actions">
+          <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Deluxe%20category." class="btn">Request a Deluxe Quote</a>
+          <a href="#show-offer" class="btn btn-ghost">How the show price works</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier-panel" style="margin-top:0;">
       <div class="show-offer" id="show-offer">
         <span class="eyebrow">The Travel Show Price</span>
         <h3>Meet us in person, and travel for less.</h3>
-        <p>We keep our best price for travellers we have met. Come to our booth at one of the travel shows, and the Luxury journey starts from $2,750 instead of $3,575 per person in the 2026–27 season, with the same saving in every season above.</p>
+        <p>We keep our best price for travellers we have met. Come to our booth at one of the travel shows and the same journey is yours at the travel show price shown in gold above, in either category and in every season. In Luxury, that is from $2,750 instead of $3,575 per person for the 2026–27 season.</p>
         <ol class="show-steps">
           <li><strong>Meet us at the show</strong><span>Find the Travel Pals booth in your city and say namaste.</span></li>
           <li><strong>Understand the tour</strong><span>We walk you through the journey, day by day and hotel by hotel.</span></li>
@@ -533,18 +568,6 @@
         </ol>
         <div class="actions">
           <a href="travel-shows.html" class="btn">See Where to Meet Us</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="tier-panel" id="panel-deluxe" role="tabpanel" aria-labelledby="tab-deluxe" hidden>
-      <div class="tier-box deluxe">
-        <div class="tier-k">Category II</div>
-        <h3>Deluxe</h3>
-        <p class="price-sub">Six nights in five-star hotels · Delhi, Agra, Jaipur</p>
-        <p class="note">The same itinerary, car, driver and guides, with a five-star hotel in each city. Tell us your dates and we will send the hotels and the price for your party.</p>
-        <div class="actions">
-          <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Deluxe%20category." class="btn">Request a Deluxe Quote</a>
         </div>
       </div>
     </div>
