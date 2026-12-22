@@ -17,7 +17,8 @@
     'private-quintessential.html': 'Quintessential India',
     'private-north-kerala.html': 'North to Kerala',
     'private-three-kingdoms.html': 'Three Kingdoms (India, Nepal and Bhutan)',
-    'exotic-luxury.html': 'Exotic Luxury'
+    'exotic-luxury.html': 'Exotic Luxury',
+    'private-exotic-luxury.html': 'Exotic Luxury'
   };
   var JOURNEYS = ['Help me decide', 'Golden Triangle: Delhi, Agra, Jaipur', 'Royal Rajasthan', 'Kerala and the South',
     'Wildlife and tiger safaris', 'Himalayan North', 'Wellness at Ananda in the Himalayas', 'Quintessential India', 'North to Kerala',
