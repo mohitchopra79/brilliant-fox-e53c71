@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Golden Triangle Tour — Delhi, Agra &amp; Jaipur, Weekly Departures | Travel Pals</title>
+<title>Private Golden Triangle Tour — Delhi, Agra &amp; Jaipur, 6 Nights | Travel Pals</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="styles.css?v=25">
 <style>
+:root { --gold-deep: #8F6B2A; }
 .gt-hero {
   position: relative;
   min-height: 88vh;
@@ -86,6 +87,22 @@
 .price-card .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .price-card .actions a { flex: 1; min-width: 200px; text-align: center; }
 
+/* Two hotel categories */
+.tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 1100px; margin: 56px auto 0; }
+.tier-grid .price-card { margin: 0; max-width: none; padding: 52px 44px 44px; display: flex; flex-direction: column; }
+.tier-grid .price-card.lux { background: var(--ink); border-color: var(--gold); }
+.tier-grid .price-card.lux::before { background: var(--ivory); color: var(--gold); }
+.tier-grid .price-card.lux h3 { color: var(--linen); }
+.tier-grid .price-card.lux .price-sub { color: var(--linen-2); }
+.tier-grid .price-card.lux .price-table { border-color: rgba(212,184,150,0.3); }
+.tier-grid .price-card.lux .row-label { color: rgba(251,247,238,0.82); }
+.tier-grid .price-card.lux .row-val { color: var(--linen); }
+.tier-grid .price-card .tier-k { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-bottom: 14px; }
+.tier-grid .price-card.lux .tier-k { color: var(--linen-2); }
+.tier-grid .price-card .actions { margin-top: auto; }
+.tier-grid .price-card.lux .btn-ghost { color: var(--linen); border-color: rgba(212,184,150,0.6); }
+@media (max-width: 860px) { .tier-grid { grid-template-columns: 1fr; } .tier-grid .price-card { padding: 44px 28px 36px; } }
+
 /* Inclusions */
 .inclusions { background: var(--linen); padding: 96px 0; }
 .inc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1100px; margin: 56px auto 0; }
@@ -96,40 +113,38 @@
 .inc-col.excl li::before { content: "—"; color: var(--terracotta-deep); }
 @media (max-width: 800px) { .inc-grid { grid-template-columns: 1fr; } }
 </style>
-  <meta name="description" content="Golden Triangle tour with extensions: Delhi, Agra and Jaipur with guaranteed weekly departures, boutique heritage stays and optional Varanasi, Kerala and more." />
+  <meta name="description" content="A private Golden Triangle journey: six nights in Delhi, Agra and Jaipur, two in each, with your own car, driver and guides. Leave whenever you want, in luxury or deluxe hotels." />
   <link rel="canonical" href="https://travelpals.us/golden-triangle.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Travel Pals" />
-  <meta property="og:title" content="Golden Triangle Tour — Delhi, Agra &amp; Jaipur, Weekly Departures | Travel Pals" />
-  <meta property="og:description" content="Golden Triangle tour with extensions: Delhi, Agra and Jaipur with guaranteed weekly departures, boutique heritage stays and optional Varanasi, Kerala and more." />
+  <meta property="og:title" content="Private Golden Triangle Tour — Delhi, Agra &amp; Jaipur, 6 Nights | Travel Pals" />
+  <meta property="og:description" content="A private Golden Triangle journey: six nights in Delhi, Agra and Jaipur, two in each, with your own car, driver and guides. Leave whenever you want, in luxury or deluxe hotels." />
   <meta property="og:url" content="https://travelpals.us/golden-triangle.html" />
-  <meta property="og:image" content="https://travelpals.us/images/mumbai-gateway-taj.jpg" />
+  <meta property="og:image" content="https://travelpals.us/images/taj-mahal-agra.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Golden Triangle Tour — Delhi, Agra &amp; Jaipur, Weekly Departures | Travel Pals" />
-  <meta name="twitter:description" content="Golden Triangle tour with extensions: Delhi, Agra and Jaipur with guaranteed weekly departures, boutique heritage stays and optional Varanasi, Kerala and more." />
-  <meta name="twitter:image" content="https://travelpals.us/images/mumbai-gateway-taj.jpg" />
+  <meta name="twitter:title" content="Private Golden Triangle Tour — Delhi, Agra &amp; Jaipur, 6 Nights | Travel Pals" />
+  <meta name="twitter:description" content="A private Golden Triangle journey: six nights in Delhi, Agra and Jaipur, two in each, with your own car, driver and guides. Leave whenever you want, in luxury or deluxe hotels." />
+  <meta name="twitter:image" content="https://travelpals.us/images/taj-mahal-agra.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Golden Triangle with Extensions",
-  "description": "Golden Triangle tour with extensions — Delhi, Agra and Jaipur with guaranteed weekly departures, boutique heritage stays and optional Varanasi, Kerala and more.",
-  "image": "https://travelpals.us/images/mumbai-gateway-taj.jpg",
-  "brand": {
-    "@type": "Brand",
-    "name": "Travel Pals"
+  "@type": "TouristTrip",
+  "name": "The Golden Triangle — a private journey",
+  "description": "A private six-night journey through Delhi, Agra and Jaipur, two nights in each, with your own car, driver and guides. Departs on any date you choose.",
+  "image": "https://travelpals.us/images/taj-mahal-agra.jpg",
+  "touristType": "Private travellers",
+  "itinerary": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Delhi — 2 nights" },
+      { "@type": "ListItem", "position": 2, "name": "Agra — 2 nights" },
+      { "@type": "ListItem", "position": 3, "name": "Jaipur — 2 nights" }
+    ]
   },
-  "offers": {
-    "@type": "Offer",
-    "price": "2180",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock",
-    "url": "https://travelpals.us/golden-triangle.html",
-    "seller": {
-      "@type": "TravelAgency",
-      "name": "Travel Pals",
-      "url": "https://travelpals.us/"
-    }
+  "provider": {
+    "@type": "TravelAgency",
+    "name": "Travel Pals",
+    "url": "https://travelpals.us/"
   }
 }
 </script>
@@ -154,13 +169,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Group Tours",
-      "item": "https://travelpals.us/tours.html"
+      "name": "Private Journeys",
+      "item": "https://travelpals.us/private.html"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Golden Triangle with Extensions",
+      "name": "The Golden Triangle",
       "item": "https://travelpals.us/golden-triangle.html"
     }
   ]
@@ -174,8 +189,8 @@
     <a href="index.html" class="brand"><div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div><div><div class="brand-name">Travel Pals</div><span class="brand-tag">Curated Journeys</span></div></a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
     <ul class="nav-links" id="nav-links">
-      <li class="nav-dropdown nav-dropdown-groups"><a href="tours.html" class="active">Group Tours <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027</a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027</a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28</a></li><li><a href="golden-triangle.html">Golden Triangle with Extensions</a></li><li><a href="exotic-luxury.html">Exotic Luxury</a></li><li><a href="completed-tours.html">Completed Tours</a></li><li><a href="tours.html">All group tours →</a></li></ul></li>
-      <li class="nav-dropdown nav-dropdown-groups"><a href="private.html">Private Journeys <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="private-quintessential.html">Quintessential India</a></li><li><a href="private-north-kerala.html">North to Kerala</a></li><li><a href="private-three-kingdoms.html">Three Kingdoms · India, Nepal &amp; Bhutan</a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness</a></li><li><a href="private.html">All private journeys →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="tours.html">Group Tours <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027</a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027</a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28</a></li><li><a href="exotic-luxury.html">Exotic Luxury</a></li><li><a href="completed-tours.html">Completed Tours</a></li><li><a href="tours.html">All group tours →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="private.html" class="active">Private Journeys <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="golden-triangle.html">The Golden Triangle</a></li><li><a href="private-quintessential.html">Quintessential India</a></li><li><a href="private-north-kerala.html">North to Kerala</a></li><li><a href="private-three-kingdoms.html">Three Kingdoms · India, Nepal &amp; Bhutan</a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness</a></li><li><a href="private.html">All private journeys →</a></li></ul></li>
       <li class="nav-dropdown nav-dropdown-groups"><a href="india.html">Discover India <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="india.html">About India</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li></ul></li>
       <li><a href="about.html">Our Story</a></li>
       <li><a href="travel-shows.html">Meet Us</a></li>
@@ -196,22 +211,22 @@
 <!-- HERO -->
 <section class="gt-hero">
   <div class="container">
-    <div class="crumb">Group Tours · Guaranteed Departure</div>
-    <h1>Golden <em>Triangle,</em> with extensions.</h1>
-    <p class="lede">India's most-loved itinerary, refined over thirty years. The classic seven-night triangle of Mughal capitals (Delhi, Agra and Jaipur), with optional extensions for travellers who want more time.</p>
+    <div class="crumb">Private Journeys · Delhi · Agra · Jaipur</div>
+    <h1>The Golden <em>Triangle,</em> privately.</h1>
+    <p class="lede">India's most-loved itinerary, refined over thirty years and arranged for your party alone. Six nights across the three Mughal capitals, two in each, with your own car, driver and guides, on whatever dates you choose.</p>
     <div class="meta">
-      <div><span class="k">Core</span><span class="v">7 N / 8 D</span></div>
-      <div><span class="k">With Extensions</span><span class="v">up to 21 nights</span></div>
-      <div><span class="k">Departures</span><span class="v">Every Saturday</span></div>
-      <div><span class="k">Group Size</span><span class="v">2 – 16 guests</span></div>
+      <div><span class="k">Journey</span><span class="v">6 N / 7 D</span></div>
+      <div><span class="k">Stays</span><span class="v">2 nights in each city</span></div>
+      <div><span class="k">Departures</span><span class="v">Whenever you want</span></div>
+      <div><span class="k">Hotels</span><span class="v">Luxury or Deluxe</span></div>
     </div>
   </div>
 </section>
 
 <div class="guaranteed-banner">
   <div class="container" style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
-    <span class="pill">Guaranteed Departure</span>
-    <span class="txt">Confirmed every Saturday from October through March; minimum two travellers, twin-share or solo welcome.</span>
+    <span class="pill">Private Journey</span>
+    <span class="txt">Leave whenever you want. No fixed dates and no strangers: the car, the driver and the guides are yours alone.</span>
   </div>
 </div>
 
@@ -219,72 +234,62 @@
 <section class="core-itin">
   <div class="container">
     <div class="sec-head">
-      <span class="eyebrow">The Core · 7 Nights</span>
-      <h2 style="margin-top:16px;">Three Mughal cities in eight unhurried days.</h2>
+      <span class="eyebrow">The Journey · 6 Nights</span>
+      <h2 style="margin-top:16px;">Three Mughal cities, two nights in each.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">Delhi for the Old &amp; New, Agra for the Taj at dawn, Jaipur for the Pink City and Amber Fort, with proper time at each, not the rushed three-day version.</p>
+      <p class="lede">Delhi for the Old &amp; New, Agra for the Taj at dawn, Jaipur for the Pink City and Amber Fort. Every day below can be moved, lengthened or slowed to suit you.</p>
     </div>
 
     <div class="day-stack">
       <div class="day-card">
-        <div><div class="day-num">Day 01 · Sat</div><div class="day-where">Arrive Delhi</div></div>
+        <div><div class="day-num">Day 01</div><div class="day-where">Arrive Delhi</div></div>
         <div class="day-body">
-          <p>A traditional welcome at Indira Gandhi International: fresh marigold garlands, chilled water, and a private air-conditioned car to your boutique heritage hotel in central Delhi.</p>
+          <p>A traditional welcome at Delhi airport from a Travel Pals executive, with fresh marigold garlands, and a private air-conditioned car to your hotel.</p>
+          <p>Most flights from the United States land late at night or in the small hours. On request we hold your room from the night before, so you walk straight in rather than wait for check-in. The rest of the day is yours.</p>
           <p class="moment">Atithi devo bhava — the guest is an incarnation of God.</p>
         </div>
       </div>
-
       <div class="day-card">
-        <div><div class="day-num">Day 02 · Sun</div><div class="day-where">Delhi · Old &amp; New</div></div>
+        <div><div class="day-num">Day 02</div><div class="day-where">Delhi · Old &amp; New</div></div>
         <div class="day-body">
-          <p>Morning at Humayun's Tomb, the Mughal mausoleum that inspired the Taj, and Jama Masjid, India's largest mosque. A cycle-rickshaw through the spice lanes of Chandni Chowk.</p>
-          <p>Afternoon along Rajpath (India Gate, Rashtrapati Bhawan, Lutyens' broad colonial sweep) before Qutub Minar at golden hour.</p>
+          <p>Humayun's Tomb, the garden tomb of 1565 whose charbagh and double dome inspired the Taj Mahal. Then Old Delhi by cycle rickshaw: Chandni Chowk, the wholesale spice market of Khari Baoli and the trimmings of Kinari Bazaar, ending at Jama Masjid, India's largest mosque.</p>
+          <p>At Gurudwara Bangla Sahib, see the langar, the community kitchen where anyone may eat, whatever their faith. Drive past India Gate, Parliament House and the Secretariat buildings of Lutyens' New Delhi on the way back to the hotel.</p>
         </div>
       </div>
-
       <div class="day-card">
-        <div><div class="day-num">Day 03 · Mon</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by road, ~3.5 hrs</span></div></div>
+        <div><div class="day-num">Day 03</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by train, 1 hr 40 min</span></div></div>
         <div class="day-body">
-          <p>The Yamuna Expressway south to Agra. Afternoon at Agra Fort, the red-sandstone seat from which Shah Jahan watched the Taj being built, and Itmad-ud-Daula, the so-called "Baby Taj."</p>
-          <p class="moment">Sunset from Mehtab Bagh, across the river: the Taj from the other side, the way Shah Jahan first imagined it.</p>
+          <p>The Gatimaan Express from Hazrat Nizamuddin station at 08:10, in Executive Chair Car, reaching Agra at 09:50. Your car meets you on the platform.</p>
+          <p>In the afternoon, Agra Fort: a UNESCO World Heritage Site in red sandstone, made a capital by Akbar in 1558 and given its white marble palace by Shah Jahan. Afterwards, a marble workshop to watch pietra dura, the inlay of precious stones into marble.</p>
         </div>
       </div>
-
       <div class="day-card">
-        <div><div class="day-num">Day 04 · Tue</div><div class="day-where">Agra <span class="arrow">→</span> Jaipur <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">via Fatehpur Sikri</span></div></div>
+        <div><div class="day-num">Day 04</div><div class="day-where">Agra · the Taj at dawn</div></div>
         <div class="day-body">
-          <p>The west gate opens at first light. Two hours with the Taj before the crowds, the marble shifting from blush to white as the sun rises over the Yamuna. Breakfast back at the hotel.</p>
-          <p>Onward to Jaipur via the abandoned Mughal capital of Fatehpur Sikri, Akbar's red sandstone city, deserted within fifteen years of its completion. Arrive Jaipur for dinner.</p>
+          <p>Leave the hotel at 06:15 to reach the Taj Mahal ahead of the crowds and watch it take the light at sunrise. An hour and a half with your guide at the monument Shah Jahan built for Mumtaz Mahal, finished in 1653 after twenty-two years and the work of 20,000 labourers.</p>
+          <p>Back to the hotel for a late breakfast. The rest of the day is at leisure.</p>
+          <p class="moment">Optional: a special dinner for two, arranged on request.</p>
         </div>
       </div>
-
       <div class="day-card">
-        <div><div class="day-num">Day 05 · Wed</div><div class="day-where">Jaipur · the Pink City</div></div>
+        <div><div class="day-num">Day 05</div><div class="day-where">Agra <span class="arrow">→</span> Jaipur <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by road, via Fatehpur Sikri &amp; Abhaneri</span></div></div>
         <div class="day-body">
-          <p>Morning at Amber Fort: the elephants, the Sheesh Mahal of mirrors, the views across Maota Lake. Afternoon at the City Palace, Jantar Mantar's stone astronomical instruments, and a photo stop at Hawa Mahal.</p>
-          <p class="moment">A blue-pottery workshop and a Rajasthani thali for supper — five vegetables, two breads, three sweets.</p>
+          <p>An hour west of Agra, Fatehpur Sikri: Akbar's sandstone capital, seat of the Mughal court for only fourteen years before it was abandoned for want of water. The Buland Darwaza, the Panch Mahal and the tomb of Salim Chishti all stand as built.</p>
+          <p>Continue to Abhaneri for Chand Baori, one of the deepest and largest stepwells in India, descending some 30 m (100 ft). Arrive in Jaipur by evening.</p>
         </div>
       </div>
-
       <div class="day-card">
-        <div><div class="day-num">Day 06 · Thu</div><div class="day-where">Jaipur · at leisure</div></div>
+        <div><div class="day-num">Day 06</div><div class="day-where">Jaipur · the Pink City</div></div>
         <div class="day-body">
-          <p>A free day. Bargain in the bazaars of Johari and Bapu, take a block-printing lesson at Sanganer, or simply linger over coffee at Bar Palladio. Optional add-ons: a hot-air balloon at dawn, a cooking class with a Rajput family, a private dinner at the 1135 AD restaurant inside Amber Fort.</p>
+          <p>Start at the flower and vegetable market, then walk the lanes of the old town to the City Palace, still in part a royal residence, and Jantar Mantar, Jai Singh II's UNESCO-listed observatory of stone instruments. A photo stop at Hawa Mahal and its 953 pink sandstone windows.</p>
+          <p>Up to Amber Fort by open jeep: the Diwan-e-Aam, the mirrored Sheesh Mahal and the Sukh Niwas above Maota Lake. Late afternoon, a textile workshop for hand block printing, then the bazaars and a jewellery emporium in the city of gems.</p>
+          <p class="moment">In 1876 Jaipur was coloured terracotta pink to welcome Prince Albert, and thus the name Pink City.</p>
         </div>
       </div>
-
       <div class="day-card">
-        <div><div class="day-num">Day 07 · Fri</div><div class="day-where">Jaipur <span class="arrow">→</span> Delhi <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by train or road, ~5 hrs</span></div></div>
+        <div><div class="day-num">Day 07</div><div class="day-where">Jaipur <span class="arrow">→</span> Delhi <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">&amp; departure</span></div></div>
         <div class="day-body">
-          <p>A relaxed morning, then back to Delhi by the Vande Bharat train or by road on the new expressway, your choice. Hotel for showers, supper, and a final goodbye.</p>
-          <p class="moment">Or extend. See below.</p>
-        </div>
-      </div>
-
-      <div class="day-card">
-        <div><div class="day-num">Day 08 · Sat</div><div class="day-where">Departure</div></div>
-        <div class="day-body">
-          <p>The marigold farewell to T3 for your onward flight, or a connection on to one of the extensions below.</p>
+          <p>After breakfast, your car returns you to Delhi (about five hours) for your flight home; a short flight from Jaipur can be arranged instead. Or carry on to one of the extensions below.</p>
         </div>
       </div>
     </div>
@@ -300,7 +305,7 @@
       <span class="eyebrow">Optional Extensions</span>
       <h2 style="margin-top:16px;">Add a chapter — or two, or four.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">Six elegant extensions, designed to slot before or after the core triangle. Add as many as your time allows; up to 21 nights total.</p>
+      <p class="lede">Six extensions, designed to slot before or after the triangle. Add as many as your time allows; up to 21 nights in all.</p>
     </div>
 
     <div class="ext-grid">
@@ -403,7 +408,7 @@
 
     </div>
 
-    <p style="text-align:center; max-width:60ch; margin:48px auto 0; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Mix and match. Common combinations include Triangle + Varanasi + Udaipur (12N), or the full sweep of Triangle + Ranthambore + Udaipur + Varanasi (15N).</p>
+    <p style="text-align:center; max-width:60ch; margin:48px auto 0; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Mix and match. Common combinations include Triangle + Varanasi + Udaipur (10 nights), or the full sweep of Triangle + Ranthambore + Udaipur + Varanasi (12 nights).</p>
   </div>
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
@@ -413,17 +418,17 @@
 <section class="departures">
   <div class="container">
     <div class="sec-head">
-      <span class="eyebrow">2026 – 2027 Departures</span>
-      <h2 style="margin-top:16px;">Every Saturday, October through March.</h2>
+      <span class="eyebrow">Departures</span>
+      <h2 style="margin-top:16px;">Whenever you want.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold" style="background:var(--linen-2);"></div></div>
-      <p class="lede">A guaranteed weekly departure throughout the cool season. Choose the date that suits you; we run with two confirmed travellers or more.</p>
+      <p class="lede">This is a private journey, so there is no calendar to fit into. Tell us the day you land in Delhi and the itinerary starts there.</p>
     </div>
 
     <div class="dep-grid">
-      <div class="dep-cell"><div class="dep-month">December 2026</div><div class="dep-date">19 · 26</div><div class="dep-note">Christmas departure 26 Dec</div></div>
-      <div class="dep-cell"><div class="dep-month">January 2027</div><div class="dep-date">2 · 9 · 16 · 23 · 30</div><div class="dep-note">Republic Day, 26 Jan</div></div>
-      <div class="dep-cell"><div class="dep-month">February 2027</div><div class="dep-date">6 · 13 · 20 · 27</div><div class="dep-note">cool &amp; clear</div></div>
-      <div class="dep-cell"><div class="dep-month">March 2027</div><div class="dep-date">6 · 13 · 20 · 27</div><div class="dep-note">Holi: 22 Mar</div></div>
+      <div class="dep-cell"><div class="dep-month">Your date</div><div class="dep-date">Any day of the year</div><div class="dep-note">built around your flights</div></div>
+      <div class="dep-cell"><div class="dep-month">The classic season</div><div class="dep-date">October – March</div><div class="dep-note">cool &amp; clear</div></div>
+      <div class="dep-cell"><div class="dep-month">Worth knowing</div><div class="dep-date">The Taj rests on Fridays</div><div class="dep-note">we set your Agra days around it</div></div>
+      <div class="dep-cell"><div class="dep-month">Your party</div><div class="dep-date">Two travellers or more</div><div class="dep-note">couples, families, friends</div></div>
     </div>
   </div>
 </section>
@@ -434,26 +439,41 @@
 <section class="pricing">
   <div class="container">
     <div class="sec-head">
-      <span class="eyebrow">Pricing · 2026 – 2027</span>
-      <h2 style="margin-top:16px;">All-inclusive, twin-sharing.</h2>
+      <span class="eyebrow">Hotels &amp; Price</span>
+      <h2 style="margin-top:16px;">Two categories, one itinerary.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">The days are the same in both; the hotels differ. Tell us your dates and which you prefer, and we will send the hotels and the price for your party.</p>
     </div>
 
-    <div class="price-card">
-      <h3>Golden Triangle · Core</h3>
-      <p class="price-sub">7 nights · Delhi, Agra, Jaipur · boutique heritage stays</p>
-      <div class="price-table">
-        <div class="row-label">Per person, twin sharing</div><div class="row-val">$2,180</div>
-        <div class="row-label">Single supplement</div><div class="row-val">$840</div>
-        <div class="row-label">Booking fee</div><div class="row-val">$500 pp · fully refundable</div>
-        <div class="row-label">Balance due</div><div class="row-val">60 days before</div>
+    <div class="tier-grid">
+      <div class="price-card lux">
+        <div class="tier-k">Category I</div>
+        <h3>Luxury</h3>
+        <p class="price-sub">6 nights · Delhi, Agra, Jaipur</p>
+        <div class="price-table">
+          <div class="row-label">Per person, double or twin sharing</div><div class="row-val">On request</div>
+          <div class="row-label">Single supplement</div><div class="row-val">On request</div>
+          <div class="row-label">Minimum</div><div class="row-val">2 travelling together</div>
+        </div>
+        <div class="actions">
+          <a href="contact.html?interest=gt" class="btn btn-ghost">Request a Quote</a>
+        </div>
       </div>
-      <p style="font-size:15px; color:var(--ink-soft); font-style:italic; font-family:var(--serif); margin-bottom:24px;">Extensions priced individually; see the section above. All prices in USD; based on a minimum of two travellers.</p>
-      <div class="actions">
-        <a href="booking.html" class="btn">Pay $500 Booking Fee</a>
-        <a href="contact.html" class="btn btn-ghost">Enquire</a>
+      <div class="price-card">
+        <div class="tier-k">Category II</div>
+        <h3>Deluxe</h3>
+        <p class="price-sub">6 nights · Delhi, Agra, Jaipur</p>
+        <div class="price-table">
+          <div class="row-label">Per person, double or twin sharing</div><div class="row-val">On request</div>
+          <div class="row-label">Single supplement</div><div class="row-val">On request</div>
+          <div class="row-label">Minimum</div><div class="row-val">2 travelling together</div>
+        </div>
+        <div class="actions">
+          <a href="contact.html?interest=gt" class="btn">Request a Quote</a>
+        </div>
       </div>
     </div>
+    <p style="text-align:center; max-width:62ch; margin:40px auto 0; font-size:15px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Extensions are priced individually; see the section above. All prices in USD.</p>
   </div>
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
@@ -464,33 +484,35 @@
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">What's Included</span>
-      <h2 style="margin-top:16px;">Everything except the flight in.</h2>
+      <h2 style="margin-top:16px;">Everything arranged, door to door.</h2>
     </div>
 
     <div class="inc-grid">
       <div class="inc-col">
         <h4>Included</h4>
         <ul>
-          <li>All accommodation in boutique heritage hotels, twin-sharing</li>
-          <li>Daily breakfast and most dinners; selected lunches</li>
-          <li>Private air-conditioned car with driver throughout</li>
-          <li>Local English-speaking guide at every monument</li>
-          <li>All monument entrance fees and government taxes</li>
-          <li>Marigold airport welcome &amp; departure transfers</li>
-          <li>Bottled water, chai stops, road tolls, parking</li>
-          <li>WhatsApp support line, 24 hours, in-country</li>
+          <li>Six nights' accommodation in your chosen category, double or twin sharing</li>
+          <li>Daily buffet breakfast at the hotel</li>
+          <li>An exclusive air-conditioned Toyota Innova Crysta with a very good and reliable driver for the complete tour</li>
+          <li>A local English-speaking guide in every city, for your party alone</li>
+          <li>Traditional welcome at Delhi airport with fresh marigold garlands</li>
+          <li>Gatimaan Express from Delhi to Agra in Executive Chair Car</li>
+          <li>Cycle rickshaw ride in Old Delhi and open jeep ride at Amber Fort</li>
+          <li>Entrance fees at the monuments and museums</li>
+          <li>Bottled water during the drives and sightseeing</li>
+          <li>All presently applicable Goods &amp; Services Tax</li>
         </ul>
       </div>
       <div class="inc-col excl">
         <h4>Not Included</h4>
         <ul>
-          <li>International airfare to/from Delhi</li>
-          <li>India e-visa (USD 25, online, 72-hour processing)</li>
-          <li>Personal travel insurance</li>
-          <li>Lunches and dinners not specified in itinerary</li>
-          <li>Drinks, laundry, telephone &amp; personal expenses</li>
-          <li>Tips for guides &amp; drivers (suggested USD 8/day)</li>
-          <li>Optional add-ons (hot-air balloon, cooking class, etc.)</li>
+          <li>International airfare and Indian visa fees</li>
+          <li>Travel and health insurance</li>
+          <li>Any meals other than those mentioned</li>
+          <li>Optional tours and extensions</li>
+          <li>Still or video camera charges levied by some monuments</li>
+          <li>Items of a personal nature: drinks at table, laundry, telephone bills</li>
+          <li>Tips and gratuities to guides, drivers, porters and bell staff</li>
         </ul>
       </div>
     </div>
@@ -503,12 +525,12 @@
 <section class="bleed" style="background-image: linear-gradient(90deg, rgba(26,31,58,0.85) 0%, rgba(26,31,58,0.4) 100%), url('images/amber-fort-jaipur.jpg'); padding:120px 0; color:var(--linen);">
   <div class="container">
     <span class="eyebrow" style="color:var(--linen-2);">Ready When You Are</span>
-    <h2 style="margin-top:16px; max-width:18ch; color:var(--linen);">Pick a Saturday. We'll do the rest.</h2>
-    <p class="lede" style="margin-top:20px; max-width:60ch; color:rgba(251,247,238,0.85);">Two travellers minimum, sixteen maximum. The seven-night core is the same every week; extensions are added around your dates. A $500 booking fee secures your seat; balance due 60 days before departure.</p>
+    <h2 style="margin-top:16px; max-width:18ch; color:var(--linen);">Name your date. We'll do the rest.</h2>
+    <p class="lede" style="margin-top:20px; max-width:60ch; color:rgba(251,247,238,0.85);">Tell us when you would like to travel, who is coming and which hotel category you prefer. We reply with a detailed proposal, and refine it until it is right.</p>
     <div style="margin-top:32px; display:flex; gap:16px; flex-wrap:wrap;">
-      <a href="booking.html" class="btn">Pay $500 Booking Fee</a>
-      <a href="contact.html" class="btn btn-ghost">Enquire</a>
-      <a href="tours.html" class="btn btn-ghost">All Tours</a>
+      <a href="contact.html?interest=gt" class="btn">Request a Quote</a>
+      <a href="private.html#atelier" class="btn btn-ghost">Plan with Us</a>
+      <a href="private.html" class="btn btn-ghost">All Private Journeys</a>
     </div>
   </div>
 </section>
