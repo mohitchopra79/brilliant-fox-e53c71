@@ -161,16 +161,17 @@
 .tier-box.deluxe .season .show-price .k, .tier-box.deluxe .season .show-price .amt { color: var(--gold-deep); }
 .tier-box.deluxe .season-foot { color: var(--ink-soft); }
 .tier-box.deluxe .btn-ghost { color: var(--ink); border-color: var(--ink); }
-.show-offer { margin-top: 32px; background: var(--linen); border: 1px solid var(--gold); padding: 48px 56px; }
+.show-offer { margin-top: 32px; background: var(--linen); border: 1px solid var(--gold); padding: 56px 56px 52px; text-align: center; }
 .show-offer .eyebrow { color: var(--gold-deep); }
-.show-offer h3 { font-family: var(--display); font-size: 28px; color: var(--ink); margin: 12px 0 14px; line-height: 1.2; }
-.show-offer > p { color: var(--ink-soft); font-size: 16.5px; line-height: 1.7; max-width: 70ch; }
-.show-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: st; }
-.show-steps li { counter-increment: st; border-top: 1px solid var(--gold); padding-top: 18px; }
+.show-offer h3 { font-family: var(--display); font-size: 32px; color: var(--ink); margin: 14px 0 0; line-height: 1.2; }
+.show-offer h3::after { content: ""; display: block; width: 48px; height: 1px; background: var(--gold); margin: 22px auto; }
+.show-offer > p { color: var(--ink-soft); font-size: 17px; line-height: 1.75; max-width: 64ch; margin: 0 auto; }
+.show-steps { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: st; }
+.show-steps li { counter-increment: st; border-top: 1px solid var(--gold); padding-top: 20px; }
 .show-steps li::before { content: "0" counter(st); display: block; font-family: var(--display); font-size: 22px; color: var(--gold-deep); margin-bottom: 10px; }
 .show-steps li strong { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--ink); margin-bottom: 6px; }
 .show-steps li span { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-.show-offer .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+.show-offer .actions { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 @media (max-width: 860px) {
   .tier-switch button { padding: 16px 26px; flex: 1; }
   .tier-box { padding: 44px 26px 36px; }
