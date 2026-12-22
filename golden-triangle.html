@@ -81,6 +81,9 @@
 .ext-card:hover { box-shadow: 0 24px 60px -20px rgba(26,31,58,0.18); }
 .ext-card .ext-img { height: 240px; background-size: cover; background-position: center; position: relative; }
 .ext-card .ext-img .ext-tag { position: absolute; top: 20px; left: 20px; background: var(--linen); color: var(--ink); font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.32em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--terracotta-deep); }
+.ext-card .ext-plain { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 50% 0%, #26315A 0%, #14213D 62%); }
+.ext-card .ext-plain span { font-family: var(--serif); font-style: italic; font-size: 64px; letter-spacing: 0.02em; color: #D9B255; background: linear-gradient(180deg, #FFF8D6 0%, #E3B94C 40%, #A8741C 56%, #F1D37A 84%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (min-width: 801px) { .ext-grid .ext-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 16px); margin: 0 auto; width: 100%; } }
 .ext-card .ext-body { padding: 36px 36px 40px; flex: 1; display: flex; flex-direction: column; }
 .ext-card h4 { font-family: var(--display); font-size: 28px; color: var(--ink); line-height: 1.15; margin-bottom: 8px; }
 .ext-card .ext-route { font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 16px; margin-bottom: 16px; }
@@ -891,7 +894,7 @@ var HOTEL_SLIDES = {
       <span class="eyebrow">Optional Extensions</span>
       <h2 style="margin-top:16px;">Add a chapter — or two, or four.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">Six extensions, designed to slot before or after the triangle. Add as many as your time allows; up to 21 nights in all.</p>
+      <p class="lede">Nine extensions, designed to slot before or after the triangle. Add as many as your time allows; up to 21 nights in all.</p>
     </div>
 
     <div class="ext-grid">
@@ -988,6 +991,54 @@ var HOTEL_SLIDES = {
             <div><span class="k">Add</span><span class="v">3 nights</span></div>
             <div><span class="k">From</span><span class="v">$1,140 pp</span></div>
             <div><span class="k">Best</span><span class="v">Oct – Mar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="has-bg-img ext-img"><img class="bg-img" src="images/roag-golden-temple.jpg" alt="The Golden Temple at Amritsar reflected in its sacred pool" loading="lazy" decoding="async">
+          <div class="ext-tag">Extension · Sikh Punjab</div>
+        </div>
+        <div class="ext-body">
+          <h4>Amritsar</h4>
+          <p class="ext-route">2 nights · the Golden Temple and the Wagah border</p>
+          <p>The Golden Temple twice: lit against the night as the holy book is carried to rest, and again at dawn, with a turn in the kitchen that feeds tens of thousands every day, free. The flag-lowering ceremony at the Wagah border, Jallianwala Bagh, and Punjabi food at its source.</p>
+          <div class="ext-meta">
+            <div><span class="k">Add</span><span class="v">2 nights</span></div>
+            <div><span class="k">From</span><span class="v">On request</span></div>
+            <div><span class="k">Best</span><span class="v">Oct – Mar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="has-bg-img ext-img"><div class="ext-plain" role="img" aria-label="Goa"><span>Goa</span></div>
+          <div class="ext-tag">Extension · The Coast</div>
+        </div>
+        <div class="ext-body">
+          <h4>Goa</h4>
+          <p class="ext-route">2 nights or more · beaches, churches and Portuguese quarters</p>
+          <p>A slow ending by the Arabian Sea. The baroque churches of Old Goa, the tiled lanes of Fontainhas in Panjim, a spice plantation lunch, and seafood on the sand as the sun goes down. Two nights is the least; most guests stay longer.</p>
+          <div class="ext-meta">
+            <div><span class="k">Add</span><span class="v">2 nights +</span></div>
+            <div><span class="k">From</span><span class="v">On request</span></div>
+            <div><span class="k">Best</span><span class="v">Nov – Mar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ext-card">
+        <div class="has-bg-img ext-img"><img class="bg-img" src="images/kolkata-victoria.jpg" alt="The Victoria Memorial in Kolkata" loading="lazy" decoding="async">
+          <div class="ext-tag">Extension · Bengal &amp; the Hills</div>
+        </div>
+        <div class="ext-body">
+          <h4>Kolkata &amp; Darjeeling</h4>
+          <p class="ext-route">5 nights · the Raj capital and the tea hills</p>
+          <p>Two nights in Kolkata: the Victoria Memorial, the flower market below Howrah Bridge, the potters of Kumartuli. Then three in Darjeeling: the steam Toy Train to Ghum, a tea estate tasting, and dawn on Tiger Hill as Kanchenjunga turns gold.</p>
+          <div class="ext-meta">
+            <div><span class="k">Add</span><span class="v">5 nights</span></div>
+            <div><span class="k">From</span><span class="v">On request</span></div>
+            <div><span class="k">Best</span><span class="v">Oct – Apr</span></div>
           </div>
         </div>
       </div>
