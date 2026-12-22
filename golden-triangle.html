@@ -27,11 +27,17 @@
 /* Polished gold: light catching the top of each letter, a dark horizon through the middle, warm reflected light below */
 .gt-hero h1 .gold {
   color: #D9B255;
-  background: linear-gradient(180deg, #FFF8D6 0%, #F7E08E 14%, #E3B94C 32%, #C08A22 46%, #8C5A0E 53%, #C9932B 60%, #F1D37A 76%, #FFF1B5 88%, #C79632 100%);
+  background:
+    linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,253,235,0.95) 50%, rgba(255,255,255,0) 58%) 130% 0 / 300% 100% no-repeat,
+    linear-gradient(180deg, #FFF8D6 0%, #F7E08E 14%, #E3B94C 32%, #C08A22 46%, #8C5A0E 53%, #C9932B 60%, #F1D37A 76%, #FFF1B5 88%, #C79632 100%);
+  animation: gt-shimmer 5.5s ease-in-out 0.8s infinite;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 1px 0 rgba(72,42,4,0.75)) drop-shadow(0 -0.5px 0 rgba(255,250,220,0.35)) drop-shadow(0 6px 18px rgba(10,14,30,0.55));
   padding-bottom: 0.08em;
 }
+/* A band of light crosses the gold, then rests */
+@keyframes gt-shimmer { 0% { background-position: 130% 0, 0 0; } 45%, 100% { background-position: -30% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .gt-hero h1 .gold { animation: none; } }
 .gt-hero h1 em { font-family: var(--serif); font-style: italic; color: #FBF7EE; font-weight: 400; }
 /* The paragraph takes exactly the width of the title above it */
 .gt-hero .lede { color: rgba(251,247,238,0.9); width: 0; min-width: 100%; max-width: none; font-size: 20px; line-height: 1.6; text-align: justify; text-wrap: wrap; hyphens: none; }
@@ -544,7 +550,7 @@
         <figure class="day-photo"><img src="images/gt-gurudwara-bangla-sahib.jpg" alt="The golden domes of Gurudwara Bangla Sahib, Delhi" loading="lazy" decoding="async"><figcaption>Gurudwara Bangla Sahib</figcaption></figure>
       </div>
       <div class="day-card">
-        <div><div class="day-num">Day 03</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by train, 1 hr 40 min</span></div></div>
+        <div><div class="day-num">Day 03</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);"><span style="white-space:nowrap;">by train,</span> <span style="white-space:nowrap;">1 hr 40 min</span></span></div></div>
         <div class="day-body">
           <p>The Gatimaan Express from Hazrat Nizamuddin station at 08:10, in Executive Chair Car, reaching Agra at 09:50.</p>
           <p>You board with nothing to carry. Your luggage travels ahead in your own car, and car, driver and bags are waiting for you in Agra, so the train is simply a pleasure: a window seat, breakfast at your table, and India going by.</p>
