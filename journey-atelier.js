@@ -74,7 +74,7 @@
       fit: { culture: 2, heritage: 3, art: 1, history: 3, wildlife: 0, wellness: 0 } },
     { id: 'exotic', name: 'Exotic Luxury', url: 'exotic-luxury.html', img: 'images/amber-fort-jaipur.jpg',
       alt: 'Amber Fort above Jaipur', days: 14, range: [11, 17], pace: 'leisurely', tier: 'luxury', first: true,
-      modes: ['private'],
+      modes: ['group', 'private'], when: 'Year-round, guaranteed with two travellers', group: 'Escorted, with private guides at every stop', enquiry: 'Exotic Luxury · Bespoke Departures',
       length: '13 nights', route: 'Delhi · Agra · Ranthambore · Jaipur · Udaipur · Mumbai',
       blurb: 'Five thousand years of India told through its landmark hotels: Rajput citadels, the marble of the Mughals, Lutyens\u2019 Delhi and colonial Bombay, with an Oberoi or a Taj in every city.',
       fit: { culture: 2, heritage: 3, art: 1, history: 3, wildlife: 2, wellness: 0 } },
