@@ -35,15 +35,21 @@
 
 /* Core itinerary day stack */
 .core-itin { background: var(--linen); padding: 96px 0; }
-.day-stack { max-width: 940px; margin: 56px auto 0; }
-.day-card { background: var(--ivory); padding: 40px 48px; margin-bottom: 4px; display: grid; grid-template-columns: 140px 1fr; gap: 40px; align-items: start; border-left: 2px solid var(--terracotta-deep); }
+.day-stack { max-width: 1180px; margin: 56px auto 0; }
+.day-card { background: var(--ivory); padding: 0 0 0 48px; margin-bottom: 4px; display: grid; grid-template-columns: 140px 1fr 340px; gap: 40px; align-items: stretch; border-left: 2px solid var(--terracotta-deep); }
+.day-card > div { padding: 40px 0; }
+.day-photo { margin: 0; position: relative; min-height: 240px; overflow: hidden; }
+.day-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.day-card:hover .day-photo img { transform: scale(1.04); }
+.day-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 18px 14px; background: linear-gradient(180deg, rgba(20,33,61,0) 0%, rgba(20,33,61,0.78) 100%); color: var(--linen); font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; }
+@media (max-width: 1000px) { .day-card { grid-template-columns: 140px 1fr; padding: 0 0 0 32px; gap: 28px; } .day-card > div:nth-child(2) { padding-right: 32px; } .day-photo { grid-column: 1 / -1; grid-row: 1; margin-left: -32px; height: 260px; } .day-card > div { padding: 28px 0 36px; } .day-card > div:first-child { padding-right: 0; } }
 .day-card .day-num { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.32em; color: var(--gold-deep); font-weight: 600; margin-bottom: 6px; }
 .day-card .day-where { font-family: var(--display); font-size: 26px; color: var(--ink); line-height: 1.2; }
 .day-card .day-where .arrow { color: var(--terracotta-deep); margin: 0 6px; }
 .day-card .day-body p { color: var(--ink-soft); margin-bottom: 12px; font-size: 16px; line-height: 1.7; }
 .day-card .day-body p:last-child { margin-bottom: 0; }
 .day-card .day-body .moment { display: inline-block; font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 16px; margin-top: 4px; border-left: 1px solid var(--terracotta-deep); padding-left: 14px; }
-@media (max-width: 800px) { .day-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 16px; } }
+@media (max-width: 800px) { .day-card { grid-template-columns: 1fr; padding: 0 24px 32px; gap: 0; } .day-card > div { padding: 24px 0 0; } .day-card > div:nth-child(2) { padding-right: 0; padding-top: 14px; } .day-photo { margin: 0 -24px; height: 220px; grid-row: 1; } }
 
 /* Extensions grid */
 .extensions { background: var(--ivory); padding: 120px 0; }
@@ -301,6 +307,7 @@
           <p>Most flights from the United States land late at night or in the small hours. On request we hold your room from the night before, so you walk straight in rather than wait for check-in. The rest of the day is yours.</p>
           <p class="moment">Atithi devo bhava — the guest is an incarnation of God.</p>
         </div>
+        <figure class="day-photo"><img src="images/gt-humayuns-tomb.jpg" alt="Humayun&#x27;s Tomb and its gardens, Delhi" loading="lazy" decoding="async"><figcaption>Humayun&#x27;s Tomb, Delhi</figcaption></figure>
       </div>
       <div class="day-card">
         <div><div class="day-num">Day 02</div><div class="day-where">Delhi · Old &amp; New</div></div>
@@ -308,6 +315,7 @@
           <p>Humayun's Tomb, the garden tomb of 1565 whose charbagh and double dome inspired the Taj Mahal. Then Old Delhi by cycle rickshaw: Chandni Chowk, the wholesale spice market of Khari Baoli and the trimmings of Kinari Bazaar, ending at Jama Masjid, India's largest mosque.</p>
           <p>At Gurudwara Bangla Sahib, see the langar, the community kitchen where anyone may eat, whatever their faith. Drive past India Gate, Parliament House and the Secretariat buildings of Lutyens' New Delhi on the way back to the hotel.</p>
         </div>
+        <figure class="day-photo"><img src="images/gt-gurudwara-bangla-sahib.jpg" alt="The golden domes of Gurudwara Bangla Sahib, Delhi" loading="lazy" decoding="async"><figcaption>Gurudwara Bangla Sahib</figcaption></figure>
       </div>
       <div class="day-card">
         <div><div class="day-num">Day 03</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by train, 1 hr 40 min</span></div></div>
@@ -317,6 +325,7 @@
           <p class="moment">The logistics are ours to worry about. The journey is yours to enjoy.</p>
           <p>In the afternoon, Agra Fort: a UNESCO World Heritage Site in red sandstone, made a capital by Akbar in 1558 and given its white marble palace by Shah Jahan. Afterwards, a marble workshop to watch pietra dura, the inlay of precious stones into marble.</p>
         </div>
+        <figure class="day-photo"><img src="images/gt-agra-fort.jpg" alt="The red sandstone gateway of Agra Fort" loading="lazy" decoding="async"><figcaption>Agra Fort</figcaption></figure>
       </div>
       <div class="day-card">
         <div><div class="day-num">Day 04</div><div class="day-where">Agra · the Taj at dawn</div></div>
@@ -325,6 +334,7 @@
           <p>Back to the hotel for a late breakfast. The rest of the day is at leisure.</p>
           <p class="moment">Optional: a special dinner for two, arranged on request.</p>
         </div>
+        <figure class="day-photo"><img src="images/gt-taj-sunrise.jpg" alt="The Taj Mahal in the soft light of sunrise" loading="lazy" decoding="async"><figcaption>The Taj at sunrise</figcaption></figure>
       </div>
       <div class="day-card">
         <div><div class="day-num">Day 05</div><div class="day-where">Agra <span class="arrow">→</span> Jaipur <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by road, via Fatehpur Sikri &amp; Abhaneri</span></div></div>
@@ -332,6 +342,7 @@
           <p>An hour west of Agra, Fatehpur Sikri: Akbar's sandstone capital, seat of the Mughal court for only fourteen years before it was abandoned for want of water. The Buland Darwaza, the Panch Mahal and the tomb of Salim Chishti all stand as built.</p>
           <p>Continue to Abhaneri for Chand Baori, one of the deepest and largest stepwells in India, descending some 30 m (100 ft). Arrive in Jaipur by evening.</p>
         </div>
+        <figure class="day-photo"><img src="images/gt-chand-baori.jpg" alt="The stepped terraces of Chand Baori stepwell, Abhaneri" loading="lazy" decoding="async"><figcaption>Chand Baori, Abhaneri</figcaption></figure>
       </div>
       <div class="day-card">
         <div><div class="day-num">Day 06</div><div class="day-where">Jaipur · the Pink City</div></div>
@@ -340,12 +351,14 @@
           <p>Up to Amber Fort by open jeep: the Diwan-e-Aam, the mirrored Sheesh Mahal and the Sukh Niwas above Maota Lake. Late afternoon, a textile workshop for hand block printing, then the bazaars and a jewellery emporium in the city of gems.</p>
           <p class="moment">In 1876 Jaipur was coloured terracotta pink to welcome Prince Albert, and thus the name Pink City.</p>
         </div>
+        <figure class="day-photo"><img src="images/amber-fort-jaipur.jpg" alt="Amber Fort above Maota Lake, Jaipur" loading="lazy" decoding="async"><figcaption>Amber Fort, Jaipur</figcaption></figure>
       </div>
       <div class="day-card">
         <div><div class="day-num">Day 07</div><div class="day-where">Jaipur <span class="arrow">→</span> Delhi <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">&amp; departure</span></div></div>
         <div class="day-body">
           <p>After breakfast, your car returns you to Delhi (about five hours) for your flight home; a short flight from Jaipur can be arranged instead. Or carry on to one of the extensions below.</p>
         </div>
+        <figure class="day-photo"><img src="images/jal-mahal-jaipur.jpg" alt="Jal Mahal, the water palace on Man Sagar Lake, Jaipur" loading="lazy" decoding="async"><figcaption>Jal Mahal, Jaipur</figcaption></figure>
       </div>
     </div>
   </div>
