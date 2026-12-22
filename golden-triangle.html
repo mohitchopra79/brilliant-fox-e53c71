@@ -222,13 +222,20 @@
 .no-fees em { display: block; margin-top: 16px; font-family: var(--serif); font-size: 17px; color: var(--ink-soft); }
 @media (max-width: 600px) { .no-fees span { letter-spacing: 0.22em; padding: 16px 12px; } }
 .inclusions { background: var(--linen); padding: 96px 0; }
-.inc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1100px; margin: 56px auto 0; }
-.inc-col h4 { font-family: var(--display); font-size: 22px; color: var(--ink); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--terracotta-deep); }
-.inc-col ul { list-style: none; padding: 0; margin: 0; }
-.inc-col li { padding: 10px 0 10px 24px; position: relative; color: var(--ink-soft); font-size: 16px; line-height: 1.6; border-bottom: 1px dotted var(--ivory-2); }
-.inc-col li::before { content: "✓"; position: absolute; left: 0; top: 10px; color: var(--terracotta-deep); font-weight: 600; }
-.inc-col.excl li::before { content: "—"; color: var(--terracotta-deep); }
-@media (max-width: 800px) { .inc-grid { grid-template-columns: 1fr; } }
+.inc-grid { display: grid; grid-template-columns: 1fr; gap: 28px; max-width: 1100px; margin: 56px auto 0; }
+.inc-col { background: var(--ivory); border: 1px solid var(--gold); padding: 48px 56px 44px; position: relative; }
+.inc-col::before { content: "✦"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--linen); color: var(--gold); padding: 0 14px; font-size: 16px; }
+.inc-col h4 { font-family: var(--display); font-weight: 400; font-size: 28px; color: var(--ink); text-align: center; margin: 0 0 32px; }
+.inc-col h4::after { content: ""; display: block; width: 48px; height: 1px; background: var(--gold); margin: 18px auto 0; }
+.inc-col ul { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 64px; column-rule: 1px solid rgba(184,146,74,0.3); }
+.inc-col li { break-inside: avoid; padding: 0 0 18px 30px; position: relative; color: var(--ink); font-size: 16.5px; line-height: 1.6; }
+.inc-col li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--gold-deep); font-weight: 600; font-size: 15px; }
+.inc-col.excl { background: transparent; border-color: rgba(184,146,74,0.45); padding: 40px 56px 36px; }
+.inc-col.excl::before { display: none; }
+.inc-col.excl h4 { font-size: 22px; margin-bottom: 26px; }
+.inc-col.excl li { color: var(--ink-soft); font-size: 15.5px; padding-bottom: 14px; }
+.inc-col.excl li::before { content: "–"; color: var(--gold-deep); font-weight: 400; }
+@media (max-width: 800px) { .inc-col, .inc-col.excl { padding: 40px 24px 30px; } .inc-col ul { columns: 1; } }
 </style>
   <meta name="description" content="A private Golden Triangle journey: six nights in Delhi, Agra and Jaipur, two in each, with your own car, driver and guides. Leave whenever you want, in luxury or deluxe hotels." />
   <link rel="canonical" href="https://travelpals.us/golden-triangle.html" />
