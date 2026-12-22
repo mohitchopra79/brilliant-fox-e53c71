@@ -27,7 +27,9 @@
   var BUDGETS = ['US$2,000 – 4,000', 'US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
   var PAGE_BUDGETS = {
     'exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
-    'private-exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above']
+    'private-exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
+    /* Golden Triangle: Deluxe from about US$1,100 in summer, Luxury up to about US$4,700 in season. */
+    'golden-triangle.html': ['US$1,000 – 2,000', 'US$2,000 – 3,500', 'US$3,500 – 5,000', 'US$5,000 and above']
   };
   var JOURNEYS = ['Help me decide', 'Golden Triangle: Delhi, Agra, Jaipur', 'Royal Rajasthan', 'Kerala and the South',
     'Wildlife and tiger safaris', 'Himalayan North', 'Wellness at Ananda in the Himalayas', 'Quintessential India', 'North to Kerala',
