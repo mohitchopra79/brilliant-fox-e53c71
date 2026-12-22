@@ -69,7 +69,18 @@
     'body.tpe-has-tab{padding-bottom:52px}' +
     '.tpe-drawer{padding:30px 22px 34px;border-left:0;border-top:3px solid #B8924A}' +
     '}' +
-    '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}';
+    '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}' +
+    /* Prompts placed between the sections of a page, each opening the form. */
+    '.tpe-ask{box-sizing:border-box;background:#FBF8F0;border-top:1px solid rgba(184,146,74,.55);border-bottom:1px solid rgba(184,146,74,.55);padding:26px 24px;' +
+    'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px;text-align:center}' +
+    '.tpe-ask.tpe-dark{background:#14213D;border-color:rgba(203,176,121,.5)}' +
+    '.tpe-ask p{margin:0;max-width:none;font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:#14213D;text-wrap:balance}' +
+    '.tpe-ask.tpe-dark p{color:#F4F0E6}' +
+    '.tpe-ask button{cursor:pointer;white-space:nowrap;border-radius:999px;padding:12px 26px;border:1px solid #B8924A;background:linear-gradient(180deg,#E9CF8C 0%,#C29A45 100%);color:#14213D;' +
+    'font:600 12.5px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:filter .2s,transform .2s}' +
+    '.tpe-ask button:hover,.tpe-ask button:focus-visible{filter:brightness(1.08);transform:translateY(-1px);outline:none}' +
+    '.tpe-ask.tpe-in{grid-column:1/-1;margin:34px 0;padding:20px 22px;background:rgba(184,146,74,.09)}.tpe-ask.tpe-in.tpe-dark{background:rgba(203,176,121,.1)}' +
+    '@media (max-width:760px){.tpe-ask{padding:22px 20px}.tpe-ask p{font-size:17px}}';
 
   /* For a page that does not load styles.css (its own design), the form brings its field and button styling with it. */
   var FALLBACK =
@@ -221,6 +232,79 @@
     e.preventDefault();
     open({ journey: t.getAttribute('data-enquire') || '' });
   });
+  /* Any "request a quote", "talk to us" or "start planning" button on the page opens the form here, with the note its link carried.
+     The Contact links in the menu and the footer still go to the contact page. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('a[href^="contact.html"]');
+    if (!t || e.defaultPrevented || t.closest('nav, header, footer, .site-nav, .site-footer, [data-enquire]')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    var brief = ''; try { brief = new URL(t.href).searchParams.get('brief') || ''; } catch (err) {}
+    open({ brief: brief });
+  });
+
+  /* A question and a button between the sections of the page, roughly one for every screen and a half of reading,
+     so a visitor who wants to ask something never has to hunt for the way to do it. */
+  var ASKS = [
+    ['Wondering what this would cost for your dates?', 'Ask for the price'],
+    ['Would you like this journey shaped around you?', 'Request your itinerary'],
+    ['A question about the hotels, the pace or the season?', 'Ask us anything'],
+    ['Travelling for an anniversary, a birthday, a honeymoon?', 'Tell us the occasion'],
+    ['Like what you see so far?', 'Request itinerary & price'],
+    ['Not quite right? We will redraw it around you.', 'Tell us what to change'],
+    ['Ready to see it on paper, day by day, with a price?', 'Send me the itinerary']
+  ];
+  function isDark(node) {
+    for (; node && node.nodeType === 1; node = node.parentNode) {
+      var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(node).backgroundColor);
+      if (m && (m[4] === undefined || Number(m[4]) > 0.5)) return (Number(m[1]) * 299 + Number(m[2]) * 587 + Number(m[3]) * 114) / 1000 < 110;
+    }
+    return false;
+  }
+  function prompts() {
+    if (PAGE === 'private-india-tours.html' || document.querySelector('.tpe-ask')) return;
+    var INVITE = 'a[href^="contact.html"], [data-enquire]';
+    var secs = [].filter.call(document.querySelectorAll('section'), function (x) { return !x.parentNode.closest('section') && x.offsetHeight > 0; });
+    var gap = Math.max(1100, Math.min(1700, window.innerHeight * 1.5)), since = 0, n = 0;
+    secs.forEach(function (sec, i) {
+      since += sec.offsetHeight;
+      /* A section that already invites an enquiry counts as a prompt. */
+      if (sec.querySelector(INVITE)) { since = 0; return; }
+      var next = secs[i + 1];
+      if (i === 0 || !next || since < gap || next.parentNode !== sec.parentNode || next.querySelector(INVITE)) return;
+      /* Cream between two cream sections would vanish, so those alternate with navy; beside a dark section the cream band stands out. */
+      var a = ASKS[n % ASKS.length], bar = el('div', 'tpe-ask' + (!isDark(sec) && !isDark(next) && n % 2 === 0 ? ' tpe-dark' : ''));
+      bar.appendChild(el('p', '', a[0]));
+      var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({}); }); bar.appendChild(b);
+      sec.parentNode.insertBefore(bar, next); since = 0; n++;
+    });
+    /* A long section, such as the day-by-day itinerary, gets its prompts between its own entries. */
+    secs.forEach(function (sec) {
+      if (sec.offsetHeight < gap * 1.7) return;
+      var best = null, most = 0;
+      [].forEach.call(sec.querySelectorAll('*'), function (c) {
+        if (c.children.length < 4 || c.children.length <= most || c.offsetHeight < sec.offsetHeight * 0.5 || c.closest('.tpe-ask')) return;
+        var d = getComputedStyle(c).display;
+        if (d === 'block' || d === 'flow-root' || d === 'grid') { best = c; most = c.children.length; }   /* the list with the most entries */
+      });
+      if (!best) return;
+      var kids = [].filter.call(best.children, function (k) { return k.offsetHeight > 0; });
+      if (kids.length < 4) return;
+      var tops = kids.map(function (k) { return k.offsetTop; }), end = tops[tops.length - 1] + kids[kids.length - 1].offsetHeight, mark = tops[0], dark = isDark(best);
+      kids.forEach(function (k, i) {
+        if (k.querySelector(INVITE) || k.matches(INVITE)) { mark = tops[i] + k.offsetHeight; return; }
+        /* Only where one row ends and the next begins, so a grid of tiles is never split mid-row. */
+        if (i + 1 >= kids.length || tops[i + 1] < tops[i] + k.offsetHeight - 2) return;
+        if (tops[i + 1] - mark < gap || end - tops[i + 1] < gap * 0.5) return;
+        var a = ASKS[n % ASKS.length], bar = el('div', 'tpe-ask tpe-in' + (dark ? ' tpe-dark' : ''));
+        bar.appendChild(el('p', '', a[0]));
+        var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({}); }); bar.appendChild(b);
+        best.insertBefore(bar, kids[i + 1]); mark = tops[i + 1]; n++;
+      });
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(prompts, 0); else window.addEventListener('load', function () { setTimeout(prompts, 0); });
+
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
