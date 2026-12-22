@@ -22,9 +22,32 @@
   padding: 120px 0 80px;
 }
 .gt-hero .crumb { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 28px; }
-.gt-hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 84px); line-height: 1.14; color: var(--linen); max-width: 14ch; letter-spacing: -0.015em; margin-bottom: 24px; }
-.gt-hero h1 em { font-family: var(--serif); font-style: italic; color: var(--linen-2); font-weight: 400; }
-.gt-hero .lede { color: rgba(251,247,238,0.88); max-width: 64ch; font-size: 20px; line-height: 1.55; }
+.gt-hero .gt-title { display: inline-block; max-width: 100%; }
+.gt-hero h1 { font-family: var(--display); font-size: clamp(34px, 5.4vw, 76px); line-height: 1.14; color: var(--linen); white-space: nowrap; letter-spacing: -0.015em; margin-bottom: 24px; }
+/* Polished gold: light catching the top of each letter, a dark horizon through the middle, warm reflected light below */
+.gt-hero h1 .gold {
+  color: #D9B255;
+  background:
+    linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,253,235,0.95) 50%, rgba(255,255,255,0) 58%) 130% 0 / 300% 100% no-repeat,
+    linear-gradient(180deg, #FFF8D6 0%, #F7E08E 14%, #E3B94C 32%, #C08A22 46%, #8C5A0E 53%, #C9932B 60%, #F1D37A 76%, #FFF1B5 88%, #C79632 100%);
+  animation: gt-shimmer 5.5s ease-in-out 0.8s infinite;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(72,42,4,0.75)) drop-shadow(0 -0.5px 0 rgba(255,250,220,0.35)) drop-shadow(0 6px 18px rgba(10,14,30,0.55));
+  padding-bottom: 0.08em;
+}
+/* A band of light crosses the gold, then rests */
+@keyframes gt-shimmer { 0% { background-position: 130% 0, 0 0; } 45%, 100% { background-position: -30% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .gt-hero h1 .gold { animation: none; } }
+.gt-hero h1 em { font-family: var(--serif); font-style: italic; color: #FBF7EE; font-weight: 400; }
+/* The paragraph takes exactly the width of the title above it */
+.gt-hero .lede { color: rgba(251,247,238,0.9); width: 0; min-width: 100%; max-width: none; font-size: 20px; line-height: 1.6; text-align: justify; text-wrap: wrap; hyphens: none; }
+@media (max-width: 760px) {
+  .gt-hero .gt-title { display: block; }
+  .gt-hero h1 { white-space: normal; font-size: clamp(34px, 10.5vw, 48px); }
+  .gt-hero h1 .gold { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .gt-hero h1 em { display: block; }
+  .gt-hero .lede { width: auto; min-width: 0; text-align: left; font-size: 18px; }
+}
 .gt-hero .meta { display: flex; gap: 48px; margin-top: 48px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid rgba(212,184,150,0.3); }
 .gt-hero .meta div .k { display: block; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 8px; }
 .gt-hero .meta div .v { font-family: var(--display); font-size: 22px; color: var(--linen); letter-spacing: 0.02em; }
@@ -364,8 +387,10 @@
 <section class="gt-hero">
   <div class="container">
     <div class="crumb">Private Journeys · Delhi · Agra · Jaipur</div>
-    <h1>The Golden <em>Triangle,</em> privately.</h1>
-    <p class="lede">India's most-loved itinerary, refined over thirty years and arranged for your party alone. Six nights across Delhi, the capital since the British Raj, Mughal Agra and Rajput Jaipur, two in each, with your own car, driver and guides, on whatever dates you choose.</p>
+    <div class="gt-title">
+    <h1><span class="gold">The Golden Triangle,</span> <em>privately.</em></h1>
+    <p class="lede">India's most-loved itinerary, refined over thirty years and arranged for you alone. Six nights across Delhi, the capital since the British Raj, Mughal Agra and Rajput Jaipur, two in each, with your own car, driver and guides, on whatever dates you choose.</p>
+    </div>
     <div class="meta">
       <div><span class="k">Journey</span><span class="v">6 N / 7 D</span></div>
       <div><span class="k">Stays</span><span class="v">2 nights in each city</span></div>
@@ -525,7 +550,7 @@
         <figure class="day-photo"><img src="images/gt-gurudwara-bangla-sahib.jpg" alt="The golden domes of Gurudwara Bangla Sahib, Delhi" loading="lazy" decoding="async"><figcaption>Gurudwara Bangla Sahib</figcaption></figure>
       </div>
       <div class="day-card">
-        <div><div class="day-num">Day 03</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by train, 1 hr 40 min</span></div></div>
+        <div><div class="day-num">Day 03</div><div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);"><span style="white-space:nowrap;">by train,</span> <span style="white-space:nowrap;">1 hr 40 min</span></span></div></div>
         <div class="day-body">
           <p>The Gatimaan Express from Hazrat Nizamuddin station at 08:10, in Executive Chair Car, reaching Agra at 09:50.</p>
           <p>You board with nothing to carry. Your luggage travels ahead in your own car, and car, driver and bags are waiting for you in Agra, so the train is simply a pleasure: a window seat, breakfast at your table, and India going by.</p>
@@ -544,7 +569,7 @@
         <figure class="day-photo"><img src="images/gt-taj-sunrise.jpg" alt="The Taj Mahal in the soft light of sunrise" loading="lazy" decoding="async"><figcaption>The Taj at sunrise</figcaption></figure>
       </div>
       <div class="day-card">
-        <div><div class="day-num">Day 05</div><div class="day-where">Agra <span class="arrow">→</span> Jaipur <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">by road, via Fatehpur Sikri &amp; Abhaneri</span></div></div>
+        <div><div class="day-num">Day 05</div><div class="day-where">Agra <span class="arrow">→</span> Jaipur <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);"><span style="white-space:nowrap;">by road, via</span> <span style="white-space:nowrap;">Fatehpur Sikri</span> <span style="white-space:nowrap;">&amp; Abhaneri</span></span></div></div>
         <div class="day-body">
           <p>An hour west of Agra, Fatehpur Sikri: Akbar's sandstone capital, seat of the Mughal court for only fourteen years before it was abandoned for want of water. The Buland Darwaza, the Panch Mahal and the tomb of Salim Chishti all stand as built.</p>
           <p>Continue to Abhaneri for Chand Baori, one of the deepest and largest stepwells in India, descending some 30 m (100 ft). Arrive in Jaipur by evening.</p>
@@ -561,7 +586,7 @@
         <figure class="day-photo"><img src="images/amber-fort-jaipur.jpg" alt="Amber Fort above Maota Lake, Jaipur" loading="lazy" decoding="async"><figcaption>Amber Fort, Jaipur</figcaption></figure>
       </div>
       <div class="day-card">
-        <div><div class="day-num">Day 07</div><div class="day-where">Jaipur <span class="arrow">→</span> Delhi <span style="font-size:14px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">&amp; departure</span></div></div>
+        <div><div class="day-num">Day 07</div><div class="day-where">Jaipur <span class="arrow">→</span> Delhi <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">&amp; departure</span></div></div>
         <div class="day-body">
           <p>After breakfast, your car returns you to Delhi (about five hours) for your flight home; a short flight from Jaipur can be arranged instead. Or carry on to one of the extensions below.</p>
         </div>
