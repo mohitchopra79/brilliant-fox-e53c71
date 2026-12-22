@@ -145,24 +145,26 @@
 .gthl-foot { max-width: 60ch; margin: 44px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--linen-2); }
 @media (max-width: 1000px) { .gt-hl { padding: 72px 0; } .gthl-grid { grid-template-columns: 1fr; gap: 20px; max-width: 640px; } .gthl-card { padding: 36px 26px 32px; } .gthl-card h3 { font-size: 26px; } .gthl-card .num { font-size: 44px; } }
 .route-map { background: var(--linen); padding: 104px 0; }
-.rm-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1180px; margin: 56px auto 0; }
-.rm-portrait .rm-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1060px; }
-.rm-map { position: relative; margin: 0; border: 1px solid var(--gold); box-shadow: 0 0 0 8px var(--ivory), 0 0 0 9px rgba(184,146,74,0.45); overflow: hidden; background: #e9eef0; }
-.rm-map img, .rm-map .rm-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.rm-map img { object-fit: cover; }
-.rm-legend { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 9px 14px; background: rgba(251,247,238,0.95); border: 1px solid rgba(184,146,74,0.55); font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); }
-.rm-legend span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.rm-legend svg { width: 34px; height: 10px; }
-.rm-portrait .rm-legend { top: 12px; bottom: auto; }
+.rm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; max-width: 1180px; margin: 56px auto 0; }
+.rm-map { margin: 0; border: 1px solid var(--gold); box-shadow: 0 0 0 8px var(--ivory), 0 0 0 9px rgba(184,146,74,0.45), 0 40px 80px -44px rgba(20,33,61,0.5); }
+.rmz-viewport{position:relative;overflow:hidden;background:#FBF8F0;touch-action:none;cursor:grab;}
+      .rmz-viewport.is-panning{cursor:grabbing;}
+      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
+      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
+      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
+      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
+      .rmz-reset{font-size:19px;}
+      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-family:var(--caps,system-ui);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
+      .rmz-hint.is-hidden{opacity:0;}
 .rm-total { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; padding-bottom: 18px; border-bottom: 1px solid var(--gold); }
 .rm-stops { list-style: none; margin: 0; padding: 0; }
 .rm-stops li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid rgba(184,146,74,0.3); }
-.rm-stops li > b { width: 40px; height: 40px; border-radius: 50%; background: #8c2f39; border: 2px solid var(--gold); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 400; font-size: 17px; }
+.rm-stops li > b { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #9E532B; color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 400; font-size: 17px; }
 .rm-stops strong { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--ink); }
 .rm-stops span { display: block; margin-top: 3px; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); }
 .rm-stops em { display: block; margin-top: 8px; font-family: var(--serif); font-size: 15.5px; color: var(--gold-deep); }
 .rm-credit { margin-top: 18px; font-size: 12px; color: var(--ink-soft); opacity: 0.8; }
-@media (max-width: 900px) { .route-map { padding: 72px 0; } .rm-grid, .rm-portrait .rm-grid { grid-template-columns: 1fr; gap: 36px; max-width: 620px; } .rm-map { box-shadow: none; } }
+@media (max-width: 900px) { .route-map { padding: 72px 0; } .rm-grid { grid-template-columns: 1fr; gap: 36px; max-width: 620px; } .rm-map { box-shadow: none; } }
 </style>
   <meta name="description" content="Exotic Luxury: a private five-star journey through India with Oberoi and Taj hotels, your own car and guides, leaving whenever you want. By Travel Pals." />
   <link rel="canonical" href="https://travelpals.us/private-exotic-luxury.html" />
@@ -373,7 +375,7 @@
 </section>
 
 <!-- ROUTE MAP -->
-<section class="route-map rm-portrait" id="route">
+<section class="route-map" id="route">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">The Route</span>
@@ -382,54 +384,109 @@
       <p class="lede">By private car through Delhi, Agra, the tiger forests of Ranthambore and Jaipur, then two short flights: to the lakes of Udaipur and on to Mumbai.</p>
     </div>
     <div class="rm-grid">
-      <figure class="rm-map" style="aspect-ratio:1520 / 2250;">
-        <img src="images/route-exotic-luxury.jpg" alt="" width="1520" height="2250" loading="lazy" decoding="async">
-        <svg class="rm-svg" viewBox="0 0 1520 2250" role="img" aria-label="From the Mughal north to the Arabian Sea." preserveAspectRatio="xMidYMid meet">
-<path d="M1162 190 Q1229 342 1296 494" fill="none" stroke="#fff" stroke-width="15.9" stroke-linecap="round" opacity="0.9"/>
-<path d="M1162 190 Q1229 342 1296 494" fill="none" stroke="#8c2f39" stroke-width="8.0" stroke-dasharray="25 14"/>
-<path d="M1296 494 Q1145 607 994 720" fill="none" stroke="#fff" stroke-width="15.9" stroke-linecap="round" opacity="0.9"/>
-<path d="M1296 494 Q1145 607 994 720" fill="none" stroke="#8c2f39" stroke-width="8.0" stroke-dasharray="25 14"/>
-<path d="M994 720 Q948 627 902 534" fill="none" stroke="#fff" stroke-width="15.9" stroke-linecap="round" opacity="0.9"/>
-<path d="M994 720 Q948 627 902 534" fill="none" stroke="#8c2f39" stroke-width="8.0" stroke-dasharray="25 14"/>
-<path d="M902 534 Q641 701 504 980" fill="none" stroke="#fff" stroke-width="15.9" stroke-linecap="round" opacity="0.9"/>
-<path d="M902 534 Q641 701 504 980" fill="none" stroke="#8c2f39" stroke-width="8.7" stroke-linecap="round" stroke-dasharray="0.1 19"/>
-<g transform="translate(672 729) scale(1.81)"><circle r="23" fill="#fff" stroke="#8c2f39" stroke-width="2.5"/>
-<path d="M15 0 L4 -3.2 L-2 -14 L-6.5 -14 L-3.2 -3.2 L-10 -3 L-13 -7.5 L-15.5 -7.5 L-14 0 L-15.5 7.5 L-13 7.5 L-10 3 L-3.2 3.2 L-6.5 14 L-2 14 L4 3.2 Z" fill="#8c2f39" transform="rotate(132) scale(0.95)"/>
-</g>
-<path d="M504 980 Q511 1556 296 2090" fill="none" stroke="#fff" stroke-width="15.9" stroke-linecap="round" opacity="0.9"/>
-<path d="M504 980 Q511 1556 296 2090" fill="none" stroke="#8c2f39" stroke-width="8.7" stroke-linecap="round" stroke-dasharray="0.1 19"/>
-<g transform="translate(456 1545) scale(1.81)"><circle r="23" fill="#fff" stroke="#8c2f39" stroke-width="2.5"/>
-<path d="M15 0 L4 -3.2 L-2 -14 L-6.5 -14 L-3.2 -3.2 L-10 -3 L-13 -7.5 L-15.5 -7.5 L-14 0 L-15.5 7.5 L-13 7.5 L-10 3 L-3.2 3.2 L-6.5 14 L-2 14 L4 3.2 Z" fill="#8c2f39" transform="rotate(101) scale(0.95)"/>
-</g>
-<g><circle cx="1162" cy="190" r="52.2" fill="#fff"/><circle cx="1162" cy="190" r="44.9" fill="#8c2f39" stroke="#b8924a" stroke-width="4.3"/>
-<text x="1162" y="205.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#fff">1</text></g>
-<g><rect x="1234" y="151" width="176" height="61" rx="30" fill="#14213d" opacity="0.94"/><text x="1323" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="39" fill="#fbf7ee" letter-spacing="0.9">Delhi</text></g>
-<g><circle cx="1296" cy="494" r="52.2" fill="#fff"/><circle cx="1296" cy="494" r="44.9" fill="#8c2f39" stroke="#b8924a" stroke-width="4.3"/>
-<text x="1296" y="509.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#fff">2</text></g>
-<g><rect x="1221" y="553" width="151" height="61" rx="30" fill="#14213d" opacity="0.94"/><text x="1296" y="598" text-anchor="middle" font-family="Georgia, serif" font-size="39" fill="#fbf7ee" letter-spacing="0.9">Agra</text></g>
-<g><circle cx="994" cy="720" r="52.2" fill="#fff"/><circle cx="994" cy="720" r="44.9" fill="#8c2f39" stroke="#b8924a" stroke-width="4.3"/>
-<text x="994" y="735.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#fff">3</text></g>
-<g><rect x="1066" y="721" width="328" height="61" rx="30" fill="#14213d" opacity="0.94"/><text x="1231" y="766" text-anchor="middle" font-family="Georgia, serif" font-size="39" fill="#fbf7ee" letter-spacing="0.9">Ranthambore</text></g>
-<g><circle cx="902" cy="534" r="52.2" fill="#fff"/><circle cx="902" cy="534" r="44.9" fill="#8c2f39" stroke="#b8924a" stroke-width="4.3"/>
-<text x="902" y="549.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#fff">4</text></g>
-<g><rect x="628" y="492" width="202" height="61" rx="30" fill="#14213d" opacity="0.94"/><text x="729" y="536" text-anchor="middle" font-family="Georgia, serif" font-size="39" fill="#fbf7ee" letter-spacing="0.9">Jaipur</text></g>
-<g><circle cx="504" cy="980" r="52.2" fill="#fff"/><circle cx="504" cy="980" r="44.9" fill="#8c2f39" stroke="#b8924a" stroke-width="4.3"/>
-<text x="504" y="995.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#fff">5</text></g>
-<g><rect x="207" y="964" width="227" height="61" rx="30" fill="#14213d" opacity="0.94"/><text x="321" y="1008" text-anchor="middle" font-family="Georgia, serif" font-size="39" fill="#fbf7ee" letter-spacing="0.9">Udaipur</text></g>
-<g><circle cx="296" cy="2090" r="52.2" fill="#fff"/><circle cx="296" cy="2090" r="44.9" fill="#8c2f39" stroke="#b8924a" stroke-width="4.3"/>
-<text x="296" y="2105.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="44" fill="#fff">6</text></g>
-<g><rect x="368" y="2060" width="202" height="61" rx="30" fill="#14213d" opacity="0.94"/><text x="469" y="2104" text-anchor="middle" font-family="Georgia, serif" font-size="39" fill="#fbf7ee" letter-spacing="0.9">Mumbai</text></g>
-</svg>
-        <figcaption class="rm-legend"><span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M2 6H42" stroke="#8c2f39" stroke-width="3.5" stroke-dasharray="9 5"/></svg>By road</span><span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M3 6H42" stroke="#8c2f39" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg>By air</span></figcaption>
+      <figure class="rm-map">
+        <div class="rmz-viewport" id="rmzViewport">
+          <img class="rmz-img" id="rmzImg" src="images/exotic-luxury-route-map.jpg" alt="Map of India showing the Exotic Luxury route: Delhi, Agra, Ranthambore and Jaipur by road, then by air to Udaipur and Mumbai" width="1700" height="2169" draggable="false">
+          <div class="rmz-controls">
+            <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
+            <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
+          </div>
+          <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
+        </div>
       </figure>
       <div class="rm-side">
         <div class="rm-total">6 stops · 13 nights · 14 days</div>
-        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>3 nights</span><em class="rm-road">By road to Agra</em></div></li><li><b>2</b><div><strong>Agra</strong><span>2 nights</span><em class="rm-road">By road to Ranthambore, via Fatehpur Sikri</em></div></li><li><b>3</b><div><strong>Ranthambore</strong><span>2 nights</span><em class="rm-road">By road to Jaipur</em></div></li><li><b>4</b><div><strong>Jaipur</strong><span>2 nights</span><em class="rm-air">By air to Udaipur</em></div></li><li><b>5</b><div><strong>Udaipur</strong><span>2 nights</span><em class="rm-air">By air to Mumbai</em></div></li><li><b>6</b><div><strong>Mumbai</strong><span>2 nights</span></div></li></ol>
+        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>3 nights</span><em>By road to Agra</em></div></li><li><b>2</b><div><strong>Agra</strong><span>2 nights</span><em>By road to Ranthambore, via Fatehpur Sikri</em></div></li><li><b>3</b><div><strong>Ranthambore</strong><span>2 nights</span><em>By road to Jaipur</em></div></li><li><b>4</b><div><strong>Jaipur</strong><span>2 nights</span><em>By air to Udaipur</em></div></li><li><b>5</b><div><strong>Udaipur</strong><span>2 nights</span><em>By air to Mumbai</em></div></li><li><b>6</b><div><strong>Mumbai</strong><span>2 nights</span></div></li></ol>
         <p class="rm-credit">Base map: Incredible India tourist map, © MapsofIndia.com</p>
       </div>
     </div>
   </div>
 </section>
+<script>
+(function () {
+  var vp = document.getElementById('rmzViewport');
+  var img = document.getElementById('rmzImg');
+  if (!vp || !img) return;
+  var scale = 1, tx = 0, ty = 0;
+  var MIN = 1, MAX = 5;
+  var hint = document.getElementById('rmzHint');
+
+  function clamp() {
+    var w = vp.clientWidth, h = vp.clientHeight;
+    var minTx = w - w * scale, minTy = h - h * scale;
+    if (scale <= 1) { tx = 0; ty = 0; return; }
+    if (tx > 0) tx = 0; if (tx < minTx) tx = minTx;
+    if (ty > 0) ty = 0; if (ty < minTy) ty = minTy;
+  }
+  function apply() {
+    clamp();
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function zoomAt(cx, cy, factor) {
+    var prev = scale;
+    scale = Math.min(MAX, Math.max(MIN, scale * factor));
+    if (scale === prev) return;
+    tx = cx - (cx - tx) * (scale / prev);
+    ty = cy - (cy - ty) * (scale / prev);
+    apply();
+    if (hint) hint.classList.add('is-hidden');
+  }
+  function rel(e) {
+    var r = vp.getBoundingClientRect();
+    return [ (e.clientX || 0) - r.left, (e.clientY || 0) - r.top ];
+  }
+
+  vp.addEventListener('wheel', function (e) {
+    if (e.deltaY > 0 && scale <= MIN) return;
+    e.preventDefault();
+    var p = rel(e);
+    zoomAt(p[0], p[1], e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+
+  document.getElementById('rmzIn').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1.4); });
+  document.getElementById('rmzOut').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1 / 1.4); });
+  document.getElementById('rmzReset').addEventListener('click', function () { scale = 1; tx = 0; ty = 0; apply(); });
+  vp.addEventListener('dblclick', function (e) { var p = rel(e); if (scale > 1) { scale = 1; tx = 0; ty = 0; apply(); } else { zoomAt(p[0], p[1], 2); } });
+
+  var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+  vp.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || (e.target.closest && e.target.closest('.rmz-controls'))) return;
+    dragging = true; vp.classList.add('is-panning');
+    sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+    vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy); apply();
+  });
+  function endDrag() { dragging = false; vp.classList.remove('is-panning'); }
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  var pts = {}, pinchDist = 0;
+  vp.addEventListener('pointerdown', function (e) { pts[e.pointerId] = e; });
+  vp.addEventListener('pointermove', function (e) {
+    if (!(e.pointerId in pts)) return;
+    pts[e.pointerId] = e;
+    var ks = Object.keys(pts);
+    if (ks.length === 2) {
+      var a = pts[ks[0]], b = pts[ks[1]];
+      var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchDist) {
+        var r = vp.getBoundingClientRect();
+        zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinchDist);
+      }
+      pinchDist = d;
+    }
+  });
+  function clearPt(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinchDist = 0; }
+  vp.addEventListener('pointerup', clearPt);
+  vp.addEventListener('pointercancel', clearPt);
+
+  window.addEventListener('resize', apply);
+})();
+</script>
 
 <!-- DAY-BY-DAY -->
 <section class="itin">
