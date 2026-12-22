@@ -86,7 +86,12 @@
 /* Second photo fades in over the first, then back */
 .ext-card .ext-fade { animation: ext-fade 12s ease-in-out infinite; }
 @keyframes ext-fade { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ext-card .ext-fade { animation: none; opacity: 0; } }
+/* Three photos in turn */
+.ext-card .ext-fade-b { animation: ext-fade-b 18s ease-in-out infinite; }
+.ext-card .ext-fade-c { animation: ext-fade-c 18s ease-in-out infinite; }
+@keyframes ext-fade-b { 0%, 28% { opacity: 0; } 34%, 100% { opacity: 1; } }
+@keyframes ext-fade-c { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ext-card .ext-fade, .ext-card .ext-fade-b, .ext-card .ext-fade-c { animation: none; opacity: 0; } }
 @media (min-width: 801px) { .ext-grid .ext-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 16px); margin: 0 auto; width: 100%; } }
 .ext-card .ext-body { padding: 36px 36px 40px; flex: 1; display: flex; flex-direction: column; }
 .ext-card h4 { font-family: var(--display); font-size: 28px; color: var(--ink); line-height: 1.15; margin-bottom: 8px; }
@@ -1064,7 +1069,7 @@ var HOTEL_SLIDES = {
       </div>
 
       <div class="ext-card">
-        <div class="has-bg-img ext-img"><div class="ext-plain" role="img" aria-label="Aurangabad"><span>Aurangabad</span></div>
+        <div class="has-bg-img ext-img"><img class="bg-img" src="images/ajanta-caves-gorge.jpg" alt="The Ajanta caves cut into the cliff above the Waghora gorge" loading="lazy" decoding="async"><img class="bg-img ext-fade-b" src="images/ellora-cave-facade.jpg" alt="A rock-cut cave temple at Ellora" loading="lazy" decoding="async"><img class="bg-img ext-fade-c" src="images/ajanta-buddha.jpg" alt="A seated Buddha carved inside a cave at Ajanta" loading="lazy" decoding="async">
           <div class="ext-tag">Extension · Cave Temples</div>
         </div>
         <div class="ext-body">
