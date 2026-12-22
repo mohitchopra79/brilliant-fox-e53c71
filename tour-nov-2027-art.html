@@ -127,6 +127,18 @@
   .dt-head nav a.cta { background:var(--dt-green); color:#fff; padding:11px 20px; border-radius:999px; }
   .dt-head nav a.cta:hover { background:var(--terracotta); color:#fff; }
   @media (max-width:760px) { .dt-head nav a:not(.cta) { display:none; } .dt-head img { height:36px; } .dt-head .in { padding:10px 18px; } }
+  .curator { display:grid; grid-template-columns:300px 1fr; background:#0D3D2A; color:#fff; border-radius:6px; overflow:hidden; box-shadow:0 30px 60px -34px rgba(13,61,42,.6); }
+  .curator .mono { background:#0B7A4B; display:flex; align-items:center; justify-content:center; padding:34px 0; }
+  .curator .mono span { width:118px; height:118px; border-radius:50%; border:1.5px solid #F6C48F; box-shadow:0 0 0 7px #0B7A4B, 0 0 0 8px rgba(246,196,143,.45); display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; font-style:italic; font-size:40px; color:#FFD9B0; }
+  .curator .ph { position:relative; min-height:320px; }
+  .curator .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:48% 20%; }
+  .curator .tx { padding:38px 42px 40px; }
+  .curator .eyebrow { color:#F6C48F; }
+  .curator h2 { color:#fff; margin:8px 0 2px; font-size:34px; }
+  .curator .role { font-family:Georgia,serif; font-style:italic; color:#FFB25E; font-size:19px; margin:0 0 14px; }
+  .curator p { color:rgba(255,255,255,.9); font-size:16.5px; line-height:1.65; margin:0 0 12px; }
+  .curator p:last-child { margin-bottom:0; }
+  @media (max-width:700px) { .curator { grid-template-columns:1fr; } .curator .ph { min-height:0; aspect-ratio:1/1; } .curator .tx { padding:20px 24px 30px; text-align:left; } }
   .dt-foot { background:var(--ink); color:rgba(255,253,248,0.8); padding:48px 0 40px; text-align:center; font-size:15px; }
   .dt-foot .logo { background:#fff; display:inline-block; padding:12px 22px; border-radius:6px; margin-bottom:20px; }
   .dt-foot .logo img { height:44px; width:auto; display:block; }
@@ -256,7 +268,23 @@
     <h2 style="margin-top:16px;">Five places, one long drawing.</h2>
     <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
     <p class="lede" style="margin-top:22px;">Palaces and stone temples, modern galleries and working studios, coffee estates and a Portuguese quarter by the sea. Each day pairs something remarkable to look at with time to draw it, guided by a tutor, at every level of experience.</p>
-    <p style="margin-top:18px; font-family:var(--serif); font-style:italic; font-size:19px; color:var(--terracotta-deep);">Curated by Susie Beveridge</p>
+  </div>
+</section>
+
+<!-- CURATOR -->
+<section class="tight" style="padding-top:0;">
+  <div class="container-narrow">
+    <div class="curator">
+      <div class="ph"><img src="images/susie-beveridge.jpg" alt="Susie Beveridge in her studio, tour curator" loading="lazy" width="672" height="672" /></div>
+      <div class="tx">
+        <span class="eyebrow">Meet Your Curator</span>
+        <h2>Susie Beveridge</h2>
+        <p class="role">Scottish Painter</p>
+        <p>Susie is an Edinburgh-born painter who studied Fine Art at Duncan of Jordanstone College of Art, graduating in 1995. Home is Edinburgh once more, but her career has taken her far beyond it: she has lived in London, New York, Singapore, Kenya and Bali, and travelled widely across Asia, Africa and the Middle East.</p>
+        <p>Working chiefly in oils on canvas and soft pastels on paper, she paints cityscapes, landscapes, seascapes and wildlife, always chasing light, colour and the fleeting moment. Her work has hung in galleries around the world and has been commissioned by private collectors and organisations, including Starwood Hotels.</p>
+        <p>She has shaped this journey around the places that stir a painter — royal interiors, temple stone, market colour and coastal light — and the galleries and artists that bring South India’s art traditions to life.</p>
+      </div>
+    </div>
   </div>
 </section>
 
