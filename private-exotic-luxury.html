@@ -42,8 +42,14 @@
 
 /* Day-by-day */
 .itin { background: var(--ivory); padding: 96px 0; }
-.day-stack { max-width: 940px; margin: 56px auto 0; }
-.day-card { background: var(--linen); padding: 40px 48px; margin-bottom: 4px; display: grid; grid-template-columns: 160px 1fr; gap: 40px; align-items: start; border-left: 2px solid var(--terracotta-deep); }
+.day-stack { max-width: 1180px; margin: 56px auto 0; }
+.day-card { background: var(--linen); padding: 0 0 0 48px; margin-bottom: 4px; display: grid; grid-template-columns: 160px 1fr 340px; gap: 40px; align-items: stretch; border-left: 2px solid var(--terracotta-deep); }
+.day-card > div { padding: 40px 0; }
+.day-photo { margin: 0; position: relative; min-height: 240px; overflow: hidden; }
+.day-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.day-card:hover .day-photo img { transform: scale(1.04); }
+.day-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 18px 14px; background: linear-gradient(180deg, rgba(20,33,61,0) 0%, rgba(20,33,61,0.78) 100%); color: var(--linen); font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; }
+@media (max-width: 1000px) { .day-card { grid-template-columns: 160px 1fr; padding: 0 0 0 32px; gap: 28px; } .day-card > div:nth-child(2) { padding-right: 32px; } .day-photo { grid-column: 1 / -1; grid-row: 1; margin-left: -32px; height: 260px; } .day-card > div { padding: 28px 0 36px; } }
 .day-card .day-num { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.32em; color: var(--terracotta-deep); font-weight: 600; margin-bottom: 6px; }
 .day-card .day-where { font-family: var(--display); font-size: 24px; color: var(--ink); line-height: 1.2; }
 .day-card .day-hotel { font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 15px; margin-top: 6px; }
@@ -51,7 +57,7 @@
 .day-card .day-body p { color: var(--ink-soft); margin-bottom: 12px; font-size: 16px; line-height: 1.7; }
 .day-card .day-body p:last-child { margin-bottom: 0; }
 .day-card .day-body .moment { display: inline-block; font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 16px; margin-top: 4px; border-left: 1px solid var(--terracotta-deep); padding-left: 14px; }
-@media (max-width: 800px) { .day-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 16px; } }
+@media (max-width: 800px) { .day-card { grid-template-columns: 1fr; padding: 0 24px 32px; gap: 0; } .day-card > div { padding: 24px 0 0; } .day-card > div:nth-child(2) { padding-right: 0; padding-top: 14px; } .day-photo { margin: 0 -24px; height: 220px; grid-row: 1; } }
 
 /* Hotels gallery */
 .hotels { background: var(--ink); color: var(--linen); padding: 120px 0; }
@@ -60,6 +66,17 @@
 .hotels .lede { color: rgba(251,247,238,0.85); }
 .hotel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,184,150,0.18); margin-top: 56px; border: 1px solid rgba(212,184,150,0.18); }
 .hotel-cell { background: var(--ink); padding: 40px 32px; }
+.hotel-cell:has(.hotel-ph) { padding-top: 0 !important; }
+.hotel-ph { position: relative; aspect-ratio: 3 / 2; overflow: hidden; margin: 0 -32px 28px; background: #0d1830; }
+.hotel-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.hotel-ph img.on { opacity: 1; }
+.hotel-ph .hotel-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 12px; background: linear-gradient(180deg, rgba(20,33,61,0) 0%, rgba(20,33,61,0.8) 100%); color: var(--linen); font-family: var(--caps); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; }
+.hotel-fill { grid-column: span 2; background: var(--ink); padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hotel-fill p { font-family: var(--display); font-size: 26px; line-height: 1.3; color: var(--linen); max-width: 22ch; }
+.hotel-fill span { display: block; margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--linen-2); max-width: 44ch; }
+.hotel-fill a { margin-top: 26px; }
+@media (max-width: 900px) { .hotel-fill { grid-column: 1 / -1; padding: 36px 32px; } }
+@media (prefers-reduced-motion: reduce) { .hotel-ph img { transition: none; } }
 .hotel-cell .hotel-city { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.36em; color: var(--linen-2); margin-bottom: 12px; font-weight: 600; }
 .hotel-cell h4 { font-family: var(--display); font-size: 22px; color: var(--linen); line-height: 1.25; margin-bottom: 10px; }
 .hotel-cell p { color: rgba(251,247,238,0.78); font-size: 15px; line-height: 1.65; }
@@ -357,6 +374,7 @@
           <p>Marigold welcome at Indira Gandhi International. Three nights to take Delhi properly: Old Delhi by cycle-rickshaw through Chandni Chowk, the Mughal monuments of Humayun's Tomb and Jama Masjid, and Lutyens' broad sweep through Rajpath. The Crafts Museum, the Lodi Gardens at dusk, an evening at Khan Market, dinner at Indian Accent.</p>
           <p class="moment">Tea at the Imperial's 1911 lounge, with Art Deco mirrors, Raj-era prints, and the city held at arm's length.</p>
         </div>
+        <figure class="day-photo"><img src="images/gt-humayuns-tomb.jpg" alt="Humayun's Tomb, Delhi" loading="lazy" decoding="async"><figcaption>Humayun's Tomb, Delhi</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -369,6 +387,7 @@
           <p>South down the Yamuna Expressway. Every room at Amarvilas faces the Taj, with sunrise on marble that is six hundred metres away. The west gate at first light, two unhurried hours with the Taj before the crowds, then Agra Fort and Itmad-ud-Daula. Sunset from Mehtab Bagh, across the river.</p>
           <p class="moment">A second dawn at the Taj from your terrace, chai in hand, the marble already warm.</p>
         </div>
+        <figure class="day-photo"><img src="images/taj-mahal-agra.jpg" alt="The Taj Mahal, Agra" loading="lazy" decoding="async"><figcaption>The Taj Mahal, Agra</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -381,6 +400,7 @@
           <p>West through Akbar's abandoned red-sandstone capital at Fatehpur Sikri, then on to the Sawai Madhopur jungles. Two days of dawn and dusk safaris by open jeep through Ranthambore: sambar deer at the lake, langurs in the banyan, and if the rains have been kind, a tigress at the kill.</p>
           <p class="moment">Returning to camp at dusk for a private dinner under the stars at Vanyavilas, with embroidered tents and a brazier between you and the cold desert sky.</p>
         </div>
+        <figure class="day-photo"><img src="images/wildlife-tiger.jpg" alt="A Bengal tiger in the forest" loading="lazy" decoding="async"><figcaption>Tiger country</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -393,6 +413,7 @@
           <p>The road north-west to the Pink City. Amber Fort by jeep, the City Palace's painted gates, Jantar Mantar's stone instruments, a photo stop at Hawa Mahal, and an evening of block-print and silver in Bapu Bazaar.</p>
           <p class="moment">High tea at the Rambagh's verandah, peacocks on the lawns, the marble of the Suvarna Mahal behind you.</p>
         </div>
+        <figure class="day-photo"><img src="images/amber-fort-jaipur.jpg" alt="Amber Fort above Jaipur" loading="lazy" decoding="async"><figcaption>Amber Fort, Jaipur</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -405,6 +426,7 @@
           <p>Fly south-west to Mewar. The marble courtyards of the City Palace, Jagdish Temple at dawn, Sahelion ki Bari, and a sunset boat across Lake Pichola, past the Lake Palace, the Jag Mandir and the herons coming in to roost.</p>
           <p class="moment">Breakfast at Udaivilas in your domed pavilion — the lake on three sides, mist still on the water.</p>
         </div>
+        <figure class="day-photo"><img src="images/udaipur-lake-night.jpg" alt="Lake Pichola and the City Palace at night, Udaipur" loading="lazy" decoding="async"><figcaption>Lake Pichola, Udaipur</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -417,6 +439,7 @@
           <p>A short flight south to the Arabian Sea. The Gateway of India at dusk, the rock-cut Elephanta caves by ferry, the dhobi ghats, the Crawford Market, and the Asiatic Society's reading rooms.</p>
           <p class="moment">Dinner at the Sea Lounge, watching the Gateway lights come on across the harbour.</p>
         </div>
+        <figure class="day-photo"><img src="images/mumbai-gateway-taj.jpg" alt="The Taj Mahal Palace and the Gateway of India, Mumbai" loading="lazy" decoding="async"><figcaption>The Gateway of India, Mumbai</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -428,6 +451,7 @@
         <div class="day-body">
           <p>A late-day flight home, with day-use of your Heritage Wing room for showers, supper, and a slow goodbye to the harbour.</p>
         </div>
+        <figure class="day-photo"><img src="images/mumbai-cstm-night.jpg" alt="Chhatrapati Shivaji Terminus lit at night, Mumbai" loading="lazy" decoding="async"><figcaption>Mumbai by night</figcaption></figure>
       </div>
     </div>
 
@@ -450,6 +474,7 @@
           <p>The road west through the Aravallis to the <em>Blue City</em>: Mehrangarh Fort towering above the indigo-washed havelis, the Jaswant Thada cenotaph in white marble, and the spice-and-bandhani bazaars of Sardar Market.</p>
           <p class="moment">Two nights at Umaid Bhawan, the world's largest private residence, where one wing is still home to the Maharaja and the other is a hotel of unimaginable scale.</p>
         </div>
+        <figure class="day-photo"><img src="images/hotels/umaid-bhawan-palace.jpg" alt="Umaid Bhawan Palace, Jodhpur" loading="lazy" decoding="async"><figcaption>Umaid Bhawan Palace, Jodhpur</figcaption></figure>
       </div>
 
       <div class="day-card">
@@ -462,6 +487,7 @@
           <p>Deeper west, into the Thar. Jaisalmer Fort rises like a sandcastle out of the dunes, a living fort, still inhabited, its honey-stone havelis carved like lace. Patwon Ki Haveli, the Jain temples within the walls, and an afternoon ride out to the Sam Sand Dunes for sunset on camelback.</p>
           <p class="moment">Dinner at SUJÁN's open-air firepit, the Milky Way overhead, a Manganiyar musician singing in the dark.</p>
         </div>
+        <figure class="day-photo"><img src="images/jaisalmer-fort.jpg" alt="Jaisalmer Fort rising above the town" loading="lazy" decoding="async"><figcaption>Jaisalmer Fort</figcaption></figure>
       </div>
     </div>
   </div>
@@ -480,54 +506,69 @@
 
     <div class="hotel-grid">
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/gt-humayuns-tomb.jpg" alt="Humayun's Tomb, Delhi" data-cap="Humayun's Tomb, Delhi" loading="lazy" decoding="async" class="on"><span class="hotel-cap">Humayun's Tomb, Delhi</span></div>
         <div class="hotel-city">Delhi</div>
         <h4>The Imperial Delhi</h4>
         <p>Janpath · 1936. Art Deco and Raj-era prints, the 1911 lounge, palms in the courtyard. The capital's grand dame, around the corner from Connaught Place.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/gt-gurudwara-bangla-sahib.jpg" alt="Gurudwara Bangla Sahib, Delhi" data-cap="Gurudwara Bangla Sahib, Delhi" loading="lazy" decoding="async" class="on"><span class="hotel-cap">Gurudwara Bangla Sahib, Delhi</span></div>
         <div class="hotel-city">Delhi · alt.</div>
         <h4>The Leela Palace, New Delhi</h4>
         <p>Diplomatic Enclave · a modern palace in the Lutyens' tradition. Hand-painted murals, an indoor pool, the rooftop's views to Rashtrapati Bhavan.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/oberoi-amarvilas-taj-view.jpg" alt="The Taj Mahal, beyond the hotel gardens" data-cap="The Taj Mahal, beyond the hotel gardens" loading="lazy" decoding="async" class="on"><img src="images/hotels/oberoi-amarvilas-pool.jpg" alt="The pool through the colonnade" data-cap="The pool through the colonnade" loading="lazy" decoding="async"><img src="images/hotels/oberoi-amarvilas-room.jpg" alt="A room with the Taj Mahal in the window" data-cap="A room with the Taj Mahal in the window" loading="lazy" decoding="async"><span class="hotel-cap">The Taj Mahal, beyond the hotel gardens</span></div>
         <div class="hotel-city">Agra</div>
         <h4>The Oberoi Amarvilas</h4>
         <p>Six hundred metres from the Taj, every room directly faces the monument. Step pools, fountains and marble pavilions the Mughals would approve of.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/wildlife-tiger.jpg" alt="Tiger country" data-cap="Tiger country" loading="lazy" decoding="async" class="on"><span class="hotel-cap">Tiger country</span></div>
         <div class="hotel-city">Ranthambore</div>
         <h4>The Oberoi Vanyavilas</h4>
         <p>Embroidered jungle tents on private decks, a watchtower, an open-air dinner pavilion. The closest luxury camp to the park gate.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/tiger-pench.jpg" alt="In the tiger forests" data-cap="In the tiger forests" loading="lazy" decoding="async" class="on"><span class="hotel-cap">In the tiger forests</span></div>
         <div class="hotel-city">Ranthambore · alt.</div>
         <h4>Aman-i-Khas</h4>
         <p>Ten muslin tents in a wilderness clearing. A camp-fire dinner under fig trees, butler-led safaris, and the deepest hush you can find in India.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hawa-mahal-jaipur.jpg" alt="Hawa Mahal, Jaipur" data-cap="Hawa Mahal, Jaipur" loading="lazy" decoding="async" class="on"><img src="images/amber-fort-jaipur.jpg" alt="Amber Fort, Jaipur" data-cap="Amber Fort, Jaipur" loading="lazy" decoding="async"><span class="hotel-cap">Hawa Mahal, Jaipur</span></div>
         <div class="hotel-city">Jaipur</div>
         <h4>The Rambagh Palace</h4>
         <p>The Kachhwaha princes' garden palace, now a Taj hotel. Forty-seven acres of lawns, peacocks, and the suite where the last Maharani lived.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/udaipur-lake-night.jpg" alt="Lake Pichola by night, Udaipur" data-cap="Lake Pichola by night, Udaipur" loading="lazy" decoding="async" class="on"><span class="hotel-cap">Lake Pichola by night, Udaipur</span></div>
         <div class="hotel-city">Udaipur</div>
         <h4>The Oberoi Udaivilas</h4>
         <p>Domed pavilions on Lake Pichola, three pools, white marble, peacocks. Repeatedly voted the best hotel in the world.</p>
       </div>
       <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/taj-mahal-palace-mumbai.jpg" alt="The hotel and the Gateway of India" data-cap="The hotel and the Gateway of India" loading="lazy" decoding="async" class="on"><span class="hotel-cap">The hotel and the Gateway of India</span></div>
         <div class="hotel-city">Mumbai</div>
         <h4>The Taj Mahal Palace</h4>
         <p>The grand dame of Bombay, opened in 1903. Sea-facing rooms in the Heritage Wing, the Gateway of India framed in your window.</p>
       </div>
       <div class="hotel-cell" style="border-top: 1px dashed rgba(245,201,154,0.3); padding-top:24px;">
+        <div class="hotel-ph"><img src="images/hotels/umaid-bhawan-palace.jpg" alt="The palace in evening light" data-cap="The palace in evening light" loading="lazy" decoding="async" class="on"><span class="hotel-cap">The palace in evening light</span></div>
         <div class="hotel-city">Extension · Jodhpur</div>
         <h4>Umaid Bhawan Palace</h4>
         <p>The Maharaja's working residence, with the world's largest private dome. Royal Suites, Indo-Saracenic gardens, and high tea on the marble terrace.</p>
       </div>
       <div class="hotel-cell" style="border-top: 1px dashed rgba(245,201,154,0.3); padding-top:24px;">
+        <div class="hotel-ph"><img src="images/jaisalmer-fort.jpg" alt="Jaisalmer Fort" data-cap="Jaisalmer Fort" loading="lazy" decoding="async" class="on"><span class="hotel-cap">Jaisalmer Fort</span></div>
         <div class="hotel-city">Extension · Jaisalmer</div>
         <h4>SUJÁN The Serai</h4>
         <p>Tented suites on the desert edge, Bedouin-grand. Private plunge pools, a pillared central tent, and Manganiyar musicians at the firepit.</p>
+      </div>
+      <div class="hotel-fill">
+        <p>Prefer a different address?</p>
+        <span>Every stay can be changed to suit your taste. Tell us the hotels you love and we will build the journey around them.</span>
+        <a href="contact.html?interest=exotic" class="btn btn-ghost" style="color:var(--linen); border-color:rgba(212,184,150,0.6);">Talk to Us</a>
       </div>
     </div>
   </div>
@@ -535,6 +576,18 @@
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
+<script>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.hotel-ph'), function(ph, n){
+    var imgs = ph.querySelectorAll('img'), cap = ph.querySelector('.hotel-cap'), at = 0;
+    if (imgs.length < 2) return;
+    function next(){ imgs[at].classList.remove('on'); at = (at + 1) % imgs.length; imgs[at].classList.add('on'); cap.textContent = imgs[at].getAttribute('data-cap'); }
+    ph.style.cursor = 'pointer'; ph.addEventListener('click', next);
+    if (!still) setTimeout(function(){ setInterval(function(){ if (ph.offsetParent !== null && !ph.matches(':hover')) next(); }, 4500); }, n * 400);
+  });
+})();
+</script>
 <!-- DEPARTURES -->
 <section class="departures">
   <div class="container">
