@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Private Golden Triangle Tour — Delhi, Agra &amp; Jaipur, 6 Nights | Travel Pals</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="styles.css?v=32">
 <style>
-:root { --gold-deep: #8F6B2A; }
 .gt-hero {
   position: relative;
   min-height: 88vh;
@@ -87,21 +86,62 @@
 .price-card .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .price-card .actions a { flex: 1; min-width: 200px; text-align: center; }
 
-/* Two hotel categories */
-.tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 1100px; margin: 56px auto 0; }
-.tier-grid .price-card { margin: 0; max-width: none; padding: 52px 44px 44px; display: flex; flex-direction: column; }
-.tier-grid .price-card.lux { background: var(--ink); border-color: var(--gold); }
-.tier-grid .price-card.lux::before { background: var(--ivory); color: var(--gold); }
-.tier-grid .price-card.lux h3 { color: var(--linen); }
-.tier-grid .price-card.lux .price-sub { color: var(--linen-2); }
-.tier-grid .price-card.lux .price-table { border-color: rgba(212,184,150,0.3); }
-.tier-grid .price-card.lux .row-label { color: rgba(251,247,238,0.82); }
-.tier-grid .price-card.lux .row-val { color: var(--linen); }
-.tier-grid .price-card .tier-k { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-bottom: 14px; }
-.tier-grid .price-card.lux .tier-k { color: var(--linen-2); }
-.tier-grid .price-card .actions { margin-top: auto; }
-.tier-grid .price-card.lux .btn-ghost { color: var(--linen); border-color: rgba(212,184,150,0.6); }
-@media (max-width: 860px) { .tier-grid { grid-template-columns: 1fr; } .tier-grid .price-card { padding: 44px 28px 36px; } }
+/* Hotel category chooser */
+.tier-switch { display: flex; justify-content: center; margin: 48px auto 0; }
+.tier-switch button { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.34em; text-transform: uppercase; font-weight: 600; padding: 18px 44px; background: transparent; color: var(--ink); border: 1px solid var(--ink); cursor: pointer; transition: background .25s ease, color .25s ease; }
+.tier-switch button + button { border-left: 0; }
+.tier-switch button[aria-selected="true"] { background: var(--ink); color: var(--linen); }
+.tier-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.tier-panel { max-width: 1040px; margin: 40px auto 0; }
+.tier-panel[hidden] { display: none; }
+.tier-box { background: var(--ink); color: var(--linen); border: 1px solid var(--gold); padding: 56px 56px 48px; position: relative; }
+.tier-box::before { content: "✦"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--ivory); color: var(--gold); padding: 0 16px; font-size: 18px; }
+.tier-box .tier-k { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; text-align: center; }
+.tier-box h3 { font-family: var(--display); font-size: 34px; color: var(--linen); text-align: center; margin-bottom: 8px; }
+.tier-box .price-sub { font-family: var(--serif); font-style: italic; color: var(--linen-2); text-align: center; margin-bottom: 36px; }
+.tier-hotels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,184,150,0.28); border: 1px solid rgba(212,184,150,0.28); margin-bottom: 20px; }
+.tier-hotels > div { background: var(--ink); padding: 24px 20px; text-align: center; }
+.tier-hotels .k { display: block; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.tier-hotels .h { font-family: var(--display); font-size: 20px; color: var(--linen); line-height: 1.3; }
+.season { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; align-items: end; padding: 26px 0; border-top: 1px solid rgba(212,184,150,0.28); }
+.tier-hotels + .season { border-top: 0; }
+.season:last-of-type { border-bottom: 1px solid rgba(212,184,150,0.28); }
+.season .k { display: block; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 8px; }
+.season .when { font-family: var(--display); font-size: 21px; color: var(--linen); line-height: 1.3; }
+.season .amt { font-family: var(--display); font-size: 30px; color: var(--linen); line-height: 1; }
+.season .amt small { display: block; font-family: var(--serif); font-style: italic; font-size: 14px; color: rgba(251,247,238,0.72); margin-top: 8px; }
+.season .show-price .k { color: var(--gold); }
+.season .show-price .amt { color: var(--gold); }
+.tier-box .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+.tier-box .btn:not(.btn-ghost) { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.tier-box.deluxe .btn:not(.btn-ghost) { background: var(--ink); border-color: var(--ink); color: var(--linen); }
+.tier-box .btn-ghost { color: var(--linen); border-color: rgba(212,184,150,0.6); }
+.tier-box.deluxe { background: var(--linen); color: var(--ink); border-color: var(--terracotta-deep); text-align: center; }
+.tier-box.deluxe h3 { color: var(--ink); }
+.tier-box.deluxe .price-sub { color: var(--gold-deep); }
+.tier-box.deluxe p.note { max-width: 56ch; margin: 0 auto; color: var(--ink-soft); font-size: 16px; line-height: 1.7; }
+.tier-box.deluxe .btn-ghost { color: var(--ink); border-color: var(--ink); }
+.show-offer { margin-top: 32px; background: var(--linen); border: 1px solid var(--gold); padding: 48px 56px; }
+.show-offer .eyebrow { color: var(--gold-deep); }
+.show-offer h3 { font-family: var(--display); font-size: 28px; color: var(--ink); margin: 12px 0 14px; line-height: 1.2; }
+.show-offer > p { color: var(--ink-soft); font-size: 16.5px; line-height: 1.7; max-width: 70ch; }
+.show-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: st; }
+.show-steps li { counter-increment: st; border-top: 1px solid var(--gold); padding-top: 18px; }
+.show-steps li::before { content: "0" counter(st); display: block; font-family: var(--display); font-size: 22px; color: var(--gold-deep); margin-bottom: 10px; }
+.show-steps li strong { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--ink); margin-bottom: 6px; }
+.show-steps li span { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.show-offer .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .tier-switch button { padding: 16px 26px; flex: 1; }
+  .tier-box { padding: 44px 26px 36px; }
+  .tier-hotels { grid-template-columns: 1fr; }
+  .season { grid-template-columns: 1fr 1fr; }
+  .season > div:first-child { grid-column: 1 / -1; }
+  .season .amt { font-size: 26px; }
+  .show-offer { padding: 36px 26px; }
+  .show-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .show-steps { grid-template-columns: 1fr; } }
 
 /* Inclusions */
 .inclusions { background: var(--linen); padding: 96px 0; }
@@ -436,46 +476,89 @@
 
 
 <!-- PRICING -->
-<section class="pricing">
+<section class="pricing" id="price">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Hotels &amp; Price</span>
-      <h2 style="margin-top:16px;">Two categories, one itinerary.</h2>
+      <h2 style="margin-top:16px;">Choose your category.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">The days are the same in both; the hotels differ. Tell us your dates and which you prefer, and we will send the hotels and the price for your party.</p>
+      <p class="lede">The days are the same in both; the hotels differ. Choose Luxury or Deluxe to see what your journey would cost.</p>
     </div>
 
-    <div class="tier-grid">
-      <div class="price-card lux">
+    <div class="tier-switch" role="tablist" aria-label="Hotel category">
+      <button type="button" role="tab" id="tab-luxury" aria-controls="panel-luxury" aria-selected="true">Luxury</button>
+      <button type="button" role="tab" id="tab-deluxe" aria-controls="panel-deluxe" aria-selected="false" tabindex="-1">Deluxe</button>
+    </div>
+
+    <div class="tier-panel" id="panel-luxury" role="tabpanel" aria-labelledby="tab-luxury">
+      <div class="tier-box">
         <div class="tier-k">Category I</div>
         <h3>Luxury</h3>
-        <p class="price-sub">6 nights · Delhi, Agra, Jaipur</p>
-        <div class="price-table">
-          <div class="row-label">Per person, double or twin sharing</div><div class="row-val">On request</div>
-          <div class="row-label">Single supplement</div><div class="row-val">On request</div>
-          <div class="row-label">Minimum</div><div class="row-val">2 travelling together</div>
+        <p class="price-sub">Six nights with Oberoi Hotels &amp; Resorts · priced by season of travel</p>
+        <div class="tier-hotels">
+          <div><span class="k">Delhi · 2 nights</span><span class="h">The Oberoi, New Delhi</span></div>
+          <div><span class="k">Agra · 2 nights</span><span class="h">The Oberoi Amarvilas</span></div>
+          <div><span class="k">Jaipur · 2 nights</span><span class="h">The Oberoi Rajvilas</span></div>
+        </div>
+        <div class="season">
+          <div><span class="k">Season 2026 – 27</span><div class="when">October 1, 2026 – April 15, 2027</div></div>
+          <div><span class="k">Starting from</span><div class="amt">$3,575<small>per person, double sharing</small></div></div>
+          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$2,750<small>per person, double sharing</small></div></div>
+        </div>
+        <div class="season">
+          <div><span class="k">Summer 2027</span><div class="when">April 16 – September 30, 2027</div></div>
+          <div><span class="k">Starting from</span><div class="amt">$2,195<small>per person, double sharing</small></div></div>
+          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,690<small>per person, double sharing</small></div></div>
+        </div>
+        <div class="season">
+          <div><span class="k">Season 2027 – 28</span><div class="when">October 1, 2027 – March 31, 2028</div></div>
+          <div><span class="k">Starting from</span><div class="amt">$4,050<small>per person, double sharing</small></div></div>
+          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$3,105<small>per person, double sharing</small></div></div>
         </div>
         <div class="actions">
-          <a href="contact.html?interest=gt" class="btn btn-ghost">Request a Quote</a>
+          <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Luxury%20category." class="btn">Request a Luxury Quote</a>
+          <a href="#show-offer" class="btn btn-ghost">How the show price works</a>
         </div>
       </div>
-      <div class="price-card">
+
+      <div class="show-offer" id="show-offer">
+        <span class="eyebrow">The Travel Show Price</span>
+        <h3>Meet us in person, and travel for less.</h3>
+        <p>We keep our best price for travellers we have met. Come to our booth at one of the travel shows, and the Luxury journey starts from $2,750 instead of $3,575 per person in the 2026–27 season, with the same saving in every season above.</p>
+        <ol class="show-steps">
+          <li><strong>Meet us at the show</strong><span>Find the Travel Pals booth in your city and say namaste.</span></li>
+          <li><strong>Understand the tour</strong><span>We walk you through the journey, day by day and hotel by hotel.</span></li>
+          <li><strong>Tell us your interests</strong><span>Your dates, your pace, and anything you would like added.</span></li>
+          <li><strong>Register with a deposit</strong><span>We put your journey together, and your deposit secures the show price.</span></li>
+        </ol>
+        <div class="actions">
+          <a href="travel-shows.html" class="btn">See Where to Meet Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier-panel" id="panel-deluxe" role="tabpanel" aria-labelledby="tab-deluxe" hidden>
+      <div class="tier-box deluxe">
         <div class="tier-k">Category II</div>
         <h3>Deluxe</h3>
         <p class="price-sub">6 nights · Delhi, Agra, Jaipur</p>
-        <div class="price-table">
-          <div class="row-label">Per person, double or twin sharing</div><div class="row-val">On request</div>
-          <div class="row-label">Single supplement</div><div class="row-val">On request</div>
-          <div class="row-label">Minimum</div><div class="row-val">2 travelling together</div>
-        </div>
+        <p class="note">The same itinerary, car, driver and guides, with deluxe hotels in each city. Tell us your dates and we will send the hotels and the price for your party.</p>
         <div class="actions">
-          <a href="contact.html?interest=gt" class="btn">Request a Quote</a>
+          <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Deluxe%20category." class="btn">Request a Deluxe Quote</a>
         </div>
       </div>
     </div>
-    <p style="text-align:center; max-width:62ch; margin:40px auto 0; font-size:15px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Extensions are priced individually; see the section above. All prices in USD.</p>
+
+    <p style="text-align:center; max-width:62ch; margin:40px auto 0; font-size:15px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Prices are in USD, per person on double sharing, for a minimum of two travelling together. Extensions are priced individually; see the section above.</p>
   </div>
 </section>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tier-switch [role=tab]'));
+  function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t);});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i+1)%tabs.length],true);}});});
+})();
+</script>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
