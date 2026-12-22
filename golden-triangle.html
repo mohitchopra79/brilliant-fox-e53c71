@@ -73,11 +73,11 @@
 .departures .eyebrow { color: var(--linen-2); }
 .departures .lede { color: rgba(251,247,238,0.85); }
 .dep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(212,184,150,0.18); margin-top: 56px; border: 1px solid rgba(212,184,150,0.18); max-width: 1100px; margin-left: auto; margin-right: auto; }
-.dep-cell { background: var(--ink); padding: 32px 28px; }
-.dep-cell .dep-month { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.36em; color: var(--linen-2); margin-bottom: 12px; font-weight: 600; }
-.dep-cell .dep-date { font-family: var(--display); font-size: 22px; color: var(--linen); margin-bottom: 6px; }
+.dep-cell { background: var(--ink); padding: 36px 20px; text-align: center; }
+.dep-cell .dep-month { font-family: var(--caps); font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 600; white-space: nowrap; }
+.dep-cell .dep-date { font-family: var(--display); font-size: 22px; color: var(--linen); margin-bottom: 8px; white-space: nowrap; }
 .dep-cell .dep-note { font-family: var(--serif); font-style: italic; color: rgba(251,247,238,0.7); font-size: 15px; }
-@media (max-width: 900px) { .dep-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1100px) { .dep-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .dep-grid { grid-template-columns: 1fr; } }
 
 /* Pricing section */
@@ -105,19 +105,21 @@
 .tier-box .tier-k { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; text-align: center; }
 .tier-box h3 { font-family: var(--display); font-size: 34px; color: var(--linen); text-align: center; margin-bottom: 8px; }
 .tier-box .price-sub { font-family: var(--serif); font-style: italic; color: var(--linen-2); text-align: center; margin-bottom: 36px; }
-.tier-hotels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,184,150,0.28); border: 1px solid rgba(212,184,150,0.28); margin-bottom: 20px; }
+.tier-hotels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,184,150,0.28); border: 1px solid rgba(212,184,150,0.28); margin-bottom: 44px; }
 .tier-hotels > div { background: var(--ink); padding: 24px 20px; text-align: center; }
 .tier-hotels .k { display: block; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
 .tier-hotels .h { font-family: var(--display); font-size: 20px; color: var(--linen); line-height: 1.3; }
-.season { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; align-items: end; padding: 26px 0; border-top: 1px solid rgba(212,184,150,0.28); }
-.tier-hotels + .season { border-top: 0; }
-.season:last-of-type { border-bottom: 1px solid rgba(212,184,150,0.28); }
-.season .k { display: block; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 8px; }
-.season .when { font-family: var(--display); font-size: 21px; color: var(--linen); line-height: 1.3; }
-.season .amt { font-family: var(--display); font-size: 30px; color: var(--linen); line-height: 1; }
-.season .amt small { display: block; font-family: var(--serif); font-style: italic; font-size: 14px; color: rgba(251,247,238,0.72); margin-top: 8px; }
-.season .show-price .k { color: var(--gold); }
-.season .show-price .amt { color: var(--gold); }
+.seasons { margin-top: 8px; }
+.season-head, .season { display: grid; grid-template-columns: 1.5fr 1fr 1fr; column-gap: 32px; align-items: center; text-align: left; }
+.season-head { padding: 0 0 14px; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); border-bottom: 1px solid var(--gold); }
+.season-head span:last-child { color: var(--gold); }
+.season { padding: 22px 0; border-bottom: 1px solid rgba(212,184,150,0.28); }
+.season .lbl { display: block; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 6px; }
+.season .when { display: block; font-family: var(--display); font-size: 20px; color: var(--linen); line-height: 1.3; white-space: nowrap; }
+.season .k { display: none; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 6px; }
+.season .amt { display: block; font-family: var(--display); font-size: 30px; color: var(--linen); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.season .show-price .k, .season .show-price .amt { color: var(--gold); }
+.season-foot { margin: 16px 0 0; text-align: left; font-family: var(--serif); font-style: italic; font-size: 14.5px; color: rgba(251,247,238,0.72); }
 .tier-box .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
 .tier-box .btn:not(.btn-ghost) { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .tier-box.deluxe .btn:not(.btn-ghost) { background: var(--ink); border-color: var(--ink); color: var(--linen); }
@@ -130,11 +132,13 @@
 .tier-box.deluxe .tier-hotels > div { background: var(--linen); }
 .tier-box.deluxe .tier-hotels .k { color: var(--gold-deep); }
 .tier-box.deluxe .tier-hotels .h { color: var(--ink); }
-.tier-box.deluxe .season { text-align: left; border-color: var(--ivory-2); }
-.tier-box.deluxe .season .k { color: var(--ink-soft); }
+.tier-box.deluxe .season-head { color: var(--ink-soft); border-bottom-color: var(--terracotta-deep); }
+.tier-box.deluxe .season-head span:last-child { color: var(--gold-deep); }
+.tier-box.deluxe .season { border-bottom-color: var(--ivory-2); }
+.tier-box.deluxe .season .lbl, .tier-box.deluxe .season .k { color: var(--ink-soft); }
 .tier-box.deluxe .season .when, .tier-box.deluxe .season .amt { color: var(--ink); }
-.tier-box.deluxe .season .amt small { color: var(--ink-soft); }
 .tier-box.deluxe .season .show-price .k, .tier-box.deluxe .season .show-price .amt { color: var(--gold-deep); }
+.tier-box.deluxe .season-foot { color: var(--ink-soft); }
 .tier-box.deluxe .btn-ghost { color: var(--ink); border-color: var(--ink); }
 .show-offer { margin-top: 32px; background: var(--linen); border: 1px solid var(--gold); padding: 48px 56px; }
 .show-offer .eyebrow { color: var(--gold-deep); }
@@ -150,9 +154,14 @@
   .tier-switch button { padding: 16px 26px; flex: 1; }
   .tier-box { padding: 44px 26px 36px; }
   .tier-hotels { grid-template-columns: 1fr; }
-  .season { grid-template-columns: 1fr 1fr; }
+  .season-head { display: none; }
+  .seasons { border-top: 1px solid var(--gold); }
+  .tier-box.deluxe .seasons { border-top-color: var(--terracotta-deep); }
+  .season { grid-template-columns: 1fr 1fr; row-gap: 16px; column-gap: 20px; }
   .season > div:first-child { grid-column: 1 / -1; }
+  .season .k { display: block; }
   .season .amt { font-size: 26px; }
+  .season .when { white-space: normal; }
   .show-offer { padding: 36px 26px; }
   .show-steps { grid-template-columns: 1fr 1fr; }
 }
@@ -268,7 +277,7 @@
     <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
     <ul class="nav-links" id="nav-links">
       <li class="nav-dropdown nav-dropdown-groups"><a href="tours.html">Group Tours <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027</a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027</a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28</a></li><li><a href="exotic-luxury.html">Exotic Luxury</a></li><li><a href="completed-tours.html">Completed Tours</a></li><li><a href="tours.html">All group tours →</a></li></ul></li>
-      <li class="nav-dropdown nav-dropdown-groups"><a href="private.html" class="active">Private Journeys <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="golden-triangle.html">The Golden Triangle</a></li><li><a href="exotic-luxury.html">Exotic Luxury</a></li><li><a href="private-quintessential.html">Quintessential India</a></li><li><a href="private-north-kerala.html">North to Kerala</a></li><li><a href="private-three-kingdoms.html">Three Kingdoms · India, Nepal &amp; Bhutan</a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness</a></li><li><a href="private.html">All private journeys →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="private.html" class="active">Private Journeys <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="golden-triangle.html">The Golden Triangle</a></li><li><a href="private-exotic-luxury.html">Exotic Luxury</a></li><li><a href="private-quintessential.html">Quintessential India</a></li><li><a href="private-north-kerala.html">North to Kerala</a></li><li><a href="private-three-kingdoms.html">Three Kingdoms · India, Nepal &amp; Bhutan</a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness</a></li><li><a href="private.html">All private journeys →</a></li></ul></li>
       <li class="nav-dropdown nav-dropdown-groups"><a href="india.html">Discover India <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="india.html">About India</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li></ul></li>
       <li><a href="about.html">Our Story</a></li>
       <li><a href="travel-shows.html">Meet Us</a></li>
@@ -396,10 +405,10 @@
     </div>
 
     <div class="dep-grid">
-      <div class="dep-cell"><div class="dep-month">Your date</div><div class="dep-date">Any day of the year</div><div class="dep-note">built around your flights</div></div>
-      <div class="dep-cell"><div class="dep-month">The classic season</div><div class="dep-date">October – March</div><div class="dep-note">cool &amp; clear</div></div>
-      <div class="dep-cell"><div class="dep-month">Worth knowing</div><div class="dep-date">The Taj rests on Fridays</div><div class="dep-note">we set your Agra days around it</div></div>
-      <div class="dep-cell"><div class="dep-month">Your party</div><div class="dep-date">Two travellers or more</div><div class="dep-note">couples, families, friends</div></div>
+      <div class="dep-cell"><div class="dep-month">Your date</div><div class="dep-date">Any day you choose</div><div class="dep-note">built around your flights</div></div>
+      <div class="dep-cell"><div class="dep-month">Best season</div><div class="dep-date">October – March</div><div class="dep-note">cool, clear days</div></div>
+      <div class="dep-cell"><div class="dep-month">Worth knowing</div><div class="dep-date">Taj closed Fridays</div><div class="dep-note">we plan your Agra days around it</div></div>
+      <div class="dep-cell"><div class="dep-month">Your party</div><div class="dep-date">Two or more</div><div class="dep-note">couples, families, friends</div></div>
     </div>
   </div>
 </section>
@@ -432,20 +441,24 @@
           <div><span class="k">Agra · 2 nights</span><span class="h">The Oberoi Amarvilas</span></div>
           <div><span class="k">Jaipur · 2 nights</span><span class="h">The Oberoi Rajvilas</span></div>
         </div>
-        <div class="season">
-          <div><span class="k">Season 2026 – 27</span><div class="when">October 1, 2026 – April 15, 2027</div></div>
-          <div><span class="k">Starting from</span><div class="amt">$4,156<small>per person, double sharing</small></div></div>
-          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$3,197<small>per person, double sharing</small></div></div>
-        </div>
-        <div class="season">
-          <div><span class="k">Summer 2027</span><div class="when">April 16 – September 30, 2027</div></div>
-          <div><span class="k">Starting from</span><div class="amt">$2,493<small>per person, double sharing</small></div></div>
-          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,919<small>per person, double sharing</small></div></div>
-        </div>
-        <div class="season">
-          <div><span class="k">Season 2027 – 28</span><div class="when">October 1, 2027 – March 31, 2028</div></div>
-          <div><span class="k">Starting from</span><div class="amt">$4,709<small>per person, double sharing</small></div></div>
-          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$3,625<small>per person, double sharing</small></div></div>
+        <div class="seasons" role="table" aria-label="Prices by season">
+          <div class="season-head" role="row"><span role="columnheader">Travel dates</span><span role="columnheader">Starting from</span><span role="columnheader">Travel show price</span></div>
+          <div class="season" role="row">
+            <div role="cell"><span class="lbl">Season 2026 – 27</span><span class="when">Oct 1, 2026 – Apr 15, 2027</span></div>
+            <div role="cell"><span class="k">Starting from</span><span class="amt">$4,156</span></div>
+            <div role="cell" class="show-price"><span class="k">Travel show price</span><span class="amt">$3,197</span></div>
+          </div>
+          <div class="season" role="row">
+            <div role="cell"><span class="lbl">Summer 2027</span><span class="when">Apr 16 – Sep 30, 2027</span></div>
+            <div role="cell"><span class="k">Starting from</span><span class="amt">$2,493</span></div>
+            <div role="cell" class="show-price"><span class="k">Travel show price</span><span class="amt">$1,919</span></div>
+          </div>
+          <div class="season" role="row">
+            <div role="cell"><span class="lbl">Season 2027 – 28</span><span class="when">Oct 1, 2027 – Mar 31, 2028</span></div>
+            <div role="cell"><span class="k">Starting from</span><span class="amt">$4,709</span></div>
+            <div role="cell" class="show-price"><span class="k">Travel show price</span><span class="amt">$3,625</span></div>
+          </div>
+          <p class="season-foot">Per person, on double sharing</p>
         </div>
         <div class="actions">
           <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Luxury%20category." class="btn">Request a Luxury Quote</a>
@@ -466,20 +479,24 @@
           <div><span class="k">Agra · 2 nights</span><span class="h">Trident or Taj, Agra</span></div>
           <div><span class="k">Jaipur · 2 nights</span><span class="h">Taj Amer, Jaipur</span></div>
         </div>
-        <div class="season">
-          <div><span class="k">Season 2026 – 27</span><div class="when">October 1, 2026 – April 15, 2027</div></div>
-          <div><span class="k">Starting from</span><div class="amt">$2,129<small>per person, double sharing</small></div></div>
-          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,369<small>per person, double sharing</small></div></div>
-        </div>
-        <div class="season">
-          <div><span class="k">Summer 2027</span><div class="when">April 16 – September 30, 2027</div></div>
-          <div><span class="k">Starting from</span><div class="amt">$1,823<small>per person, double sharing</small></div></div>
-          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,072<small>per person, double sharing</small></div></div>
-        </div>
-        <div class="season">
-          <div><span class="k">Season 2027 – 28</span><div class="when">October 1, 2027 – March 31, 2028</div></div>
-          <div><span class="k">Starting from</span><div class="amt">$2,266<small>per person, double sharing</small></div></div>
-          <div class="show-price"><span class="k">Travel show price</span><div class="amt">$1,515<small>per person, double sharing</small></div></div>
+        <div class="seasons" role="table" aria-label="Prices by season">
+          <div class="season-head" role="row"><span role="columnheader">Travel dates</span><span role="columnheader">Starting from</span><span role="columnheader">Travel show price</span></div>
+          <div class="season" role="row">
+            <div role="cell"><span class="lbl">Season 2026 – 27</span><span class="when">Oct 1, 2026 – Apr 15, 2027</span></div>
+            <div role="cell"><span class="k">Starting from</span><span class="amt">$2,129</span></div>
+            <div role="cell" class="show-price"><span class="k">Travel show price</span><span class="amt">$1,369</span></div>
+          </div>
+          <div class="season" role="row">
+            <div role="cell"><span class="lbl">Summer 2027</span><span class="when">Apr 16 – Sep 30, 2027</span></div>
+            <div role="cell"><span class="k">Starting from</span><span class="amt">$1,823</span></div>
+            <div role="cell" class="show-price"><span class="k">Travel show price</span><span class="amt">$1,072</span></div>
+          </div>
+          <div class="season" role="row">
+            <div role="cell"><span class="lbl">Season 2027 – 28</span><span class="when">Oct 1, 2027 – Mar 31, 2028</span></div>
+            <div role="cell"><span class="k">Starting from</span><span class="amt">$2,266</span></div>
+            <div role="cell" class="show-price"><span class="k">Travel show price</span><span class="amt">$1,515</span></div>
+          </div>
+          <p class="season-foot">Per person, on double sharing</p>
         </div>
         <div class="actions">
           <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Deluxe%20category." class="btn">Request a Deluxe Quote</a>
