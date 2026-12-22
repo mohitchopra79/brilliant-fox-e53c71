@@ -188,6 +188,14 @@
 }
 @media (max-width: 480px) { .show-steps { grid-template-columns: 1fr; } }
 
+.tier-hotels.with-photos > div { padding: 0 0 22px; }
+.tier-hotels .th-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 22px; background: #0d1830; cursor: pointer; }
+.tier-hotels .th-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.tier-hotels .th-photo img.on { opacity: 1; }
+.tier-hotels .has-photo .k, .tier-hotels .has-photo .h { padding: 0 16px; }
+.tier-hotels .th-cap { display: block; margin-top: 10px; padding: 0 16px; min-height: 1.5em; font-family: var(--serif); font-style: italic; font-size: 14.5px; color: var(--linen-2); }
+.tier-box.deluxe .tier-hotels .th-cap { color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .tier-hotels .th-photo img { transition: none; } }
 /* Hotel slideshow: slides are listed in HOTEL_SLIDES at the foot of the pricing section */
 .hotel-slides { position: relative; margin: 0 auto 36px; max-width: 780px; aspect-ratio: 3 / 2; overflow: hidden; background: #0d1830; border: 1px solid rgba(212,184,150,0.28); }
 .hotel-slides[hidden] { display: none; }
@@ -627,44 +635,31 @@ var HOTEL_SLIDES = {
   ]
 };
 (function(){
+  /* Each hotel's photographs cross-fade above its name in the three-hotel strip. */
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   [].forEach.call(document.querySelectorAll('.hotel-slides'), function(box){
     var list = HOTEL_SLIDES[box.getAttribute('data-tier')] || [];
-    if (!list.length) return;
-    var figs = [], dots = [], at = 0, timer = null, wrap = document.createElement('div');
-    wrap.className = 'hs-dots';
-    list.forEach(function(s, i){
-      var f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'),
-          b = document.createElement('b'), sp = document.createElement('span'), d = document.createElement('button');
-      im.alt = s.hotel + (s.view ? ': ' + s.view : ''); im.decoding = 'async';
-      if (i === 0) im.src = s.src; else im.setAttribute('data-src', s.src);
-      b.textContent = s.hotel; sp.textContent = s.view || '';
-      c.appendChild(b); if (s.view) c.appendChild(sp);
-      f.appendChild(im); f.appendChild(c); box.appendChild(f); figs.push(f);
-      d.type = 'button'; d.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + list.length);
-      d.addEventListener('click', function(){ go(i); restart(); }); wrap.appendChild(d); dots.push(d);
-    });
-    function load(i){ var im = figs[i].querySelector('img'), s = im.getAttribute('data-src'); if (s) { im.src = s; im.removeAttribute('data-src'); } }
-    function go(i){
-      at = (i + list.length) % list.length; load(at); load((at + 1) % list.length);
-      figs.forEach(function(f, n){ f.classList.toggle('on', n === at); f.setAttribute('aria-hidden', n !== at); });
-      dots.forEach(function(d, n){ d.setAttribute('aria-current', n === at); });
-    }
-    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
-    function start(){ stop(); if (!still && list.length > 1) timer = setInterval(function(){ if (box.offsetParent !== null) go(at + 1); }, 5000); }
-    function restart(){ start(); }
-    if (list.length > 1) {
-      [['hs-prev', '\u2039', 'Previous photo', -1], ['hs-next', '\u203A', 'Next photo', 1]].forEach(function(n){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'hs-nav ' + n[0]; b.textContent = n[1]; b.setAttribute('aria-label', n[2]);
-        b.addEventListener('click', function(){ go(at + n[3]); restart(); }); box.appendChild(b);
+    var panel = box.closest('.tier-box'), cells = panel ? panel.querySelectorAll('.tier-hotels > div') : [];
+    if (!list.length || !cells.length) return;
+    var groups = [], seen = {};
+    list.forEach(function(sl){ if (!(sl.hotel in seen)) { seen[sl.hotel] = groups.length; groups.push([]); } groups[seen[sl.hotel]].push(sl); });
+    groups.slice(0, cells.length).forEach(function(g, gi){
+      var cell = cells[gi], ph = document.createElement('div'), cap = document.createElement('span'), imgs = [], at = 0;
+      ph.className = 'th-photo'; cap.className = 'th-cap';
+      g.forEach(function(sl, i){
+        var im = document.createElement('img'); im.alt = sl.hotel + (sl.view ? ': ' + sl.view : ''); im.decoding = 'async'; im.loading = 'lazy';
+        im.src = sl.src; if (i === 0) im.className = 'on'; ph.appendChild(im); imgs.push(im);
       });
-      box.appendChild(wrap);
-      var x0 = null;
-      box.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
-      box.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(at + (dx < 0 ? 1 : -1)); restart(); } }, { passive: true });
-      box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
-    }
-    box.hidden = false; go(0); start();
+      function go(i){ at = (i + g.length) % g.length; imgs.forEach(function(im, n){ im.classList.toggle('on', n === at); }); cap.textContent = g[at].view || ''; }
+      cell.insertBefore(ph, cell.firstChild); cell.appendChild(cap); cell.classList.add('has-photo'); go(0);
+      if (g.length > 1) {
+        ph.setAttribute('role', 'button'); ph.tabIndex = 0; ph.setAttribute('aria-label', 'Next photograph of ' + g[0].hotel);
+        ph.addEventListener('click', function(){ go(at + 1); });
+        ph.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(at + 1); } });
+        if (!still) setTimeout(function(){ setInterval(function(){ if (ph.offsetParent !== null && !ph.matches(':hover')) go(at + 1); }, 4500); }, gi * 1500);
+      }
+    });
+    panel.querySelector('.tier-hotels').classList.add('with-photos');
   });
 })();
 </script>
