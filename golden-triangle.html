@@ -158,6 +158,25 @@
 }
 @media (max-width: 480px) { .show-steps { grid-template-columns: 1fr; } }
 
+/* Hotel slideshow: slides are listed in HOTEL_SLIDES at the foot of the pricing section */
+.hotel-slides { position: relative; margin: 0 0 28px; aspect-ratio: 16 / 9; overflow: hidden; background: #0d1830; border: 1px solid rgba(212,184,150,0.28); }
+.hotel-slides[hidden] { display: none; }
+.hotel-slides figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; }
+.hotel-slides figure.on { opacity: 1; }
+.hotel-slides img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 7s ease-out; }
+.hotel-slides figure.on img { transform: scale(1); }
+.hotel-slides figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 28px 44px; background: linear-gradient(180deg, rgba(13,24,48,0) 0%, rgba(13,24,48,0.82) 100%); color: var(--linen); text-align: left; }
+.hotel-slides figcaption b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.2; }
+.hotel-slides figcaption span { display: block; margin-top: 6px; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-soft); }
+.hotel-slides .hs-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(251,247,238,0.6); background: rgba(13,24,48,0.45); color: var(--linen); font-size: 20px; line-height: 1; cursor: pointer; z-index: 2; transition: background .25s ease; }
+.hotel-slides .hs-nav:hover { background: rgba(13,24,48,0.8); }
+.hotel-slides .hs-prev { left: 16px; } .hotel-slides .hs-next { right: 16px; }
+.hotel-slides .hs-dots { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+.hotel-slides .hs-dots button { width: 22px; height: 3px; padding: 0; border: 0; background: rgba(251,247,238,0.4); cursor: pointer; }
+.hotel-slides .hs-dots button[aria-current="true"] { background: var(--gold); }
+@media (max-width: 860px) { .hotel-slides { aspect-ratio: 4 / 3; } .hotel-slides figcaption { padding: 48px 18px 38px; } .hotel-slides figcaption b { font-size: 19px; } .hotel-slides .hs-nav { width: 38px; height: 38px; font-size: 17px; } .hotel-slides .hs-prev { left: 8px; } .hotel-slides .hs-next { right: 8px; } }
+@media (prefers-reduced-motion: reduce) { .hotel-slides figure, .hotel-slides img { transition: none; } .hotel-slides img { transform: none; } }
+
 /* Inclusions */
 .no-fees { text-align: center; margin: 56px auto 0; }
 .no-fees span { display: inline-block; font-family: var(--caps); font-size: 13px; letter-spacing: 0.36em; text-transform: uppercase; font-weight: 600; color: var(--ink); padding: 18px 36px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
@@ -407,6 +426,7 @@
         <div class="tier-k">Category I</div>
         <h3>Luxury</h3>
         <p class="price-sub">Six nights with Oberoi Hotels &amp; Resorts · priced by season of travel</p>
+        <div class="hotel-slides" data-tier="luxury" aria-roledescription="carousel" aria-label="The Luxury hotels" hidden></div>
         <div class="tier-hotels">
           <div><span class="k">Delhi · 2 nights</span><span class="h">The Oberoi, New Delhi</span></div>
           <div><span class="k">Agra · 2 nights</span><span class="h">The Oberoi Amarvilas</span></div>
@@ -440,6 +460,7 @@
         <h3>Deluxe</h3>
         <p class="price-sub">Six nights in five-star hotels · Delhi, Agra, Jaipur</p>
         <p class="note">The same itinerary, car, driver and guides, with a five-star hotel in each city.</p>
+        <div class="hotel-slides" data-tier="deluxe" aria-roledescription="carousel" aria-label="The Deluxe hotels" hidden></div>
         <div class="tier-hotels">
           <div><span class="k">Delhi · 2 nights</span><span class="h">The Lalit, New Delhi</span></div>
           <div><span class="k">Agra · 2 nights</span><span class="h">Trident or Taj, Agra</span></div>
@@ -492,6 +513,58 @@
   var tabs=[].slice.call(document.querySelectorAll('.tier-switch [role=tab]'));
   function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t);});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i+1)%tabs.length],true);}});});
+})();
+</script>
+<script>
+/* Hotel photographs for the slideshows. Add one line per photo:
+   { src: 'images/hotels/file.jpg', hotel: 'The Oberoi Amarvilas, Agra', view: 'Every room faces the Taj Mahal' }
+   A slideshow stays hidden while its list is empty. */
+var HOTEL_SLIDES = {
+  luxury: [
+  ],
+  deluxe: [
+  ]
+};
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.hotel-slides'), function(box){
+    var list = HOTEL_SLIDES[box.getAttribute('data-tier')] || [];
+    if (!list.length) return;
+    var figs = [], dots = [], at = 0, timer = null, wrap = document.createElement('div');
+    wrap.className = 'hs-dots';
+    list.forEach(function(s, i){
+      var f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'),
+          b = document.createElement('b'), sp = document.createElement('span'), d = document.createElement('button');
+      im.alt = s.hotel + (s.view ? ': ' + s.view : ''); im.decoding = 'async';
+      if (i === 0) im.src = s.src; else im.setAttribute('data-src', s.src);
+      b.textContent = s.hotel; sp.textContent = s.view || '';
+      c.appendChild(b); if (s.view) c.appendChild(sp);
+      f.appendChild(im); f.appendChild(c); box.appendChild(f); figs.push(f);
+      d.type = 'button'; d.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + list.length);
+      d.addEventListener('click', function(){ go(i); restart(); }); wrap.appendChild(d); dots.push(d);
+    });
+    function load(i){ var im = figs[i].querySelector('img'), s = im.getAttribute('data-src'); if (s) { im.src = s; im.removeAttribute('data-src'); } }
+    function go(i){
+      at = (i + list.length) % list.length; load(at); load((at + 1) % list.length);
+      figs.forEach(function(f, n){ f.classList.toggle('on', n === at); f.setAttribute('aria-hidden', n !== at); });
+      dots.forEach(function(d, n){ d.setAttribute('aria-current', n === at); });
+    }
+    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    function start(){ stop(); if (!still && list.length > 1) timer = setInterval(function(){ if (box.offsetParent !== null) go(at + 1); }, 5000); }
+    function restart(){ start(); }
+    if (list.length > 1) {
+      [['hs-prev', '\u2039', 'Previous photo', -1], ['hs-next', '\u203A', 'Next photo', 1]].forEach(function(n){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'hs-nav ' + n[0]; b.textContent = n[1]; b.setAttribute('aria-label', n[2]);
+        b.addEventListener('click', function(){ go(at + n[3]); restart(); }); box.appendChild(b);
+      });
+      box.appendChild(wrap);
+      var x0 = null;
+      box.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(at + (dx < 0 ? 1 : -1)); restart(); } }, { passive: true });
+      box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
+    }
+    box.hidden = false; go(0); start();
+  });
 })();
 </script>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
