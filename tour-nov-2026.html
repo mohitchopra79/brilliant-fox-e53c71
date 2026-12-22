@@ -541,7 +541,7 @@
   // drag to pan
   var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
   vp.addEventListener('pointerdown', function (e) {
-    if (scale <= 1) return;
+    if (scale <= 1 || (e.target.closest && e.target.closest('.rmz-controls'))) return;
     dragging = true; vp.classList.add('is-panning');
     sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
     vp.setPointerCapture(e.pointerId);
