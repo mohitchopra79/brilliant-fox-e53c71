@@ -23,6 +23,12 @@
     'wildlife.html': 'Wildlife and tiger safaris',
     'pure-awakening.html': 'Wellness at Ananda in the Himalayas'
   };
+  /* Budget bands offered in the form. Exotic Luxury starts at US$6,990 per person, so its pages offer no band below that. */
+  var BUDGETS = ['US$2,000 – 4,000', 'US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
+  var PAGE_BUDGETS = {
+    'exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
+    'private-exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above']
+  };
   var JOURNEYS = ['Help me decide', 'Golden Triangle: Delhi, Agra, Jaipur', 'Royal Rajasthan', 'Kerala and the South',
     'Wildlife and tiger safaris', 'Himalayan North', 'Wellness at Ananda in the Himalayas', 'Quintessential India', 'North to Kerala',
     'Three Kingdoms (India, Nepal and Bhutan)', 'Exotic Luxury'];
@@ -115,7 +121,7 @@
           '<div class="field"><label for="tpe-pax">Travellers</label><select id="tpe-pax" name="Travellers"><option>2</option><option>1</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>' +
         '</div>' +
         '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
-          '<option value="">Please choose</option><option>US$2,000 – 4,000</option><option>US$4,000 – 7,000</option><option>US$7,000 – 12,000</option><option>US$12,000 or more</option><option>Not sure yet</option></select></div>' +
+          '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><label for="tpe-journey">Journey</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
         '<div class="field"><label for="tpe-msg">Anything you would love to see or do?</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="Palaces, tigers, textiles, food, a special occasion…"></textarea></div>' +
         '<button type="submit" class="btn">Request a detailed itinerary with price →</button>' +
