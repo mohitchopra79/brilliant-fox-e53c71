@@ -200,6 +200,29 @@
 .other-card2 .image { height: 220px; background-size: cover; background-position: center; }
 .other-card2 .body { padding: 36px 32px; }
 @media (max-width: 800px) { .others-grid { grid-template-columns: 1fr; } }
+.route-map { background: var(--linen); padding: 104px 0; }
+.rm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; max-width: 1180px; margin: 56px auto 0; }
+.rm-map { margin: 0; border: 1px solid var(--gold); box-shadow: 0 0 0 8px var(--ivory), 0 0 0 9px rgba(184,146,74,0.45), 0 40px 80px -44px rgba(20,33,61,0.5); }
+.rmz-viewport{position:relative;overflow:hidden;background:#FBF8F0;touch-action:none;cursor:grab;}
+      .rmz-viewport.is-panning{cursor:grabbing;}
+      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
+      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
+      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
+      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
+      .rmz-reset{font-size:19px;}
+      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-family:var(--caps,system-ui);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
+      .rmz-hint.is-hidden{opacity:0;}
+.rm-total { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; padding-bottom: 18px; border-bottom: 1px solid var(--gold); }
+.rm-stops { list-style: none; margin: 0; padding: 0; }
+.rm-stops li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid rgba(184,146,74,0.3); }
+.rm-stops li > b { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #9E532B; color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 400; font-size: 17px; }
+.rm-stops strong { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--ink); }
+.rm-stops span { display: block; margin-top: 3px; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); }
+.rm-stops em { display: block; margin-top: 8px; font-family: var(--serif); font-size: 15.5px; color: var(--gold-deep); }
+.rm-credit { margin-top: 18px; font-size: 12px; color: var(--ink-soft); opacity: 0.8; }
+@media (max-width: 900px) { .route-map { padding: 72px 0; } .rm-grid { grid-template-columns: 1fr; gap: 36px; max-width: 620px; } .rm-map { box-shadow: none; } }
+.rm-stops li { padding: 13px 0; }
+.rm-stops strong { font-size: 20px; }
 </style>
   <meta name="description" content="Three Kingdoms, a 22-night private journey through Nepal, Bhutan and India: Kathmandu, the cliff monasteries of Paro, Rajasthan&#x27;s desert citadels and Amritsar. Customisable with Travel Pals." />
   <link rel="canonical" href="https://travelpals.us/private-three-kingdoms.html" />
@@ -467,6 +490,120 @@
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+
+<!-- ROUTE MAP -->
+<section class="route-map" id="route">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">The Map</span>
+      <h2 style="margin-top:16px;">Trace the journey, stop by stop.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">Three countries in one sweep: east to the Himalayan kingdoms of Nepal and Bhutan, west across the Thar Desert, then north to the Golden Temple.</p>
+    </div>
+    <div class="rm-grid">
+      <figure class="rm-map">
+        <div class="rmz-viewport" id="rmzViewport">
+          <img class="rmz-img" id="rmzImg" src="images/three-kingdoms-route-map.jpg" alt="Map showing the Three Kingdoms route from Delhi to Kathmandu, Pokhara and Paro, then through Rajasthan to Agra and Amritsar" width="1700" height="2169" draggable="false">
+          <div class="rmz-controls">
+            <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
+            <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
+          </div>
+          <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
+        </div>
+      </figure>
+      <div class="rm-side">
+        <div class="rm-total">12 stops · 22 nights · 23 days</div>
+        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>2 nights</span></div></li><li><b>2</b><div><strong>Kathmandu</strong><span>2 nights</span></div></li><li><b>3</b><div><strong>Pokhara</strong><span>2 nights</span></div></li><li><b>4</b><div><strong>Paro</strong><span>3 nights</span></div></li><li><b>5</b><div><strong>Mandawa</strong><span>1 night</span></div></li><li><b>6</b><div><strong>Bikaner</strong><span>1 night</span></div></li><li><b>7</b><div><strong>Jaisalmer</strong><span>2 nights</span></div></li><li><b>8</b><div><strong>Jodhpur</strong><span>2 nights</span></div></li><li><b>9</b><div><strong>Deogarh</strong><span>1 night</span></div></li><li><b>10</b><div><strong>Jaipur</strong><span>2 nights</span></div></li><li><b>11</b><div><strong>Agra</strong><span>1 night</span></div></li><li><b>12</b><div><strong>Amritsar</strong><span>2 nights</span><em>Then a last night in Delhi before the flight home</em></div></li></ol>
+        <p class="rm-credit">Base map: Incredible India tourist map, © MapsofIndia.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var vp = document.getElementById('rmzViewport');
+  var img = document.getElementById('rmzImg');
+  if (!vp || !img) return;
+  var scale = 1, tx = 0, ty = 0;
+  var MIN = 1, MAX = 5;
+  var hint = document.getElementById('rmzHint');
+
+  function clamp() {
+    var w = vp.clientWidth, h = vp.clientHeight;
+    var minTx = w - w * scale, minTy = h - h * scale;
+    if (scale <= 1) { tx = 0; ty = 0; return; }
+    if (tx > 0) tx = 0; if (tx < minTx) tx = minTx;
+    if (ty > 0) ty = 0; if (ty < minTy) ty = minTy;
+  }
+  function apply() {
+    clamp();
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function zoomAt(cx, cy, factor) {
+    var prev = scale;
+    scale = Math.min(MAX, Math.max(MIN, scale * factor));
+    if (scale === prev) return;
+    tx = cx - (cx - tx) * (scale / prev);
+    ty = cy - (cy - ty) * (scale / prev);
+    apply();
+    if (hint) hint.classList.add('is-hidden');
+  }
+  function rel(e) {
+    var r = vp.getBoundingClientRect();
+    return [ (e.clientX || 0) - r.left, (e.clientY || 0) - r.top ];
+  }
+
+  vp.addEventListener('wheel', function (e) {
+    if (e.deltaY > 0 && scale <= MIN) return;
+    e.preventDefault();
+    var p = rel(e);
+    zoomAt(p[0], p[1], e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+
+  document.getElementById('rmzIn').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1.4); });
+  document.getElementById('rmzOut').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1 / 1.4); });
+  document.getElementById('rmzReset').addEventListener('click', function () { scale = 1; tx = 0; ty = 0; apply(); });
+  vp.addEventListener('dblclick', function (e) { var p = rel(e); if (scale > 1) { scale = 1; tx = 0; ty = 0; apply(); } else { zoomAt(p[0], p[1], 2); } });
+
+  var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+  vp.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || (e.target.closest && e.target.closest('.rmz-controls'))) return;
+    dragging = true; vp.classList.add('is-panning');
+    sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+    vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy); apply();
+  });
+  function endDrag() { dragging = false; vp.classList.remove('is-panning'); }
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  var pts = {}, pinchDist = 0;
+  vp.addEventListener('pointerdown', function (e) { pts[e.pointerId] = e; });
+  vp.addEventListener('pointermove', function (e) {
+    if (!(e.pointerId in pts)) return;
+    pts[e.pointerId] = e;
+    var ks = Object.keys(pts);
+    if (ks.length === 2) {
+      var a = pts[ks[0]], b = pts[ks[1]];
+      var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchDist) {
+        var r = vp.getBoundingClientRect();
+        zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinchDist);
+      }
+      pinchDist = d;
+    }
+  });
+  function clearPt(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinchDist = 0; }
+  vp.addEventListener('pointerup', clearPt);
+  vp.addEventListener('pointercancel', clearPt);
+
+  window.addEventListener('resize', apply);
+})();
+</script>
 
 <!-- DAY-BY-DAY HIGHLIGHTS -->
 <section class="itinerary">
