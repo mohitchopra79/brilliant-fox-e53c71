@@ -189,7 +189,7 @@
 @media (max-width: 480px) { .show-steps { grid-template-columns: 1fr; } }
 
 /* Hotel slideshow: slides are listed in HOTEL_SLIDES at the foot of the pricing section */
-.hotel-slides { position: relative; margin: 0 0 28px; aspect-ratio: 16 / 9; overflow: hidden; background: #0d1830; border: 1px solid rgba(212,184,150,0.28); }
+.hotel-slides { position: relative; margin: 0 auto 36px; max-width: 780px; aspect-ratio: 3 / 2; overflow: hidden; background: #0d1830; border: 1px solid rgba(212,184,150,0.28); }
 .hotel-slides[hidden] { display: none; }
 .hotel-slides figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; }
 .hotel-slides figure.on { opacity: 1; }
@@ -614,6 +614,14 @@
    A slideshow stays hidden while its list is empty. */
 var HOTEL_SLIDES = {
   luxury: [
+    { src: 'images/hotels/oberoi-new-delhi-pool.jpg', hotel: 'The Oberoi, New Delhi', view: 'The pool and gardens' },
+    { src: 'images/hotels/oberoi-new-delhi-room.jpg', hotel: 'The Oberoi, New Delhi', view: 'A room above the treetops of Delhi' },
+    { src: 'images/hotels/oberoi-new-delhi-lobby.jpg', hotel: 'The Oberoi, New Delhi', view: 'The lobby' },
+    { src: 'images/hotels/oberoi-amarvilas-taj-view.jpg', hotel: 'The Oberoi Amarvilas, Agra', view: 'The Taj Mahal, just beyond the gardens' },
+    { src: 'images/hotels/oberoi-amarvilas-pool.jpg', hotel: 'The Oberoi Amarvilas, Agra', view: 'The pool through the colonnade' },
+    { src: 'images/hotels/oberoi-amarvilas-room.jpg', hotel: 'The Oberoi Amarvilas, Agra', view: 'A room with the Taj Mahal in the window' },
+    { src: 'images/hotels/oberoi-rajvilas-pavilion.jpg', hotel: 'The Oberoi Rajvilas, Jaipur', view: 'The pavilion and fort walls at dusk' },
+    { src: 'images/hotels/oberoi-rajvilas-room.jpg', hotel: 'The Oberoi Rajvilas, Jaipur', view: 'A four-poster room' }
   ],
   deluxe: [
   ]
