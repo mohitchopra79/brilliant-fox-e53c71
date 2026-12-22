@@ -75,7 +75,13 @@
 .gt-hl { background: var(--ink); padding: 104px 0; color: var(--linen); }
 .gt-hl .sec-head h2 { color: var(--linen); }
 .gt-hl .sec-head .eyebrow { color: var(--gold); }
-.gt-hl .sec-head .lede { color: rgba(251,247,238,0.85); }
+.gt-hl .sec-head .lede { color: rgba(251,247,238,0.85); max-width: 60ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.gt-hl .sec-head h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold-soft); }
+.gt-hl .tadka-def { max-width: 620px; margin: 30px auto 22px; padding: 22px 30px; border-top: 1px solid rgba(212,184,150,0.35); border-bottom: 1px solid rgba(212,184,150,0.35); font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--linen); text-wrap: balance; }
+.gt-hl .tadka-def b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--gold-soft); margin-right: 4px; }
+.gt-hl .tadka-def i { color: rgba(251,247,238,0.7); }
+.gt-hl .tadka-def span { display: block; margin: 6px 0 10px; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 600px) { .gt-hl .tadka-def { font-size: 17px; padding: 18px 8px; } }
 .gthl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1180px; margin: 56px auto 0; }
 .gthl-card { border: 1px solid rgba(184,145,70,0.55); padding: 44px 34px 40px; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(251,247,238,0.04), rgba(251,247,238,0)); }
 .gthl-card .num { font-family: var(--display); font-size: 54px; line-height: 1; color: var(--gold); opacity: 0.9; }
@@ -374,61 +380,6 @@
     <span class="txt">Leave whenever you want. No fixed dates and no strangers: the car, the driver and the guides are yours alone.</span>
   </div>
 </div>
-
-<!-- HIGHLIGHTS -->
-<section class="gt-hl" id="highlights">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow">Highlights of the Journey</span>
-      <h2 style="margin-top:16px;">The India behind the monuments.</h2>
-      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">The Taj Mahal is why you come. These are the hours you will talk about when you get home.</p>
-    </div>
-
-    <div class="gthl-grid">
-      <article class="gthl-card">
-        <figure class="ph"><img src="images/hl-village.jpg" alt="A village woman carrying her child, with women in bright veils behind her" loading="lazy" decoding="async"></figure>
-        <div class="num">I</div>
-        <span class="k">A village morning</span>
-        <h3>Walk a village with its headman.</h3>
-        <p>Leave the highway behind and walk through a working village as the guest of its head. He shows you rural India as it is lived: the fields, the cattle, the well, the courtyards where the day's work is done. It is unhurried and unstaged, and you are welcomed as a visitor rather than watched as a tourist.</p>
-        <ul>
-          <li>Chai in a village home, when a family invites you in</li>
-          <li>Time with the children at the village school</li>
-          <li>Notepads and pencils to hand out in class, if you would like to</li>
-        </ul>
-      </article>
-
-      <article class="gthl-card">
-        <figure class="ph"><img src="images/hl-market.jpg?v=2" alt="A market stall heaped with tomatoes, cucumbers, cabbages, carrots and white radish" loading="lazy" decoding="async"></figure>
-        <div class="num">II</div>
-        <span class="k">A Jaipur kitchen</span>
-        <h3>Shop, bargain and cook with a local family.</h3>
-        <p>The lesson starts in the street market, not the kitchen. With your host beside you, you choose your own vegetables and try your hand at bargaining for them, which is an art, a sport and great fun. Then it is home to cook together and sit down as a family to the meal you made.</p>
-        <ul>
-          <li>Buy your own vegetables from the street vendors</li>
-          <li>Learn the art of bargaining from people who do it daily</li>
-          <li>Cook and eat at the family table in a Jaipur home</li>
-        </ul>
-      </article>
-
-      <article class="gthl-card">
-        <figure class="ph"><img src="images/hl-henna.jpg" alt="Guests in sarees holding out their hands and arms, freshly painted with henna" loading="lazy" decoding="async"></figure>
-        <div class="num">III</div>
-        <span class="k">Dressed for India</span>
-        <h3>Henna on your hands, and the art of the saree.</h3>
-        <p>A henna artist draws the fine, flowing patterns Indian brides wear, freehand and in minutes, and they stay with you long after you fly home. Then learn how six yards of cloth become the most graceful dress in the world, draped for you by women who wear it every day.</p>
-        <ul>
-          <li>Traditional henna, drawn by hand by a local artist</li>
-          <li>A saree draped for you, step by step</li>
-          <li>Time for photographs you will want to frame</li>
-        </ul>
-      </article>
-    </div>
-
-    <p class="gthl-foot">Each is private to your party and arranged by us, at your pace.</p>
-  </div>
-</section>
 
 <!-- ROUTE MAP -->
 <section class="route-map" id="route">
@@ -850,6 +801,62 @@ var HOTEL_SLIDES = {
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+
+<!-- HIGHLIGHTS -->
+<section class="gt-hl" id="highlights">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Live India Like a Local</span>
+      <h2 style="margin-top:16px;">Add a <em>tadka</em> to your trip.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="tadka-def"><b>tadka</b> <i>(tud-kaa)</i> <span>Hindi, noun</span> The finishing touch of the Indian kitchen: whole spices crackled in hot ghee and poured over a dish just before it is served. One spoonful, and the flavour stays with you forever.</p>
+      <p class="lede">These hours do the same for your journey. Step out of the monuments and into everyday India, as a guest of the people who live it, and the taste of the country will last long after you are home.</p>
+    </div>
+
+    <div class="gthl-grid">
+      <article class="gthl-card">
+        <figure class="ph"><img src="images/hl-village.jpg" alt="A village woman carrying her child, with women in bright veils behind her" loading="lazy" decoding="async"></figure>
+        <div class="num">I</div>
+        <span class="k">A village morning</span>
+        <h3>Walk a village with its headman.</h3>
+        <p>Leave the highway behind and walk through a working village as the guest of its head. He shows you rural India as it is lived: the fields, the cattle, the well, the courtyards where the day's work is done. It is unhurried and unstaged, and you are welcomed as a visitor rather than watched as a tourist.</p>
+        <ul>
+          <li>Chai in a village home, when a family invites you in</li>
+          <li>Time with the children at the village school</li>
+          <li>Notepads and pencils to hand out in class, if you would like to</li>
+        </ul>
+      </article>
+
+      <article class="gthl-card">
+        <figure class="ph"><img src="images/hl-market.jpg?v=2" alt="A market stall heaped with tomatoes, cucumbers, cabbages, carrots and white radish" loading="lazy" decoding="async"></figure>
+        <div class="num">II</div>
+        <span class="k">A Jaipur kitchen</span>
+        <h3>Shop, bargain and cook with a local family.</h3>
+        <p>The lesson starts in the street market, not the kitchen. With your host beside you, you choose your own vegetables and try your hand at bargaining for them, which is an art, a sport and great fun. Then it is home to cook together and sit down as a family to the meal you made.</p>
+        <ul>
+          <li>Buy your own vegetables from the street vendors</li>
+          <li>Learn the art of bargaining from people who do it daily</li>
+          <li>Cook and eat at the family table in a Jaipur home</li>
+        </ul>
+      </article>
+
+      <article class="gthl-card">
+        <figure class="ph"><img src="images/hl-henna.jpg" alt="Guests in sarees holding out their hands and arms, freshly painted with henna" loading="lazy" decoding="async"></figure>
+        <div class="num">III</div>
+        <span class="k">Dressed for India</span>
+        <h3>Henna on your hands, and the art of the saree.</h3>
+        <p>A henna artist draws the fine, flowing patterns Indian brides wear, freehand and in minutes, and they stay with you long after you fly home. Then learn how six yards of cloth become the most graceful dress in the world, draped for you by women who wear it every day.</p>
+        <ul>
+          <li>Traditional henna, drawn by hand by a local artist</li>
+          <li>A saree draped for you, step by step</li>
+          <li>Time for photographs you will want to frame</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="gthl-foot">Each is private to your party and arranged by us, at your pace.</p>
+  </div>
+</section>
 
 <!-- EXTENSIONS -->
 <section class="extensions">
