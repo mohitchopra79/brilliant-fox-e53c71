@@ -24,6 +24,39 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#14213D">
 <script src="analytics.js?v=6" defer></script>
+<style>
+.bk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.bk-grid-4 { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.bk-wait { grid-column: 1 / -1; font-family: var(--serif); font-style: italic; color: var(--ink-soft); }
+.bk-tile { display: flex; flex-direction: column; background: var(--linen); border: 1px solid var(--ivory-2); transition: box-shadow .3s ease, border-color .3s ease; }
+.bk-tile:hover { box-shadow: 0 24px 60px -24px rgba(26,31,58,0.3); }
+.bk-tile.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 24px 60px -24px rgba(26,31,58,0.35); }
+.bk-tile-img { aspect-ratio: 16 / 10; background: var(--ink); overflow: hidden; }
+.bk-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-tile-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+.bk-tile-meta { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-bottom: 10px; }
+.bk-tile h3 { font-family: var(--display); font-size: 22px; line-height: 1.2; color: var(--ink); margin-bottom: 8px; }
+.bk-grid-4 .bk-tile h3 { font-size: 20px; }
+.bk-tile-when { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 15.5px; margin-bottom: 20px; }
+.bk-tile-go { margin-top: auto; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.bk-tile-go .btn { width: 100%; cursor: pointer; padding-left: 12px; padding-right: 12px; }
+.bk-form { max-width: none; }
+.bk-h { font-family: var(--display); font-size: 21px; color: var(--ink); margin: 34px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--ivory-2); }
+.bk-form .bk-h:first-of-type { margin-top: 8px; }
+.bk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bk-chosen, .bk-msg { margin: 0 0 8px; padding: 12px 16px; background: var(--ivory); border-left: 2px solid var(--gold); font-size: 16px; color: var(--ink-soft); }
+.bk-chosen b { color: var(--ink); font-weight: 600; }
+.bk-msg { margin: 0 0 14px; }
+.bk-check { display: flex !important; gap: 12px; align-items: flex-start; text-transform: none !important; letter-spacing: 0 !important; font-family: var(--sans) !important; font-size: 16px !important; color: var(--ink-soft) !important; cursor: pointer; }
+.bk-check input { width: 18px !important; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--terracotta-deep); }
+.bk-note { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-soft); margin: 6px 0 20px; }
+.bk-thanks { background: var(--paper); border: 1px solid var(--terracotta-deep); padding: 22px 28px; margin-bottom: 36px; text-align: center; }
+.bk-thanks-k { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px; }
+.bk-pay { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 1100px) { .bk-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .bk-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .bk-grid, .bk-grid-4, .bk-two, .bk-pay { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -56,15 +89,15 @@
     <div class="sec-head">
       <span class="eyebrow">Reserve Your Seat</span>
       <h1 style="margin-top:16px;">Booking &amp; Payment</h1>
-      <p class="lede">Two simple steps: complete the booking form below, then secure your seat with the fully refundable $500 booking fee.</p>
+      <p class="lede">Two simple steps: choose your journey and complete the booking form below, then secure your seat with the fully refundable $500 booking fee.</p>
     </div>
 
     <!-- Step cards -->
     <div class="highlights" style="margin-bottom:48px;">
       <div class="highlight">
         <div class="num">— Step 01</div>
-        <h4>Complete the booking form</h4>
-        <p>Tell us who's travelling, your preferences, and your tour of interest. The form is embedded just below.</p>
+        <h4>Choose and complete the form</h4>
+        <p>Choose your tour or private journey below, then tell us who is travelling and your preferences.</p>
       </div>
       <div class="highlight">
         <div class="num">— Step 02</div>
@@ -82,76 +115,114 @@
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
-<!-- Payment Cards -->
-<section class="tight" style="background:var(--ivory); padding-top:64px; padding-bottom:64px;">
+<!-- Tours: tiles are built by booking.js from the navigation menus and the tour pages -->
+<section class="tight bk-tours" style="background:var(--ivory); padding-top:64px; padding-bottom:72px;">
   <div class="container">
-    <div class="sec-head left" style="margin-bottom:32px;">
-      <span class="eyebrow">Pay Deposit</span>
-      <h2 style="margin-top:16px;">Secure Payment Links</h2>
+    <div class="sec-head left" style="margin-bottom:28px;">
+      <span class="eyebrow">Step 01 · Choose</span>
+      <h2 style="margin-top:16px;">Group Tours</h2>
+      <p class="lede">Small groups on fixed dates, with a Travel Pals tour manager from arrival to departure.</p>
     </div>
-    <div class="tour-grid">
-      <div class="tour-card">
-        <div class="has-bg-img img"><img class="bg-img" src="images/nagaur-cattle-fair.jpg" alt="Herds on the road to the Nagaur Cattle Fair, Rajasthan" loading="lazy" decoding="async">
-          <div class="badge">Feb 2027</div>
-        </div>
-        <div class="body">
-          <div class="dates">Nagaur Cattle Fair · 8 – 22 February 2027</div>
-          <h3>$500 Booking Fee</h3>
-          <p class="desc">Secures one seat on the February 2027 departure including the Nagaur Cattle Fair. Limited availability.</p>
-          <div class="footer" style="display:flex; flex-direction:column; gap:10px;">
-            <a href="https://buy.stripe.com/4gMdR13VZ9y0cZ10jlew806" target="_blank" rel="noopener" class="btn">Pay $500 Booking Fee →</a>
-            <a href="https://buy.stripe.com/9B6eV58cfeSkgbdgijew805" target="_blank" rel="noopener" class="btn btn-ghost">Tour Deposit →</a>
-          </div>
-        </div>
-      </div>
+    <div class="bk-grid bk-grid-4" id="bk-group"><p class="bk-wait">Loading our tours…</p></div>
 
-      <div class="tour-card">
-        <div class="has-bg-img img"><img class="bg-img" src="images/stitching-kantha-circle.jpg" alt="Tour guests stitching together at a textile workshop in India" loading="lazy" decoding="async">
-          <div class="badge">Feb 2027</div>
-        </div>
-        <div class="body">
-          <div class="dates">Stitching Tracks · 10 – 27 February 2027</div>
-          <h3>$500 Booking Fee</h3>
-          <p class="desc">Secures one seat on the seventeen-night textile &amp; railway journey hosted by Pat Archibald.</p>
-          <div class="footer" style="display:flex; flex-direction:column; gap:10px;">
-            <a href="https://buy.stripe.com/4gMdR13VZ9y0cZ10jlew806" target="_blank" rel="noopener" class="btn">Pay $500 Booking Fee →</a>
-            <a href="https://buy.stripe.com/9B6eV58cfeSkgbdgijew805" target="_blank" rel="noopener" class="btn btn-ghost">Tour Deposit →</a>
-          </div>
-        </div>
-      </div>
+    <div class="sec-head left" style="margin:64px 0 28px;">
+      <h2>Private Journeys</h2>
+      <p class="lede">The same care, arranged for you alone, on whatever dates you choose.</p>
     </div>
+    <div class="bk-grid bk-grid-4" id="bk-private"></div>
   </div>
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
-
-<!-- Embedded Form -->
-<section>
-  <div class="container">
-    <div class="sec-head left" style="margin-bottom:32px;">
-      <span class="eyebrow">Booking Form</span>
+<!-- Booking form -->
+<section id="booking-form">
+  <div class="container" style="max-width:920px;">
+    <div class="sec-head" style="margin-bottom:32px;">
+      <span class="eyebrow">Step 02 · Booking Form</span>
       <h2 style="margin-top:16px;">Tell Us About Your Journey</h2>
-      <p class="lede">Form provided by Jotform · all information is held securely.</p>
+      <p class="lede">A few details to hold your place. We reply personally within one business day.</p>
     </div>
-    <div style="background: var(--paper); border: 1px solid rgba(184,146,74,0.25); padding: 12px;">
-      <iframe
-        id="JotFormIFrame"
-        title="Travel Pals Booking Form"
-        src="https://form.jotform.com/252121945015448"
-        frameborder="0"
-        style="width:100%; min-width:100%; height:1200px; border:none; background:var(--linen);"
-        scrolling="auto"
-        allowfullscreen="true"
-        allow="geolocation; microphone; camera; fullscreen; payment">
-      </iframe>
+
+    <div id="bk-thanks" class="bk-thanks" style="display:none;">
+      <div class="bk-thanks-k">Thank You</div>
+      <p>Your booking form has reached us. To secure your seat on a group tour, pay the refundable $500 booking fee below. We will be in touch within one business day.</p>
     </div>
-    <p style="margin-top:24px; text-align:center; font-size:15px; color:var(--muted);">
-      Having trouble with the form? Open it in a new window:
-      <a href="https://form.jotform.com/252121945015448" target="_blank" rel="noopener" style="color:var(--gold-deep); border-bottom:1px solid var(--terracotta-deep);">form.jotform.com/252121945015448</a>
-    </p>
+
+    <form id="bk-form" class="form-card bk-form" action="https://formsubmit.co/mohit@travelpals.in" method="POST">
+      <input type="hidden" name="_subject" value="Booking form from travelpals.us" />
+      <input type="hidden" name="_cc" value="amit@travelpals.in" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value="https://travelpals.us/booking.html?sent=1" />
+      <input type="hidden" name="Tour" id="bk-tour-name" value="" />
+      <input type="hidden" name="Type" id="bk-kind" value="" />
+      <input type="hidden" name="Departure" id="bk-date-text" value="" />
+      <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+      <p id="bk-chosen" class="bk-chosen" style="display:none;"></p>
+
+      <h3 class="bk-h">Your journey</h3>
+      <div class="field"><label for="bk-tour">Tour or journey</label><select id="bk-tour" required><option value="">Please choose</option></select></div>
+      <div class="field" id="bk-date-wrap"><label for="bk-date">Departure date</label><select id="bk-date"></select></div>
+      <div class="field" id="bk-when-wrap" style="display:none;"><label for="bk-when">When would you like to travel?</label><input id="bk-when" type="text" placeholder="e.g. 10 November 2027, or early February 2028" /></div>
+
+      <h3 class="bk-h">Primary traveller</h3>
+      <div class="field"><label for="bk-name">Full name, as on passport</label><input id="bk-name" type="text" name="Primary traveller" autocomplete="name" required /></div>
+      <div class="bk-two">
+        <div class="field"><label for="bk-email">Email</label><input id="bk-email" type="email" name="Email" autocomplete="email" placeholder="you@example.com" required /></div>
+        <div class="field"><label for="bk-phone">Phone</label><input id="bk-phone" type="tel" name="Phone" autocomplete="tel" placeholder="+1 555 555 5555" /></div>
+      </div>
+      <div class="field"><label for="bk-street">Street address</label><input id="bk-street" type="text" name="Street address" autocomplete="street-address" required /></div>
+      <div class="bk-two">
+        <div class="field"><label for="bk-city">City</label><input id="bk-city" type="text" name="City" autocomplete="address-level2" required /></div>
+        <div class="field"><label for="bk-state">State or province</label><input id="bk-state" type="text" name="State or province" autocomplete="address-level1" /></div>
+      </div>
+      <div class="bk-two">
+        <div class="field"><label for="bk-zip">Postal or ZIP code</label><input id="bk-zip" type="text" name="Postal code" autocomplete="postal-code" /></div>
+        <div class="field"><label for="bk-country">Country</label><select id="bk-country" name="Country" autocomplete="country-name" required><option value="">Please choose</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>New Zealand</option><option>Ireland</option><option>India</option><option>South Africa</option><option>Singapore</option><option>United Arab Emirates</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Other</option></select></div>
+      </div>
+      <div class="field"><label for="bk-nat">Nationality, as shown on passport</label><input id="bk-nat" type="text" name="Nationality" required /></div>
+
+      <h3 class="bk-h">Your party</h3>
+      <div class="bk-two">
+        <div class="field"><label for="bk-pax">Number of travellers</label><select id="bk-pax" name="Travellers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        <div class="field" id="bk-room-wrap"><label for="bk-room">Preferred room sharing</label><select id="bk-room" name="Room sharing" required><option value="">Please choose</option><option>Single occupancy</option><option>Twin beds, please find me a sharer</option><option>Twin beds, I have a sharer</option><option>Double bed</option></select></div>
+      </div>
+      <div id="bk-others"></div>
+
+      <h3 class="bk-h">Travel arrangements</h3>
+      <div class="bk-two">
+        <div class="field"><label for="bk-flight">Flights</label><select id="bk-flight" name="Flight arrangements" required><option value="">Please choose</option><option>Please include flights in my tour</option><option>I am arranging my own flights</option></select></div>
+        <div class="field"><label for="bk-extra">Extensions, dietary or other requests?</label><select id="bk-extra" name="Additional arrangements"><option>No, thank you</option><option>Yes, please</option></select></div>
+      </div>
+      <div class="field" id="bk-extra-wrap" style="display:none;"><label for="bk-extra-text">Please tell us more</label><textarea id="bk-extra-text" name="Additional details" rows="4" placeholder="Pre or post-tour extensions, dietary needs, mobility, a special occasion…"></textarea></div>
+      <div class="field"><label class="bk-check"><input type="checkbox" name="Newsletter" value="Yes" /> <span>I am happy to receive the occasional Travel Pals email newsletter.</span></label></div>
+
+      <p class="bk-note">We do not ask for passport numbers or card details on this form. Once your place is confirmed we will collect passport details from you directly, and payment is made through the secure Stripe links below.</p>
+      <p id="bk-msg" class="bk-msg" role="status" style="display:none;"></p>
+      <button type="submit" class="btn" id="bk-send" style="width:100%; cursor:pointer;">Send my booking form →</button>
+    </form>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+<!-- Payment -->
+<section class="tight" id="pay" style="background:var(--ivory); padding-top:64px; padding-bottom:72px;">
+  <div class="container" style="max-width:920px;">
+    <div class="sec-head" style="margin-bottom:32px;">
+      <span class="eyebrow">Step 03 · Secure Your Seat</span>
+      <h2 style="margin-top:16px;">Secure Payment</h2>
+      <p class="lede">For group tours, a $500 booking fee per person holds your seat and is fully refundable. For private journeys we confirm your itinerary and price first.</p>
+    </div>
+    <div class="bk-pay">
+      <a href="https://buy.stripe.com/4gMdR13VZ9y0cZ10jlew806" target="_blank" rel="noopener" class="btn">Pay $500 Booking Fee →</a>
+      <a href="https://buy.stripe.com/9B6eV58cfeSkgbdgijew805" target="_blank" rel="noopener" class="btn btn-ghost">Tour Deposit →</a>
+    </div>
+    <p style="margin-top:20px; text-align:center; font-size:15px; color:var(--muted);">Payments are taken by Stripe. Travel Pals never sees or stores your card number.</p>
   </div>
 </section>
 
+<script src="booking.js?v=1" defer></script>
 
 <!-- evisa-cta -->
 <section class="evisa-band">

@@ -85,6 +85,20 @@
     'font:600 15px/1.35 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.02em;text-transform:none}' +
     '.tpe-drawer button.btn:hover{background:#9E532B;border-color:#9E532B}';
 
+  /* Every request is filed in the Travel Pals app (Lead Pipeline, stage New, source Website), which also emails the sales desk
+     and sends the traveller an acknowledgement. If the app cannot be reached the form is sent by FormSubmit email instead. */
+  var INTAKE = 'https://app.travelpals.us/api/leads/intake';
+  function fileLead(lead) {
+    return fetch(INTAKE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.lead) throw new Error(j.error || 'not saved'); return j; }); });
+  }
+  /* The app keeps one card for a traveller who writes twice within a month and does not store the second message,
+     so in that case the details are also emailed. */
+  function emailCopy(form) {
+    var o = {}; [].forEach.call(form.elements, function (el) { if (el.name && el.name !== '_honey' && el.name !== '_next' && (el.type !== 'checkbox' || el.checked)) o[el.name] = el.value; });
+    try { fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) }).catch(function () {}); } catch (e) {}
+  }
+
   var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null;
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -152,7 +166,23 @@
       if (tries === 0 && Date.now() - shownAt < 3000) { hold(e); return; }
       /* Browser autofill sometimes fills the hidden trap for a real visitor. If a person has been using the form, empty it and send. */
       if (hp.value) { if (human < 2 && tries === 0) { hold(e); return; } if (human < 2) { e.preventDefault(); return; } hp.value = ''; }
-      var btn = form.querySelector('button.btn'); btn.textContent = 'Sending your request…';
+      var btn = form.querySelector('button.btn');
+      if (!window.fetch) { btn.textContent = 'Sending your request…'; return; }
+      e.preventDefault(); btn.disabled = true; btn.textContent = 'Sending your request…';
+      var v = function (n) { var el = form.elements[n]; return el ? String(el.value || '').replace(/\s+/g, ' ').trim() : ''; };
+      var money = (v('Budget per person').match(/[\d,]+/g) || []).map(function (x) { return Number(x.replace(/,/g, '')); });
+      var notes = [['Message', v('Message')], ['Budget per person', v('Budget per person')], ['Travellers', v('Travellers')], ['Planner answers', v('Planner answers')]]
+        .filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ': ' + l[1]; }).join('\n');
+      fileLead({
+        name: v('Name'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: 'Itinerary request · ' + PAGE,
+        destinations: v('Journey of interest'), approx_dates: v('Travel dates'), party_size: parseInt(v('Travellers'), 10) || '',
+        budget_min: money[0] || '', budget_max: money[1] || '', trip_type: 'Private journey', notes: notes
+      }).then(function (j) {
+        if (j.repeat) emailCopy(form);
+        form.style.display = 'none'; drawer.querySelector('.tpe-for').style.display = 'none';
+        drawer.querySelector('h2').textContent = 'Thank you';
+        drawer.querySelector('.tpe-sub').textContent = 'Your request has reached us. We will reply personally within one business day, and a confirmation is on its way to your inbox.';
+      }).catch(function () { form.submit(); });
     });
 
     document.body.appendChild(back); document.body.appendChild(drawer); document.body.appendChild(tab);
