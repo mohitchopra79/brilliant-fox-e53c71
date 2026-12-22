@@ -1,6 +1,6 @@
 /* Enquiry drawer for travelpals.us: a "Request itinerary & price" tab that stays with the visitor as they scroll,
    and a form that slides in when they ask for it. Loaded by the ad landing page (private-india-tours.html) and
-   the private itinerary pages.
+   the private itinerary pages, including the Golden Triangle, Wildlife and Pure Awakening pages.
 
    Open it from anywhere on a page that loads this file:
      <a href="#" data-enquire="Quintessential India">Request itinerary and price</a>     (journey pre-selected)
@@ -18,7 +18,21 @@
     'private-north-kerala.html': 'North to Kerala',
     'private-three-kingdoms.html': 'Three Kingdoms (India, Nepal and Bhutan)',
     'exotic-luxury.html': 'Exotic Luxury',
-    'private-exotic-luxury.html': 'Exotic Luxury'
+    'private-exotic-luxury.html': 'Exotic Luxury',
+    'golden-triangle.html': 'Golden Triangle: Delhi, Agra, Jaipur',
+    'wildlife.html': 'Wildlife and tiger safaris',
+    'pure-awakening.html': 'Wellness at Ananda in the Himalayas'
+  };
+  /* Budget bands offered in the form. Exotic Luxury starts at US$6,990 per person, so its pages offer no band below that. */
+  var BUDGETS = ['US$2,000 – 4,000', 'US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
+  var LONG = ['US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
+  var PAGE_BUDGETS = {
+    'exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
+    'private-exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
+    /* Golden Triangle: Deluxe from about US$1,100 in summer, Luxury up to about US$4,700 in season. */
+    'golden-triangle.html': ['US$1,000 – 2,000', 'US$2,000 – 3,500', 'US$3,500 – 5,000', 'US$5,000 and above'],
+    /* Journeys longer than seven days: nothing below US$4,000. */
+    'private-quintessential.html': LONG, 'private-north-kerala.html': LONG, 'private-three-kingdoms.html': LONG, 'wildlife.html': LONG
   };
   var JOURNEYS = ['Help me decide', 'Golden Triangle: Delhi, Agra, Jaipur', 'Royal Rajasthan', 'Kerala and the South',
     'Wildlife and tiger safaris', 'Himalayan North', 'Wellness at Ananda in the Himalayas', 'Quintessential India', 'North to Kerala',
@@ -57,13 +71,27 @@
     '}' +
     '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}';
 
+  /* For a page that does not load styles.css (its own design), the form brings its field and button styling with it. */
+  var FALLBACK =
+    '.tpe-drawer,.tpe-drawer *{box-sizing:border-box}' +
+    '.tpe-drawer{font-family:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}' +
+    '.tpe-drawer h2{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-weight:400;letter-spacing:0;text-transform:none}' +
+    '.tpe-drawer p{max-width:none}' +
+    '.tpe-drawer .field label{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#7E3F1F;margin-bottom:8px;font-weight:500}' +
+    '.tpe-drawer .field input,.tpe-drawer .field select,.tpe-drawer .field textarea{width:100%;padding:11px 14px;font:inherit;font-size:16px;color:#14213D;' +
+    'border:1px solid rgba(20,33,61,.2);background:#FFFDF8;border-radius:3px}' +
+    '.tpe-drawer .field input:focus,.tpe-drawer .field select:focus,.tpe-drawer .field textarea:focus{outline:none;border-color:#9E532B}' +
+    '.tpe-drawer button.btn{display:block;padding:16px 24px;background:#14213D;color:#FBF8F0;border:1px solid #14213D;border-radius:999px;' +
+    'font:600 15px/1.35 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.02em;text-transform:none}' +
+    '.tpe-drawer button.btn:hover{background:#9E532B;border-color:#9E532B}';
+
   var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null;
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
   function build() {
     if (drawer) return;
-    var st = el('style'); st.textContent = CSS; document.head.appendChild(st);
+    var st = el('style'); st.textContent = CSS + (document.querySelector('link[href*="styles.css"]') ? '' : FALLBACK); document.head.appendChild(st);
 
     tab = el('button', 'tpe-tab'); tab.type = 'button'; tab.textContent = 'Request itinerary & price';
     tab.addEventListener('click', function () { open({}); });
@@ -98,7 +126,7 @@
           '<div class="field"><label for="tpe-pax">Travellers</label><select id="tpe-pax" name="Travellers"><option>2</option><option>1</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>' +
         '</div>' +
         '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
-          '<option value="">Please choose</option><option>US$2,000 – 4,000</option><option>US$4,000 – 7,000</option><option>US$7,000 – 12,000</option><option>US$12,000 or more</option><option>Not sure yet</option></select></div>' +
+          '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><label for="tpe-journey">Journey</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
         '<div class="field"><label for="tpe-msg">Anything you would love to see or do?</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="Palaces, tigers, textiles, food, a special occasion…"></textarea></div>' +
         '<button type="submit" class="btn">Request a detailed itinerary with price →</button>' +
