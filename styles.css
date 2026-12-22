@@ -1331,3 +1331,9 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 .dream-float-t { font-family: var(--display); font-style: italic; font-size: 18px; line-height: 1.2; }
 @media (max-width: 560px) { .dream-float { right: 14px; bottom: 14px; padding: 10px 16px 11px; } .dream-float-t { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .dream-float, .hero-dream-word { transition: none; } }
+
+/* Journey length under each tour name in the nav menus */
+.nav-dropdown-menu a .nav-dur { display: flex; align-items: center; gap: 10px; margin-top: 5px; font-family: var(--serif); font-style: italic; font-size: 13.5px; letter-spacing: 0.02em; text-transform: none; font-weight: 400; color: var(--gold-deep); font-variant-numeric: lining-nums; white-space: nowrap; }
+.nav-dropdown-menu a .nav-dur::before { content: ""; width: 18px; height: 1px; background: var(--gold); flex: none; transition: width .3s ease; }
+.nav-dropdown-menu a:hover .nav-dur::before { width: 30px; }
+.nav-dropdown-menu a .nav-dur i { font-style: normal; color: var(--gold); opacity: 0.8; }
