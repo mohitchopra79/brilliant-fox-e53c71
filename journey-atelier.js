@@ -70,7 +70,7 @@
     { id: 'gt', name: 'The Golden Triangle', url: 'golden-triangle.html', img: 'images/taj-mahal-archway.jpg',
       alt: 'The Taj Mahal framed by a sandstone archway', days: 7, range: [6, 10], pace: 'balanced', tier: ['luxury', 'deluxe'], first: true, modes: ['private'],
       length: '6 nights, extendable to 21', route: 'Delhi · Agra · Jaipur',
-      blurb: 'Three Mughal cities with two nights in each, leaving whenever you want: Old Delhi by cycle rickshaw, the Taj at dawn, Amber Fort by open jeep. Varanasi, Udaipur, Ranthambore or Kerala can be added as chapters.',
+      blurb: 'Two Mughal capitals and the Rajput city of Jaipur with two nights in each, leaving whenever you want: Old Delhi by cycle rickshaw, the Taj at dawn, Amber Fort by open jeep. Varanasi, Udaipur, Ranthambore or Kerala can be added as chapters.',
       fit: { culture: 2, heritage: 3, art: 1, history: 3, wildlife: 0, wellness: 0 } },
     { id: 'exotic', name: 'Exotic Luxury', url: 'exotic-luxury.html', img: 'images/amber-fort-jaipur.jpg',
       alt: 'Amber Fort above Jaipur', days: 14, range: [11, 17], pace: 'leisurely', tier: 'luxury', first: true,
