@@ -138,6 +138,9 @@
               <label class="ext-row"><input type="checkbox" name="GT_Extensions" value="Khajuraho &amp; Orchha (2 nights)" /><span class="ext-row-text"><span class="ext-row-head"><span class="ext-row-title">Khajuraho &amp; Orchha</span><span class="ext-row-nights">2 nights</span></span><span class="ext-row-desc">The Chandela kings' carved temples, UNESCO-listed and a thousand years old, with a riverside stop at Orchha.</span></span></label>
               <label class="ext-row"><input type="checkbox" name="GT_Extensions" value="Shimla &amp; the Toy Train (3 nights)" /><span class="ext-row-text"><span class="ext-row-head"><span class="ext-row-title">Shimla &amp; the Toy Train</span><span class="ext-row-nights">3 nights</span></span><span class="ext-row-desc">The UNESCO narrow-gauge climb into the British Raj's Himalayan summer capital.</span></span></label>
               <label class="ext-row"><input type="checkbox" name="GT_Extensions" value="Cochin &amp; Kerala houseboat (3 nights)" /><span class="ext-row-text"><span class="ext-row-head"><span class="ext-row-title">Cochin &amp; Kerala houseboat</span><span class="ext-row-nights">3 nights</span></span><span class="ext-row-desc">Portuguese churches, Chinese fishing nets, Kathakali at dusk, and a kettuvallam through the backwaters.</span></span></label>
+              <label class="ext-row"><input type="checkbox" name="GT_Extensions" value="Amritsar (2 nights)" /><span class="ext-row-text"><span class="ext-row-head"><span class="ext-row-title">Amritsar</span><span class="ext-row-nights">2 nights</span></span><span class="ext-row-desc">The Golden Temple and the Wagah border.</span></span></label>
+              <label class="ext-row"><input type="checkbox" name="GT_Extensions" value="Goa (2 nights +)" /><span class="ext-row-text"><span class="ext-row-head"><span class="ext-row-title">Goa</span><span class="ext-row-nights">2 nights +</span></span><span class="ext-row-desc">Beaches, churches and Portuguese quarters.</span></span></label>
+              <label class="ext-row"><input type="checkbox" name="GT_Extensions" value="Kolkata &amp; Darjeeling (5 nights)" /><span class="ext-row-text"><span class="ext-row-head"><span class="ext-row-title">Kolkata &amp; Darjeeling</span><span class="ext-row-nights">5 nights</span></span><span class="ext-row-desc">The Raj capital and the tea hills.</span></span></label>
             </div>
           </div>
 
@@ -157,6 +160,39 @@
         </form>
         <script>
           var formShownAt = Date.now();
+          /* Golden Triangle extensions are read from the tiles on golden-triangle.html, so a tile added there appears here too.
+             The list written into this page is only what shows if that page cannot be read. */
+          (function(){
+            if (!window.fetch || !window.DOMParser) return;
+            fetch('golden-triangle.html').then(function(r){ return r.ok ? r.text() : ''; }).then(function(html){
+              if (!html) return;
+              var cards = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('.ext-grid .ext-card');
+              if (!cards.length) return;
+              var picker = document.querySelector('#ext-gt .ext-picker'), keep = {};
+              picker.querySelectorAll('input:checked').forEach(function(cb){ keep[cb.value] = 1; });
+              var rows = [];
+              cards.forEach(function(c){
+                var h = c.querySelector('h4'), v = c.querySelector('.ext-meta .v'), r = c.querySelector('.ext-route');
+                if (!h) return;
+                var title = h.textContent.trim(), nights = v ? v.textContent.trim() : '';
+                var desc = r ? r.textContent.trim().replace(/^[^·]*·\s*/, '') : '';
+                rows.push({ title: title, nights: nights, desc: desc ? desc.charAt(0).toUpperCase() + desc.slice(1) + '.' : '' });
+              });
+              if (!rows.length) return;
+              picker.textContent = '';
+              rows.forEach(function(x){
+                var l = document.createElement('label'); l.className = 'ext-row';
+                var cb = document.createElement('input'); cb.type = 'checkbox'; cb.name = 'GT_Extensions'; cb.value = x.title + (x.nights ? ' (' + x.nights + ')' : '');
+                if (keep[cb.value]) cb.checked = true;
+                var tx = document.createElement('span'); tx.className = 'ext-row-text';
+                var hd = document.createElement('span'); hd.className = 'ext-row-head';
+                var ti = document.createElement('span'); ti.className = 'ext-row-title'; ti.textContent = x.title;
+                var ni = document.createElement('span'); ni.className = 'ext-row-nights'; ni.textContent = x.nights;
+                var de = document.createElement('span'); de.className = 'ext-row-desc'; de.textContent = x.desc;
+                hd.appendChild(ti); hd.appendChild(ni); tx.appendChild(hd); tx.appendChild(de); l.appendChild(cb); l.appendChild(tx); picker.appendChild(l);
+              });
+            }).catch(function(){});
+          })();
           function prepareSubmit(){
             try {
               var form = document.querySelector('form.form-card');
