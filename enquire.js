@@ -130,6 +130,7 @@
         '<div class="field"><label for="tpe-journey">Journey</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
         '<div class="field"><label for="tpe-msg">Anything you would love to see or do?</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="Palaces, tigers, textiles, food, a special occasion…"></textarea></div>' +
         '<button type="submit" class="btn">Request a detailed itinerary with price →</button>' +
+        '<p class="tpe-msg" role="status" style="display:none;margin:12px 0 0;padding:10px 14px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#14213D;"></p>' +
         '<p class="tpe-fine">No obligation. We never share your details.</p>' +
       '</form>';
     form = drawer.querySelector('form');
@@ -139,11 +140,19 @@
     ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) {
       drawer.addEventListener(ev, function (e) { if (e.isTrusted) human++; }, true);
     });
+    /* A blocked send is never silent: the visitor is told, and a second press always goes through. */
+    var tries = 0;
+    function hold(e) {
+      e.preventDefault(); tries++;
+      var m = drawer.querySelector('.tpe-msg');
+      m.textContent = 'One moment. Please press the button once more to send your request.'; m.style.display = 'block';
+    }
     form.addEventListener('submit', function (e) {
       var hp = form.elements._honey;
-      if (Date.now() - shownAt < 3000) { e.preventDefault(); return; }
+      if (tries === 0 && Date.now() - shownAt < 3000) { hold(e); return; }
       /* Browser autofill sometimes fills the hidden trap for a real visitor. If a person has been using the form, empty it and send. */
-      if (hp.value) { if (human < 2) { e.preventDefault(); return; } hp.value = ''; }
+      if (hp.value) { if (human < 2 && tries === 0) { hold(e); return; } if (human < 2) { e.preventDefault(); return; } hp.value = ''; }
+      var btn = form.querySelector('button.btn'); btn.textContent = 'Sending your request…';
     });
 
     document.body.appendChild(back); document.body.appendChild(drawer); document.body.appendChild(tab);

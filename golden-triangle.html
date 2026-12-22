@@ -81,8 +81,10 @@
 .ext-card:hover { box-shadow: 0 24px 60px -20px rgba(26,31,58,0.18); }
 .ext-card .ext-img { height: 240px; background-size: cover; background-position: center; position: relative; }
 .ext-card .ext-img .ext-tag { position: absolute; top: 20px; left: 20px; background: var(--linen); color: var(--ink); font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.32em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--terracotta-deep); }
-.ext-card .ext-plain { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 50% 0%, #26315A 0%, #14213D 62%); }
-.ext-card .ext-plain span { font-family: var(--serif); font-style: italic; font-size: 64px; letter-spacing: 0.02em; color: #D9B255; background: linear-gradient(180deg, #FFF8D6 0%, #E3B94C 40%, #A8741C 56%, #F1D37A 84%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* Second photo fades in over the first, then back */
+.ext-card .ext-fade { animation: ext-fade 12s ease-in-out infinite; }
+@keyframes ext-fade { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ext-card .ext-fade { animation: none; opacity: 0; } }
 @media (min-width: 801px) { .ext-grid .ext-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 16px); margin: 0 auto; width: 100%; } }
 .ext-card .ext-body { padding: 36px 36px 40px; flex: 1; display: flex; flex-direction: column; }
 .ext-card h4 { font-family: var(--display); font-size: 28px; color: var(--ink); line-height: 1.15; margin-bottom: 8px; }
@@ -331,7 +333,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#14213D">
 <script src="analytics.js?v=6" defer></script>
-<script src="enquire.js?v=6" defer></script>
+<script src="enquire.js?v=7" defer></script>
 <!-- ld-extra -->
 <script type="application/ld+json">
 {
@@ -1012,7 +1014,7 @@ var HOTEL_SLIDES = {
       </div>
 
       <div class="ext-card">
-        <div class="has-bg-img ext-img"><div class="ext-plain" role="img" aria-label="Goa"><span>Goa</span></div>
+        <div class="has-bg-img ext-img"><img class="bg-img" src="images/goa-se-cathedral.jpg" alt="The white Se Cathedral in Old Goa under a blue sky" loading="lazy" decoding="async"><img class="bg-img ext-fade" src="images/goa-church-interior.jpg" alt="The gilded altar and vaulted nave of a church in Old Goa" loading="lazy" decoding="async">
           <div class="ext-tag">Extension · The Coast</div>
         </div>
         <div class="ext-body">

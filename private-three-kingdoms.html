@@ -144,6 +144,15 @@
 }
 .hotel-cell .name { font-family: var(--display); font-size: 20px; color: var(--linen); line-height: 1.2; margin-bottom: 8px; }
 .hotel-cell .desc { font-size: 14px; color: rgba(251,247,238,0.72); line-height: 1.6; }
+/* Hotel photographs: the same cross-fading panels as the Exotic Luxury page */
+.hotel-cell { padding-top: 0 !important; }
+.hotel-ph { position: relative; aspect-ratio: 3 / 2; overflow: hidden; margin: 0 -24px 26px; background: #0d1830; }
+.hotel-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.hotel-ph img.on { opacity: 1; }
+.hotel-ph .hotel-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 12px; background: linear-gradient(180deg, rgba(20,33,61,0) 0%, rgba(20,33,61,0.8) 100%); color: var(--linen); font-family: var(--caps); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; }
+.hotel-ph.plain { display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 140% at 50% 0%, #26315A 0%, #101a33 70%); border-bottom: 1px solid rgba(212,184,150,0.18); }
+.hotel-ph.plain span { font-family: var(--serif); font-style: italic; font-size: 30px; padding: 0 16px; text-align: center; color: #D9B255; background: linear-gradient(180deg, #FFF8D6 0%, #E3B94C 40%, #A8741C 56%, #F1D37A 84%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .hotel-ph img { transition: none; } }
 @media (max-width: 1000px) { .hotels-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { .hotels-grid { grid-template-columns: 1fr; } }
 
@@ -242,7 +251,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#14213D">
 <script src="analytics.js?v=6" defer></script>
-<script src="enquire.js?v=6" defer></script>
+<script src="enquire.js?v=7" defer></script>
 <!-- ld-extra -->
 <script type="application/ld+json">
 {
@@ -694,23 +703,48 @@
     </div>
 
     <div class="hotels-grid">
-      <div class="hotel-cell"><div class="city">Delhi</div><div class="name">The Imperial</div><div class="desc">Lutyens-era heritage on Janpath. Where Independence was negotiated.</div></div>
-      <div class="hotel-cell"><div class="city">Kathmandu</div><div class="name">Hyatt Regency</div><div class="desc">A 37-acre Newari-style estate beside the great Boudhanath stupa.</div></div>
-      <div class="hotel-cell"><div class="city">Pokhara</div><div class="name">Fish Tail Lodge</div><div class="desc">A barge crossing to a private island on Phewa Lake; full Annapurna view.</div></div>
-      <div class="hotel-cell"><div class="city">Paro</div><div class="name">Zhiwa Ling Heritage</div><div class="desc">A traditionally-built Bhutanese resort, full board, in the Paro valley.</div></div>
-      <div class="hotel-cell"><div class="city">Mandawa</div><div class="name">Vivaana Culture</div><div class="desc">Two restored 19th-century havelis, every room frescoed by hand.</div></div>
-      <div class="hotel-cell"><div class="city">Bikaner</div><div class="name">Narendra Bhawan</div><div class="desc">The last Maharaja's private residence, now a 82-room boutique hotel.</div></div>
-      <div class="hotel-cell"><div class="city">Jaisalmer</div><div class="name">Marriott</div><div class="desc">A modern fort-style hotel, infinity pool overlooking the desert.</div></div>
-      <div class="hotel-cell"><div class="city">Jodhpur</div><div class="name">Umaid Bhawan Palace</div><div class="desc">The largest private residence in the world. The Maharaja still lives in one wing.</div></div>
-      <div class="hotel-cell"><div class="city">Deogarh</div><div class="name">Deogarh Mahal</div><div class="desc">A 17th-century hilltop fortress-palace, run by the descendants who own it.</div></div>
-      <div class="hotel-cell"><div class="city">Jaipur</div><div class="name">Trident</div><div class="desc">Lakeside grounds opposite the floating Jal Mahal palace.</div></div>
-      <div class="hotel-cell"><div class="city">Agra</div><div class="name">Oberoi Amarvilas</div><div class="desc">Six hundred metres from the Taj. Every room with a Taj view.</div></div>
-      <div class="hotel-cell"><div class="city">Amritsar</div><div class="name">Hyatt</div><div class="desc">Modern luxury, ten minutes from the Golden Temple.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/imperial-delhi-facade.jpg" alt="The Imperial, on Janpath" data-cap="The Imperial, on Janpath" loading="lazy" decoding="async" class="on"><img src="images/hotels/imperial-delhi-room.jpg" alt="A room at The Imperial" data-cap="A room at The Imperial" loading="lazy" decoding="async"><img src="images/hotels/imperial-delhi-dining.jpg" alt="Dining at The Imperial" data-cap="Dining at The Imperial" loading="lazy" decoding="async"><span class="hotel-cap">The Imperial, on Janpath</span></div><div class="city">Delhi</div><div class="name">The Imperial</div><div class="desc">Lutyens-era heritage on Janpath. Where Independence was negotiated.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Kathmandu</span></div><div class="city">Kathmandu</div><div class="name">Hyatt Regency</div><div class="desc">A 37-acre Newari-style estate beside the great Boudhanath stupa.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Pokhara</span></div><div class="city">Pokhara</div><div class="name">Fish Tail Lodge</div><div class="desc">A barge crossing to a private island on Phewa Lake; full Annapurna view.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Paro</span></div><div class="city">Paro</div><div class="name">Zhiwa Ling Heritage</div><div class="desc">A traditionally-built Bhutanese resort, full board, in the Paro valley.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Mandawa</span></div><div class="city">Mandawa</div><div class="name">Vivaana Culture</div><div class="desc">Two restored 19th-century havelis, every room frescoed by hand.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Bikaner</span></div><div class="city">Bikaner</div><div class="name">Narendra Bhawan</div><div class="desc">The last Maharaja's private residence, now a 82-room boutique hotel.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Jaisalmer</span></div><div class="city">Jaisalmer</div><div class="name">Marriott</div><div class="desc">A modern fort-style hotel, infinity pool overlooking the desert.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/umaid-bhawan-palace-exterior.jpg" alt="Umaid Bhawan Palace, Jodhpur" data-cap="Umaid Bhawan Palace, Jodhpur" loading="lazy" decoding="async" class="on"><img src="images/hotels/umaid-bhawan-palace-room.jpg" alt="A suite at Umaid Bhawan Palace" data-cap="A suite at Umaid Bhawan Palace" loading="lazy" decoding="async"><img src="images/hotels/umaid-bhawan-palace-dining.jpg" alt="The dining room" data-cap="The dining room" loading="lazy" decoding="async"><img src="images/hotels/umaid-bhawan-palace-dining-2.jpg" alt="Dining on the terrace" data-cap="Dining on the terrace" loading="lazy" decoding="async"><span class="hotel-cap">Umaid Bhawan Palace, Jodhpur</span></div><div class="city">Jodhpur</div><div class="name">Umaid Bhawan Palace</div><div class="desc">The largest private residence in the world. The Maharaja still lives in one wing.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Deogarh</span></div><div class="city">Deogarh</div><div class="name">Deogarh Mahal</div><div class="desc">A 17th-century hilltop fortress-palace, run by the descendants who own it.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Jaipur</span></div><div class="city">Jaipur</div><div class="name">Trident</div><div class="desc">Lakeside grounds opposite the floating Jal Mahal palace.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/oberoi-amarvilas-taj-view.jpg" alt="The Taj Mahal, beyond the hotel gardens" data-cap="The Taj Mahal, beyond the hotel gardens" loading="lazy" decoding="async" class="on"><img src="images/hotels/oberoi-amarvilas-room.jpg" alt="A room with the Taj Mahal in the window" data-cap="A room with the Taj Mahal in the window" loading="lazy" decoding="async"><img src="images/hotels/oberoi-amarvilas-pool.jpg" alt="The pool through the colonnade" data-cap="The pool through the colonnade" loading="lazy" decoding="async"><span class="hotel-cap">The Taj Mahal, beyond the hotel gardens</span></div><div class="city">Agra</div><div class="name">Oberoi Amarvilas</div><div class="desc">Six hundred metres from the Taj. Every room with a Taj view.</div></div>
+      <div class="hotel-cell">
+        <div class="hotel-ph plain"><span>Amritsar</span></div><div class="city">Amritsar</div><div class="name">Hyatt</div><div class="desc">Modern luxury, ten minutes from the Golden Temple.</div></div>
     </div>
 
     <p style="text-align:center; margin-top:48px; color:rgba(251,247,238,0.65); font-style:italic; font-family:var(--serif); font-size:16px;">Equivalent properties (Taj, Leela, ITC, Aman and others) can be substituted at any city.</p>
   </div>
 </section>
+<script>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.hotel-ph'), function(ph, n){
+    var imgs = ph.querySelectorAll('img'), cap = ph.querySelector('.hotel-cap'), at = 0;
+    if (imgs.length < 2) return;
+    function next(){ imgs[at].classList.remove('on'); at = (at + 1) % imgs.length; imgs[at].classList.add('on'); cap.textContent = imgs[at].getAttribute('data-cap'); }
+    ph.style.cursor = 'pointer'; ph.addEventListener('click', next);
+    if (!still) setTimeout(function(){ setInterval(function(){ if (ph.offsetParent !== null && !ph.matches(':hover')) next(); }, 4500); }, n * 400);
+  });
+})();
+</script>
+
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
