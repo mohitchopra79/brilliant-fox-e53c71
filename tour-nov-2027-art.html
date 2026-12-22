@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Art &amp; Culture Tour of South India — Sketching Journey, Nov 2027 | Travel Pals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="styles.css?v=35">
+<style>
+  /* Hosts trio — oval frames with Indian-traditional ornament */
+  .hosts-trio { padding: 96px 0 88px; background: var(--cream); position: relative; }
+  .hosts-trio::before, .hosts-trio::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 24px; opacity: 0.55; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24'><g fill='none' stroke='%23B8860B' stroke-width='1.2'><path d='M0 12 Q 8 4 16 12 T 32 12 T 48 12 T 64 12 T 80 12 T 96 12 T 112 12 T 128 12 T 144 12 T 160 12 T 176 12 T 192 12 T 208 12'/></g><g fill='%23B8242A'><circle cx='8' cy='12' r='1.6'/><circle cx='40' cy='12' r='1.6'/><circle cx='72' cy='12' r='1.6'/><circle cx='104' cy='12' r='1.6'/><circle cx='136' cy='12' r='1.6'/><circle cx='168' cy='12' r='1.6'/></g></svg>");
+    background-repeat: no-repeat; background-position: center;
+  }
+  .hosts-trio::before { top: 38px; }
+  .hosts-trio::after  { bottom: 38px; }
+  .hosts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; max-width: 1080px; margin: 64px auto 0; }
+  .host-card { text-align: center; }
+  .host-frame {
+    position: relative;
+    width: 240px; height: 240px;
+    margin: 0 auto;
+    border-radius: 50%;
+    /* Concentric gold rings */
+    background:
+      radial-gradient(circle, transparent 102px, #B8860B 102px, #B8860B 105px, transparent 105px),
+      radial-gradient(circle, transparent 110px, #F5C99A 110px, #F5C99A 112px, transparent 112px),
+      radial-gradient(circle, transparent 117px, #B8860B 117px, #B8860B 120px, transparent 120px);
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  .host-frame .photo {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center 25%;
+    box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 5px #B8860B;
+  }
+  /* Marigold toran at top */
+  .host-frame::before {
+    content: "";
+    position: absolute;
+    top: -28px; left: 50%; transform: translateX(-50%);
+    width: 180px; height: 36px; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 36'><path d='M10 6 Q 90 38 170 6' fill='none' stroke='%23B8860B' stroke-width='0.8' opacity='0.6'/><g><circle cx='30' cy='16' r='5' fill='%23E8893A'/><circle cx='30' cy='16' r='2.2' fill='%23B8242A'/><circle cx='55' cy='22' r='5' fill='%23F4A340'/><circle cx='55' cy='22' r='2.2' fill='%23B8242A'/><circle cx='80' cy='26' r='5' fill='%23E8893A'/><circle cx='80' cy='26' r='2.2' fill='%23B8242A'/><circle cx='100' cy='26' r='5' fill='%23F4A340'/><circle cx='100' cy='26' r='2.2' fill='%23B8242A'/><circle cx='125' cy='22' r='5' fill='%23E8893A'/><circle cx='125' cy='22' r='2.2' fill='%23B8242A'/><circle cx='150' cy='16' r='5' fill='%23F4A340'/><circle cx='150' cy='16' r='2.2' fill='%23B8242A'/></g><g fill='%2386A550'><path d='M30 22 q -3 5 -1 8 q 3 -2 4 -7 z'/><path d='M55 28 q -3 5 -1 8 q 3 -2 4 -7 z'/><path d='M80 32 q -3 5 -1 8 q 3 -2 4 -7 z'/><path d='M100 32 q 3 5 1 8 q -3 -2 -4 -7 z'/><path d='M125 28 q 3 5 1 8 q -3 -2 -4 -7 z'/><path d='M150 22 q 3 5 1 8 q -3 -2 -4 -7 z'/></g></svg>");
+    background-repeat: no-repeat; background-position: center;
+  }
+  /* Lotus / paisley at bottom */
+  .host-frame::after {
+    content: "";
+    position: absolute;
+    bottom: -22px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 28px; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 28'><g fill='none' stroke='%23B8860B' stroke-width='1'><path d='M40 4 Q 20 14 40 24 Q 60 14 40 4 Z'/><path d='M40 8 Q 28 14 40 20 Q 52 14 40 8 Z'/></g><circle cx='40' cy='14' r='2' fill='%23B8242A'/></svg>");
+    background-repeat: no-repeat; background-position: center;
+  }
+  .host-name { font-family: var(--display); font-size: 26px; color: var(--ink); margin-top: 36px; line-height: 1.2; }
+  .host-role { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); margin-top: 8px; font-weight: 600; }
+  .host-quote { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; margin-top: 14px; max-width: 28ch; margin-left: auto; margin-right: auto; }
+
+  @media (max-width: 800px) {
+    .hosts-grid { grid-template-columns: 1fr; gap: 64px; }
+    .host-frame { width: 220px; height: 220px; }
+  }
+
+  /* Mary bio image — circular accent, gold ring */
+  .mary-portrait {
+    width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: 50%;
+    background-size: cover; background-position: center 25%;
+    margin: 0 auto;
+    box-shadow:
+      0 0 0 4px var(--cream),
+      0 0 0 6px #B8860B,
+      0 0 0 12px var(--cream),
+      0 0 0 13px #F5C99A,
+      0 20px 50px rgba(26,31,58,0.18);
+  }
+
+  /* Tour pricing — two-tier cards */
+  .tp-section { background: var(--linen); }
+  .tp-head { text-align: center; margin-bottom: 40px; }
+  .tp-head .eyebrow { color: var(--terracotta-deep); }
+  .tp-head h2 { font-family: var(--display); font-size: clamp(30px, 3.4vw, 40px); color: var(--ink); margin-top: 10px; font-weight: 500; }
+  .tp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; margin: 0 auto; }
+  .tp-card { padding: 32px 34px 30px; border-radius: 4px; border-top: 3px solid #B8860B; }
+  .tp-card.dark { background: var(--ink); }
+  .tp-card.light { background: var(--paper); border: 1px solid var(--linen-2); border-top: 3px solid #B8860B; }
+  .tp-tier { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+  .tp-card.dark .tp-tier { color: #E3B873; }
+  .tp-card.light .tp-tier { color: var(--terracotta-deep); }
+  .tp-amount { font-family: var(--display); line-height: 1; display: flex; align-items: baseline; gap: 7px; }
+  .tp-amount .cur { font-size: 16px; letter-spacing: 0.04em; }
+  .tp-amount .val { font-size: 52px; font-weight: 500; }
+  .tp-card.dark .tp-amount { color: var(--linen); }
+  .tp-card.dark .tp-amount .cur { color: #E3B873; }
+  .tp-card.light .tp-amount { color: var(--ink); }
+  .tp-card.light .tp-amount .cur { color: var(--terracotta-deep); }
+  .tp-per { font-family: var(--display); font-style: italic; font-size: 16px; margin-top: 10px; }
+  .tp-card.dark .tp-per { color: rgba(244,240,230,0.7); }
+  .tp-card.light .tp-per { color: var(--ink-soft); }
+  .tp-note { max-width: 760px; margin: 22px auto 0; background: var(--linen-2); padding: 16px 22px; border-radius: 4px; font-size: 15.5px; color: var(--ink-soft); }
+  .tp-note strong { color: var(--ink); }
+  @media (max-width: 700px) { .tp-grid { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .art-hero { background: radial-gradient(120% 140% at 85% 0%, #2A3A66 0%, #14213D 55%, #0D1730 100%); height:auto; min-height:460px; padding-top:150px; }
+  .art-hero::after { background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'><g fill='none' stroke='%23D8C28A' stroke-width='1.1' opacity='0.55' stroke-linecap='round' stroke-linejoin='round'><path d='M40 250 H560'/><path d='M150 250 V170 H190 V250 M210 250 V170 H250 V250 M270 250 V170 H310 V250 M330 250 V170 H370 V250 M390 250 V170 H430 V250'/><path d='M130 170 H450 M140 160 H440 M160 160 Q170 120 180 160 M220 160 Q230 110 240 160 M280 160 Q290 90 300 160 M340 160 Q350 110 360 160 M400 160 Q410 120 420 160'/><path d='M165 250 V195 Q170 185 175 195 V250 M225 250 V195 Q230 185 235 195 V250 M285 250 V195 Q290 185 295 195 V250 M345 250 V195 Q350 185 355 195 V250 M405 250 V195 Q410 185 415 195 V250'/><circle cx='110' cy='232' r='18'/><circle cx='110' cy='232' r='5'/><circle cx='470' cy='232' r='18'/><circle cx='470' cy='232' r='5'/><path d='M92 232 H128 M110 214 V250 M452 232 H488 M470 214 V250'/><path d='M500 250 Q520 150 540 250 M510 190 Q470 170 500 160 M530 190 Q570 170 540 160'/></g></svg>") right 6% bottom 0 / min(46vw,560px) auto no-repeat; opacity:0.9; }
+  .art-hero .container { padding-bottom:84px; }
+  .ribbon-sec { background: var(--ink); color: var(--linen); padding: 64px 0 60px; }
+  .ribbon-sec .eyebrow { color: #D8C28A; }
+  .ribbon-sec h2 { color: var(--linen); margin-top: 14px; }
+  .ribbon { list-style:none; display:grid; grid-template-columns: repeat(5, 1fr); margin: 44px 0 0; padding:0; position:relative; }
+  .ribbon::before { content:""; position:absolute; left:10%; right:10%; top:21px; border-top:2px dashed rgba(216,194,138,0.55); }
+  .ribbon li { text-align:center; position:relative; padding: 0 10px; }
+  .ribbon .dot { width:44px; height:44px; border-radius:50%; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; background:var(--ink); border:2px solid #D8C28A; color:#D8C28A; font-family:var(--display); font-size:18px; position:relative; z-index:1; box-shadow:0 0 0 6px var(--ink); }
+  .ribbon b { display:block; font-family:var(--display); font-weight:400; font-size:21px; color:var(--linen); }
+  .ribbon .n { display:block; font-family:var(--caps); font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:#D8C28A; margin:6px 0 8px; font-weight:500; }
+  .ribbon .t { display:block; font-family:var(--serif); font-style:italic; font-size:15.5px; color:rgba(244,240,230,0.82); line-height:1.45; }
+  .ribbon .leg { position:absolute; top:-12px; left:-50%; width:100%; text-align:center; font-family:var(--caps); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(244,240,230,0.7); }
+  .ribbon li:first-child .leg { display:none; }
+  .ribbon-note { text-align:center; margin-top:34px; font-size:14px; color:rgba(244,240,230,0.6); }
+  @media (max-width: 860px) {
+    .ribbon { grid-template-columns:1fr; gap:26px; max-width:420px; margin-left:auto; margin-right:auto; }
+    .ribbon::before { left:21px; right:auto; top:10px; bottom:40px; border-top:0; border-left:2px dashed rgba(216,194,138,0.55); }
+    .ribbon li { text-align:left; padding:0 0 0 66px; min-height:48px; }
+    .ribbon .dot { position:absolute; left:0; top:0; margin:0; }
+    .ribbon .leg { position:static; width:auto; text-align:left; margin-bottom:4px; }
+  }
+  .map-grid { display:grid; grid-template-columns: 1.55fr 1fr; gap:56px; align-items:center; }
+  .map-grid .art-stops { list-style:none; counter-reset:s; padding:0; margin:22px 0 0; }
+  .map-grid .art-stops li { counter-increment:s; position:relative; padding:14px 0 14px 50px; border-top:1px solid rgba(20,33,61,0.12); }
+  .map-grid .art-stops li:last-child { border-bottom:1px solid rgba(20,33,61,0.12); }
+  .map-grid .art-stops li::before { content:counter(s); position:absolute; left:0; top:14px; width:32px; height:32px; border-radius:50%; border:2px solid var(--terracotta-deep); color:var(--ink); font-family:var(--display); font-size:15px; display:flex; align-items:center; justify-content:center; background:var(--paper); }
+  .map-grid .art-stops b { display:block; font-family:var(--display); font-weight:400; font-size:19px; color:var(--ink); }
+  .map-grid .art-stops span { display:block; font-size:15.5px; color:var(--ink-soft); }
+  @media (max-width: 900px) { .map-grid { grid-template-columns:1fr; gap:34px; } }
+  .day .meals { font-family:var(--caps); font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--terracotta-deep); font-weight:500; margin-top:2px; }
+  .day p { margin-bottom:8px; }
+  .day ul.see { list-style:none; padding:0; margin:0 0 10px; display:flex; flex-wrap:wrap; gap:8px; }
+  .day ul.see li { font-size:14px; color:var(--ink); background:var(--linen-2); border:1px solid rgba(20,33,61,0.08); border-radius:999px; padding:5px 13px; }
+  .incl-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; list-style:none; padding:0; max-width:900px; margin:34px auto 0; }
+  .incl-grid li { padding:13px 0 13px 28px; position:relative; border-top:1px solid rgba(20,33,61,0.1); color:var(--ink-soft); font-size:16.5px; }
+  .incl-grid li::before { content:"✦"; position:absolute; left:0; top:15px; color:#B8924A; font-size:12px; }
+  @media (max-width: 700px) { .incl-grid { grid-template-columns:1fr; } }
+</style>
+  <meta name="description" content="Art and Culture, 22 Nov – 7 Dec 2027: a tutor-led sketching journey by road through Bengaluru, Mysuru, Chikkamagaluru, Hampi and Goa. Palaces, galleries, temples and the coast." />
+  <link rel="canonical" href="https://travelpals.us/tour-nov-2027-art.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Travel Pals" />
+  <meta property="og:title" content="Art &amp; Culture Tour of South India — Sketching Journey, Nov 2027 | Travel Pals" />
+  <meta property="og:description" content="Art and Culture, 22 Nov – 7 Dec 2027: a tutor-led sketching journey by road through Bengaluru, Mysuru, Chikkamagaluru, Hampi and Goa. Palaces, galleries, temples and the coast." />
+  <meta property="og:url" content="https://travelpals.us/tour-nov-2027-art.html" />
+  <meta property="og:image" content="https://travelpals.us/images/art-culture-2027-route-map.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Art &amp; Culture Tour of South India — Sketching Journey, Nov 2027 | Travel Pals" />
+  <meta name="twitter:description" content="Art and Culture, 22 Nov – 7 Dec 2027: a tutor-led sketching journey by road through Bengaluru, Mysuru, Chikkamagaluru, Hampi and Goa. Palaces, galleries, temples and the coast." />
+  <meta name="twitter:image" content="https://travelpals.us/images/art-culture-2027-route-map.jpg" />
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14213D">
+<script src="analytics.js?v=6" defer></script>
+<!-- ld-extra -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://travelpals.us/" },
+    { "@type": "ListItem", "position": 2, "name": "Group Tours", "item": "https://travelpals.us/tours.html" },
+    { "@type": "ListItem", "position": 3, "name": "Art & Culture of South India, Nov 2027", "item": "https://travelpals.us/tour-nov-2027-art.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div>
+      <div><div class="brand-name">Travel Pals</div><span class="brand-tag">Curated Journeys</span></div>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-dropdown nav-dropdown-groups"><a href="tours.html" class="active">Group Tours <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027<span class="nav-dur"><b>17</b> nights <i>◆</i> <b>18</b> days</span></a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="exotic-luxury.html">Exotic Luxury<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="completed-tours.html">Completed Tours</a></li><li><a href="tours.html">All group tours →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="private.html">Private Journeys <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="golden-triangle.html">The Golden Triangle<span class="nav-dur"><b>06</b> nights <i>◆</i> <b>07</b> days</span></a></li><li><a href="private-exotic-luxury.html">Exotic Luxury<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="private-quintessential.html">Quintessential India<span class="nav-dur"><b>21</b> nights <i>◆</i> <b>22</b> days</span></a></li><li><a href="private-north-kerala.html">North to Kerala<span class="nav-dur"><b>18</b> nights <i>◆</i> <b>19</b> days</span></a></li><li><a href="private-three-kingdoms.html">Three Kingdoms · India, Nepal &amp; Bhutan<span class="nav-dur"><b>22</b> nights <i>◆</i> <b>23</b> days</span></a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness<span class="nav-dur"><b>05</b> – <b>21</b> nights</span></a></li><li><a href="private.html">All private journeys →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="india.html">Discover India <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="india.html">About India</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li></ul></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="travel-shows.html">Meet Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-login" aria-haspopup="true" aria-expanded="false" onclick="var p=this.parentElement;p.classList.toggle('open');this.setAttribute('aria-expanded',p.classList.contains('open'));">Login <span class="nav-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="https://client.app.travelpals.us">Client</a></li>
+          <li><a href="https://partner.app.travelpals.us">Partner</a></li>
+          <li><a href="https://staff.app.travelpals.us">Travelpals Team</a></li>
+        </ul>
+      </li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="tour-hero art-hero">
+  <div class="container">
+    <div class="crumb">Group Tour · November 2027 · Art &amp; Sketching</div>
+    <h1 style="max-width:16ch;">Art &amp; Culture of <em style="font-family:var(--serif); font-style:italic; color:var(--sandstone); font-weight:400;">South India.</em></h1>
+    <p class="lede" style="color:rgba(251,247,238,0.9); margin-top:20px; max-width:56ch;">A tutor-led sketching journey from the galleries of Bengaluru to royal Mysuru, the coffee hills, the ruins of Hampi and the shores of Goa.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="tour-summary">
+    <div class="item"><div class="k">Dates</div><div class="v">22 Nov – 7 Dec 2027</div></div>
+    <div class="item"><div class="k">Duration</div><div class="v">14 Nights in India</div></div>
+    <div class="item"><div class="k">Stays</div><div class="v">4 &amp; 5-Star Hotels</div></div>
+    <div class="item"><div class="k">Focus</div><div class="v">Tutor-Led Sketching</div></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="tight">
+  <div class="container-narrow" style="text-align:center;">
+    <span class="eyebrow">Bring a Sketchbook</span>
+    <h2 style="margin-top:16px;">Five places, one long drawing.</h2>
+    <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+    <p class="lede" style="margin-top:22px;">Palaces and stone temples, modern galleries and working studios, coffee estates and a Portuguese quarter by the sea. Each day pairs something remarkable to look at with time to draw it, guided by a tutor, at every level of experience.</p>
+  </div>
+</section>
+
+<!-- ROUTE RIBBON -->
+<section class="ribbon-sec">
+  <div class="container">
+    <div style="text-align:center;">
+      <span class="eyebrow">The Route at a Glance</span>
+      <h2>Bengaluru to Goa, all by road</h2>
+    </div>
+    <ol class="ribbon">
+      <li><span class="dot">1</span><b>Bengaluru</b><span class="n">4 nights</span><span class="t">Galleries, palaces and city streets</span></li>
+      <li><span class="leg">about 145 km</span><span class="dot">2</span><b>Mysuru</b><span class="n">3 nights</span><span class="t">Royal splendour and living crafts</span></li>
+      <li><span class="leg">about 175 km</span><span class="dot">3</span><b>Chikkamagaluru</b><span class="n">2 nights</span><span class="t">Coffee hills and Hoysala stone</span></li>
+      <li><span class="leg">315–340 km</span><span class="dot">4</span><b>Hampi</b><span class="n">2 nights</span><span class="t">Ruins among the boulders</span></li>
+      <li><span class="leg">320–340 km</span><span class="dot">5</span><b>Goa</b><span class="n">3 nights</span><span class="t">Old churches, new art, the sea</span></li>
+    </ol>
+    <p class="ribbon-note">Distances are approximate.</p>
+  </div>
+</section>
+
+<!-- ROUTE MAP -->
+<section style="background: var(--linen-2); padding: 64px 0 68px;">
+  <div class="container">
+    <div class="map-grid">
+      <figure style="margin:0;">
+        <div class="rmz-viewport" id="rmzViewport">
+          <img class="rmz-img" id="rmzImg" src="images/art-culture-2027-route-map.jpg" alt="Art and Culture tour route map: by road from Bengaluru to Mysuru, Chikkamagaluru, Hampi and Goa" width="1760" height="1460" draggable="false" />
+          <div class="rmz-controls">
+            <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
+            <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
+          </div>
+          <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
+        </div>
+      </figure>
+      <div>
+        <span class="eyebrow">Route Map</span>
+        <h2 style="margin-top:14px;">Trace the journey, stop by stop</h2>
+        <ol class="art-stops">
+          <li><b>Bengaluru</b><span>23 – 27 Nov · heritage, modern art, urban sketching</span></li>
+          <li><b>Mysuru</b><span>27 – 30 Nov · the palace, Mysore painting, silk and sandalwood</span></li>
+          <li><b>Chikkamagaluru</b><span>30 Nov – 2 Dec · artisans, coffee estate, Belavadi temple</span></li>
+          <li><b>Hampi</b><span>2 – 4 Dec · Vittala Temple, Royal Enclosure, hilltop sunset</span></li>
+          <li><b>Goa</b><span>4 – 7 Dec · Old Goa, Fontainhas, beach plein-air</span></li>
+        </ol>
+      </div>
+    </div>
+    <style>
+      .rmz-viewport{position:relative;overflow:hidden;border-radius:3px;box-shadow:0 36px 80px -40px rgba(20,33,61,0.45);background:#FBF8F0;touch-action:none;cursor:grab;}
+      .rmz-viewport.is-panning{cursor:grabbing;}
+      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
+      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
+      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
+      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
+      .rmz-reset{font-size:19px;}
+      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-family:var(--caps,system-ui);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
+      .rmz-hint.is-hidden{opacity:0;}
+    </style>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section>
+  <div class="container">
+    <div class="sec-head left" style="margin-bottom:32px;">
+      <span class="eyebrow">Day by Day</span>
+      <h2 style="margin-top:16px;">The Itinerary</h2>
+      <p style="color:var(--ink-soft); margin-top:10px;">B = breakfast · D = dinner. Sketching sessions are tutor-led throughout.</p>
+    </div>
+
+    <div class="day"><div class="num"><strong>01</strong>Mon · 22 Nov</div><div>
+      <div class="place">Depart for India</div>
+      <h3>The journey begins.</h3>
+      <p>Overnight flight to Bengaluru.</p>
+    </div></div>
+    <div class="day"><div class="num"><strong>02</strong>Tue · 23 Nov</div><div>
+      <div class="place">Arrive Bengaluru</div>
+      <h3>Welcome to the garden city.</h3>
+      <p>Met at the airport and driven to the hotel. The rest of the day is yours to settle in.</p>
+    </div></div>
+    <div class="day"><div class="num"><strong>03</strong>Wed · 24 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Bengaluru</div>
+      <h3>Heritage, art and a first sketchbook page.</h3>
+      <p>Line and perspective studies among teak arches and old stone gateways, two great collections, then a tutor-led golden-hour session in the park.</p>
+      <ul class="see"><li>Tipu Sultan's Summer Palace</li><li>Bangalore Fort</li><li>Karnataka Chitrakala Parishath</li><li>National Gallery of Modern Art</li><li>Cubbon Park</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>04</strong>Thu · 25 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Bengaluru</div>
+      <h3>Contemporary art and city energy.</h3>
+      <p>Photography and modern galleries in the morning, the Museum of Art and Photography after lunch, and an evening of urban sketching on the busiest streets in town.</p>
+      <ul class="see"><li>Tasveer</li><li>Gallery G</li><li>Art Houz</li><li>MAP</li><li>UB City</li><li>MG Road and Brigade Road</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>05</strong>Fri · 26 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Bengaluru</div>
+      <h3>Palace, market, temple.</h3>
+      <p>Tudor-style towers and stained glass, quick studies of colour and cloth in the bazaar, temple murals in the afternoon, and a reflection session to close the Bengaluru chapter.</p>
+      <ul class="see"><li>Bangalore Palace</li><li>Commercial Street</li><li>ISKCON Temple</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>06</strong>Sat · 27 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Bengaluru → Mysuru</div>
+      <h3>The royal city.</h3>
+      <p>A morning drive to Mysuru. Sketch the symmetry and ornament of Mysore Palace, then study Raja Ravi Varma and gold-leaf Mysore paintings at Jaganmohan Palace. An optional music or dance performance in the evening, subject to availability.</p>
+      <ul class="see"><li>Mysore Palace</li><li>Jayachamarajendra Art Gallery</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>07</strong>Sun · 28 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Mysuru</div>
+      <h3>Galleries and the flower market.</h3>
+      <p>A day with the regional and experimental art scene, meeting a practising artist where possible, then plein-air sketching among the flowers and spices.</p>
+      <ul class="see"><li>Chaaru Art Gallery</li><li>Suchitra Art Gallery</li><li>Innovarium Paintings</li><li>Contemporary Modern Art Street Studio</li><li>La Galleria</li><li>Devaraja Market</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>08</strong>Mon · 29 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Mysuru</div>
+      <h3>Sunrise hill, lake and craft workshops.</h3>
+      <p>Light studies from Chamundi Hill at dawn, nature sketching by the lake, then hands-on demonstrations of Mysore painting, silk weaving and sandalwood carving. Optional yoga to end the day.</p>
+      <ul class="see"><li>Chamundi Hill</li><li>Chamundeshwari Temple</li><li>Karanji Lake</li><li>Craft workshops</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>09</strong>Tue · 30 Nov<div class="meals">B · D</div></div><div>
+      <div class="place">Mysuru → Chikkamagaluru</div>
+      <h3>Crafts, coffee and the Western Ghats.</h3>
+      <p>Into the hills. Meet woodcarvers and weavers at work, see how local artists paint the Ghats, and sketch the layered greens of a coffee estate.</p>
+      <ul class="see"><li>Artisan workshops</li><li>Shantiniketan Art Gallery</li><li>Muddu Narasimha coffee estate</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>10</strong>Wed · 1 Dec<div class="meals">B · D</div></div><div>
+      <div class="place">Chikkamagaluru</div>
+      <h3>Hoysala stone and a studio visit.</h3>
+      <p>Close studies of carved pillars and geometric pattern at Belavadi, an afternoon with a contemporary artist, a market walk, and a tutor-led sunset session.</p>
+      <ul class="see"><li>Veera Narayana Temple, Belavadi</li><li>Artist interaction</li><li>Local market</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>11</strong>Thu · 2 Dec<div class="meals">B · D</div></div><div>
+      <div class="place">Chikkamagaluru → Hampi · 315–340 km</div>
+      <h3>Into the boulder kingdom.</h3>
+      <p>An early start for the six-to-seven-hour drive to Hampi, a UNESCO World Heritage landscape. Sketch temple gateways and the bazaar, then the Stone Chariot and musical pillars, before visiting the local galleries.</p>
+      <ul class="see"><li>Virupaksha Temple</li><li>Hampi Bazaar</li><li>Sasivekalu Ganesha</li><li>Vittala Temple</li><li>Hampi Art Gallery</li><li>Galerie de Hampi</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>12</strong>Fri · 3 Dec<div class="meals">B · D</div></div><div>
+      <div class="place">Hampi</div>
+      <h3>Royal Hampi and a hilltop sunset.</h3>
+      <p>The Vijayanagara court in stone: carved panels, Ramayana friezes and the graceful arches of Lotus Mahal. Free sketching among ruins and palm groves, then sunset from Hemakuta or Matanga Hill.</p>
+      <ul class="see"><li>Kamalapura Museum</li><li>Royal Enclosure</li><li>Mahanavami Dibba</li><li>Hazara Rama Temple</li><li>Queen's Bath</li><li>Lotus Mahal</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>13</strong>Sat · 4 Dec<div class="meals">B · D</div></div><div>
+      <div class="place">Hampi → Goa · 320–340 km</div>
+      <h3>From granite to the coast.</h3>
+      <p>A six-to-seven-hour drive to Goa. Baroque façades in Old Goa, the state museum, a contemporary gallery, and a guided sketching walk through the colourful Latin Quarter.</p>
+      <ul class="see"><li>Basilica of Bom Jesus</li><li>Goa State Museum</li><li>Gallery Gitanjali</li><li>Fontainhas</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>14</strong>Sun · 5 Dec<div class="meals">B · D</div></div><div>
+      <div class="place">Goa</div>
+      <h3>Contemporary Goa and the sea.</h3>
+      <p>Installations and conceptual work in the morning, photography and new media after lunch, then seascapes and figure studies on the beach.</p>
+      <ul class="see"><li>Museum of Goa</li><li>Serendipity Arts Gallery</li><li>Miramar or Caranzalem Beach</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>15</strong>Mon · 6 Dec<div class="meals">B · D</div></div><div>
+      <div class="place">Goa</div>
+      <h3>Rest, reflection and creation.</h3>
+      <p>A slow morning for a beach walk or café sketching, time for the spa or the markets, and an afternoon to finish your work. We share our sketchbooks before a farewell dinner in Candolim.</p>
+      <ul class="see"><li>Independent sketching</li><li>Group review</li><li>Farewell dinner</li></ul>
+    </div></div>
+    <div class="day"><div class="num"><strong>16</strong>Tue · 7 Dec<div class="meals">B</div></div><div>
+      <div class="place">Depart Goa</div>
+      <h3>Home, with a full sketchbook.</h3>
+      <p>After breakfast, we see you to the airport for your flight home.</p>
+    </div></div>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+<!-- INCLUDED -->
+<section class="tight">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">What's Included</span>
+      <h2 style="margin-top:16px;">Everything taken care of.</h2>
+    </div>
+    <ul class="incl-grid">
+      <li>Accommodation in 4 and 5-star hotels</li>
+      <li>Buffet breakfast and dinner daily</li>
+      <li>Deluxe air-conditioned vehicles with experienced drivers</li>
+      <li>All entrance fees to museums, monuments and parks on the itinerary</li>
+      <li>A Tour Manager with the group throughout</li>
+      <li>All tips, handled on your behalf (except for the Tour Manager)</li>
+    </ul>
+    <p style="text-align:center; color:var(--muted); font-size:15px; margin-top:24px;">Personal and incidental expenses are not included.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--ivory);">
+  <div class="container">
+    <div class="price-card">
+      <div>
+        <span class="eyebrow" style="color:var(--sandstone);">Reserve Your Place</span>
+        <h3>Art &amp; Culture of South India · November 2027</h3>
+        <div class="price-row"><span class="big">Price on request</span><span class="per">22 Nov – 7 Dec 2027 · 14 nights in India</span></div>
+        <p>Tell us you are interested and we will send the tour price and booking details as soon as they are confirmed.</p>
+        <hr/>
+        <p style="font-family:var(--serif); font-style:italic; color:var(--ink-soft);">Operated in partnership with Darjeeling Tours Ltd. (UK). Travel Pals handles bookings and concierge for North-American travellers.</p>
+      </div>
+      <div class="cta-stack">
+        <a href="booking.html" class="btn">Booking Form →</a>
+        <a href="contact.html" class="btn btn-ghost">Ask Us a Question</a>
+        <a href="mailto:tours@travelpals.us?subject=Art%20%26%20Culture%20of%20South%20India%20%C2%B7%20Nov%202027" class="btn btn-ghost">Email Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- evisa-cta -->
+<section class="evisa-band">
+  <div class="container">
+    <div class="evisa-card">
+      <div class="evisa-main">
+        <span class="eyebrow">Before You Travel</span>
+        <h2 class="evisa-title">Your Indian e-Visa, made simple.</h2>
+        <p class="evisa-lede">A guided, step-by-step tourist e-Visa application: we walk you through every field and document so you arrive ready.</p>
+        <a href="evisa.html" class="btn evisa-cta">Start e-Visa Application →</a>
+      </div>
+      <aside class="evisa-aside">
+        <span class="evisa-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> New for 2026</span>
+        <h3>Air Suvidha health form</h3>
+        <p>Every international arrival must file the free Air Suvidha 2.0 health self-declaration in the 24 hours before you land, separate from your visa. We'll remind you before you fly.</p>
+        <a class="evisa-link" href="https://airsuvidha.civilaviation.gov.in/" target="_blank" rel="noopener">Open the official portal →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><div class="brand" style="margin-bottom:20px;"><div class="brand-mark" style="border-color: var(--sandstone); color: var(--sandstone);"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div><div><div class="brand-name" style="color:var(--cream);">Travel Pals</div><span class="brand-tag" style="color: var(--sandstone);">Curated Journeys</span></div></div><p>Bespoke and small-group journeys through Incredible India. From the marble of Agra to the blue alleys of Jodhpur, we plan each journey with the warmth of a friend and the precision of a connoisseur.</p></div>
+    <div><h4>Journeys</h4><ul><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027<span class="nav-dur"><b>17</b> nights <i>◆</i> <b>18</b> days</span></a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="tours.html">All Group Tours</a></li><li><a href="private.html">Private Journeys</a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness<span class="nav-dur"><b>05</b> – <b>21</b> nights</span></a></li><li><a href="completed-tours.html">Completed Tours</a></li></ul></div>
+    <div><h4>Discover</h4><ul><li><a href="india.html">About India</a></li><li><a href="about.html">Our Story</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li><li><a href="booking.html">Booking</a></li><li><a href="travel-shows.html">Meet Us at Travel Shows</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="mailto:tours@travelpals.us">tours@travelpals.us</a></li><li><a href="tel:+15875865189">+1 587 586 5189</a></li><li><a href="https://instagram.com/travelpalsindia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:6px;"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@travelpalsindia</a></li><li><a href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">Reviews on TripAdvisor</a></li><li><a href="https://wa.me/15875865189" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Travel Pals · Atithi Devo Bhava</span><span>Curated with care · North America · India</span><span><a href="privacy.html">Privacy Policy</a></span></div>
+</footer>
+
+<script>
+(function () {
+  var vp = document.getElementById('rmzViewport');
+  var img = document.getElementById('rmzImg');
+  if (!vp || !img) return;
+  var scale = 1, tx = 0, ty = 0;
+  var MIN = 1, MAX = 5;
+  var hint = document.getElementById('rmzHint');
+
+  function clamp() {
+    var w = vp.clientWidth, h = vp.clientHeight;
+    var minTx = w - w * scale, minTy = h - h * scale;
+    if (scale <= 1) { tx = 0; ty = 0; return; }
+    if (tx > 0) tx = 0; if (tx < minTx) tx = minTx;
+    if (ty > 0) ty = 0; if (ty < minTy) ty = minTy;
+  }
+  function apply() {
+    clamp();
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function zoomAt(cx, cy, factor) {
+    var prev = scale;
+    scale = Math.min(MAX, Math.max(MIN, scale * factor));
+    if (scale === prev) return;
+    tx = cx - (cx - tx) * (scale / prev);
+    ty = cy - (cy - ty) * (scale / prev);
+    apply();
+    if (hint) hint.classList.add('is-hidden');
+  }
+  function rel(e) {
+    var r = vp.getBoundingClientRect();
+    return [ (e.clientX || 0) - r.left, (e.clientY || 0) - r.top ];
+  }
+
+  vp.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var p = rel(e);
+    zoomAt(p[0], p[1], e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+
+  document.getElementById('rmzIn').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1.4); });
+  document.getElementById('rmzOut').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1 / 1.4); });
+  document.getElementById('rmzReset').addEventListener('click', function () { scale = 1; tx = 0; ty = 0; apply(); });
+  vp.addEventListener('dblclick', function (e) { var p = rel(e); if (scale > 1) { scale = 1; tx = 0; ty = 0; apply(); } else { zoomAt(p[0], p[1], 2); } });
+
+  var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+  vp.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || (e.target.closest && e.target.closest('.rmz-controls'))) return;
+    dragging = true; vp.classList.add('is-panning');
+    sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+    vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy); apply();
+  });
+  function endDrag() { dragging = false; vp.classList.remove('is-panning'); }
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  var pts = {}, pinchDist = 0;
+  vp.addEventListener('pointerdown', function (e) { pts[e.pointerId] = e; });
+  vp.addEventListener('pointermove', function (e) {
+    if (!(e.pointerId in pts)) return;
+    pts[e.pointerId] = e;
+    var ks = Object.keys(pts);
+    if (ks.length === 2) {
+      var a = pts[ks[0]], b = pts[ks[1]];
+      var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchDist) {
+        var r = vp.getBoundingClientRect();
+        zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinchDist);
+      }
+      pinchDist = d;
+    }
+  });
+  function clearPt(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinchDist = 0; }
+  vp.addEventListener('pointerup', clearPt);
+  vp.addEventListener('pointercancel', clearPt);
+
+  window.addEventListener('resize', apply);
+})();
+</script>
+</body>
+</html>
