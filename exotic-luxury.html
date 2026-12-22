@@ -93,6 +93,22 @@
 .dep-flat .dep-flat-arrow { font-family: var(--display); font-size: 18px; color: inherit; }
 @media (max-width: 900px) { .dep-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .dep-grid { grid-template-columns: 1fr; } }
+.gt-hl { background: var(--ink); padding: 104px 0; color: var(--linen); }
+.gt-hl .sec-head h2 { color: var(--linen); }
+.gt-hl .sec-head .eyebrow { color: var(--gold); }
+.gt-hl .sec-head .lede { color: rgba(251,247,238,0.85); }
+.gthl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1180px; margin: 56px auto 0; }
+.gthl-card { border: 1px solid rgba(184,145,70,0.55); padding: 44px 34px 40px; position: relative; background: linear-gradient(180deg, rgba(251,247,238,0.04), rgba(251,247,238,0)); }
+.gthl-card .num { font-family: var(--display); font-size: 54px; line-height: 1; color: var(--gold); opacity: 0.9; }
+.gthl-card .k { display: block; margin-top: 18px; font-family: var(--caps); font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.gthl-card h3 { font-family: var(--display); font-size: 26px; line-height: 1.2; color: var(--linen); margin: 12px 0 18px; }
+.gthl-card p { color: rgba(251,247,238,0.86); font-size: 16.5px; line-height: 1.75; }
+.gthl-card ul { list-style: none; margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(212,184,150,0.28); }
+.gthl-card li { position: relative; padding: 0 0 12px 26px; font-family: var(--serif); font-style: italic; font-size: 16.5px; line-height: 1.5; color: var(--linen); }
+.gthl-card li:last-child { padding-bottom: 0; }
+.gthl-card li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-style: normal; font-size: 12px; color: var(--gold); }
+.gthl-foot { max-width: 60ch; margin: 44px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--linen-2); }
+@media (max-width: 1000px) { .gt-hl { padding: 72px 0; } .gthl-grid { grid-template-columns: 1fr; gap: 20px; max-width: 640px; } .gthl-card { padding: 36px 26px 32px; } .gthl-card h3 { font-size: 26px; } .gthl-card .num { font-size: 44px; } }
 </style>
   <meta name="description" content="Exotic Luxury: five-star, guaranteed-departure India tours with Oberoi and Taj properties, private guides and the Lake Palace at Udaipur. By Travel Pals." />
   <link rel="canonical" href="https://travelpals.us/exotic-luxury.html" />
@@ -246,6 +262,58 @@
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+
+<!-- HIGHLIGHTS -->
+<section class="gt-hl" id="highlights">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Highlights of the Journey</span>
+      <h2 style="margin-top:16px;">The India behind the monuments.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">The Taj Mahal is why you come. These are the hours you will talk about when you get home.</p>
+    </div>
+
+    <div class="gthl-grid">
+      <article class="gthl-card">
+        <div class="num">I</div>
+        <span class="k">A village morning</span>
+        <h3>Walk a village with its headman.</h3>
+        <p>Leave the highway behind and walk through a working village as the guest of its head. He shows you rural India as it is lived: the fields, the cattle, the well, the courtyards where the day's work is done. It is unhurried and unstaged, and you are welcomed as a visitor rather than watched as a tourist.</p>
+        <ul>
+          <li>Chai in a village home, when a family invites you in</li>
+          <li>Time with the children at the village school</li>
+          <li>Notepads and pencils to hand out in class, if you would like to</li>
+        </ul>
+      </article>
+
+      <article class="gthl-card">
+        <div class="num">II</div>
+        <span class="k">A Jaipur kitchen</span>
+        <h3>Shop, bargain and cook with a local family.</h3>
+        <p>The lesson starts in the street market, not the kitchen. With your host beside you, you choose your own vegetables and try your hand at bargaining for them, which is an art, a sport and great fun. Then it is home to cook together and sit down as a family to the meal you made.</p>
+        <ul>
+          <li>Buy your own vegetables from the street vendors</li>
+          <li>Learn the art of bargaining from people who do it daily</li>
+          <li>Cook and eat at the family table in a Jaipur home</li>
+        </ul>
+      </article>
+
+      <article class="gthl-card">
+        <div class="num">III</div>
+        <span class="k">Dressed for India</span>
+        <h3>Henna on your hands, and the art of the saree.</h3>
+        <p>A henna artist draws the fine, flowing patterns Indian brides wear, freehand and in minutes, and they stay with you long after you fly home. Then learn how six yards of cloth become the most graceful dress in the world, draped for you by women who wear it every day.</p>
+        <ul>
+          <li>Traditional henna, drawn by hand by a local artist</li>
+          <li>A saree draped for you, step by step</li>
+          <li>Time for photographs you will want to frame</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="gthl-foot">Each is arranged by us and woven into the journey.</p>
+  </div>
+</section>
 
 <!-- DAY-BY-DAY -->
 <section class="itin">
