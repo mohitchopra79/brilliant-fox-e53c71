@@ -120,7 +120,13 @@
 .gt-hl { background: var(--ink); padding: 104px 0; color: var(--linen); }
 .gt-hl .sec-head h2 { color: var(--linen); }
 .gt-hl .sec-head .eyebrow { color: var(--gold); }
-.gt-hl .sec-head .lede { color: rgba(251,247,238,0.85); }
+.gt-hl .sec-head .lede { color: rgba(251,247,238,0.85); max-width: 60ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.gt-hl .sec-head h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold-soft); }
+.gt-hl .tadka-def { max-width: 620px; margin: 30px auto 22px; padding: 22px 30px; border-top: 1px solid rgba(212,184,150,0.35); border-bottom: 1px solid rgba(212,184,150,0.35); font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--linen); text-wrap: balance; }
+.gt-hl .tadka-def b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--gold-soft); margin-right: 4px; }
+.gt-hl .tadka-def i { color: rgba(251,247,238,0.7); }
+.gt-hl .tadka-def span { display: block; margin: 6px 0 10px; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 600px) { .gt-hl .tadka-def { font-size: 17px; padding: 18px 8px; } }
 .gthl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1180px; margin: 56px auto 0; }
 .gthl-card { border: 1px solid rgba(184,145,70,0.55); padding: 44px 34px 40px; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(251,247,238,0.04), rgba(251,247,238,0)); }
 .gthl-card .num { font-family: var(--display); font-size: 54px; line-height: 1; color: var(--gold); opacity: 0.9; }
@@ -257,7 +263,7 @@
     <p class="hero-note">An Oberoi or Taj landmark in every city, private guides at every stop, and the soft, slow pace of a journey nothing has been rushed for.</p>
     <div class="meta">
       <div><span class="k">Duration</span><span class="v">13 N / 14 D</span></div>
-      <div><span class="k">Tier</span><span class="v">Five-Star · Oberoi/Taj</span></div>
+      <div><span class="k">Tier</span><span class="v">Five-Star Luxury</span></div>
       <div><span class="k">Style</span><span class="v">Private &amp; Escorted</span></div>
       <div><span class="k">Departures</span><span class="v">Year-round</span></div>
     </div>
@@ -319,10 +325,11 @@
 <section class="gt-hl" id="highlights">
   <div class="container">
     <div class="sec-head">
-      <span class="eyebrow">Highlights of the Journey</span>
-      <h2 style="margin-top:16px;">The India behind the monuments.</h2>
+      <span class="eyebrow">Live India Like a Local</span>
+      <h2 style="margin-top:16px;">Add a <em>tadka</em> to your trip.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">The Taj Mahal is why you come. These are the hours you will talk about when you get home.</p>
+      <p class="tadka-def"><b>tadka</b> <i>(tud-kaa)</i> <span>Hindi, noun</span> The finishing touch of the Indian kitchen: whole spices crackled in hot ghee and poured over a dish just before it is served. One spoonful, and the flavour stays with you forever.</p>
+      <p class="lede">These hours do the same for your journey. Step out of the monuments and into everyday India, as a guest of the people who live it, and the taste of the country will last long after you are home.</p>
     </div>
 
     <div class="gthl-grid">
