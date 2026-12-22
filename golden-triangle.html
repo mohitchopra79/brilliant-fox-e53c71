@@ -95,6 +95,9 @@
 @media (min-width: 801px) { .ext-grid .ext-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 16px); margin: 0 auto; width: 100%; } }
 .ext-card .ext-body { padding: 36px 36px 40px; flex: 1; display: flex; flex-direction: column; }
 .ext-card h4 { font-family: var(--display); font-size: 28px; color: var(--ink); line-height: 1.15; margin-bottom: 8px; }
+.ext-card .ext-route:has(+ .ext-unesco) { margin-bottom: 10px; }
+.ext-card .ext-unesco { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 16px; font-family: var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.ext-card .ext-unesco span { font-family: var(--caps); font-style: normal; font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; white-space: nowrap; color: #6B4A10; padding: 5px 10px 4px; border: 1px solid #C9A24A; background: linear-gradient(180deg, #FBF1CF 0%, #EBD08A 100%); }
 .ext-card .ext-route { font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 16px; margin-bottom: 16px; }
 .ext-card p { color: var(--ink-soft); font-size: 16px; line-height: 1.65; margin-bottom: 20px; }
 .ext-card .ext-meta { display: flex; gap: 24px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--ivory-2); }
@@ -947,6 +950,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Ranthambore</h4>
           <p class="ext-route">2 nights · the cliff-top fort &amp; tiger country</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Ranthambore Fort</p>
           <p>A cliff-top fort, ruined chhatris swallowed by jungle, and four jeep safaris in search of the Royal Bengal Tiger. Resorts hidden among the dhok trees; naturalist-led walks at dusk.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">2 nights</span></div>
@@ -963,6 +967,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Khajuraho &amp; Orchha</h4>
           <p class="ext-route">2 nights · the Chandela temples</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Khajuraho temples</p>
           <p>The Chandela kings' carved sandstone temples: UNESCO World Heritage, a thousand years old, breathtaking and uninhibited. A stop at Orchha en route for the riverside cenotaphs and the Bundela palaces.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">2 nights</span></div>
@@ -979,6 +984,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Shimla &amp; the Toy Train</h4>
           <p class="ext-route">3 nights · the Himalayan summer capital</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Kalka–Shimla Railway</p>
           <p>The Shatabdi to Kalka, then the UNESCO narrow-gauge climb into the British Raj's Himalayan summer capital. The Mall, Christ Church, Viceregal Lodge, and three nights of pine-forest air at 7,200 feet.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">3 nights</span></div>
@@ -1027,6 +1033,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Goa</h4>
           <p class="ext-route">2 nights or more · beaches, churches and Portuguese quarters</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Churches and convents of Old Goa</p>
           <p>A slow ending by the Arabian Sea. The baroque churches of Old Goa, the tiled lanes of Fontainhas in Panjim, a spice plantation lunch, and seafood on the sand as the sun goes down. Two nights is the least; most guests stay longer.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">2 nights +</span></div>
@@ -1043,6 +1050,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Kolkata &amp; Darjeeling</h4>
           <p class="ext-route">5 nights · the Raj capital and the tea hills</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Darjeeling Himalayan Railway</p>
           <p>Two nights in Kolkata: the Victoria Memorial, the flower market below Howrah Bridge, the potters of Kumartuli. Then three in Darjeeling: the steam Toy Train to Ghum, a tea estate tasting, and dawn on Tiger Hill as Kanchenjunga turns gold.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">5 nights</span></div>
@@ -1059,6 +1067,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Hampi</h4>
           <p class="ext-route">2 nights · the ruins of Vijayanagara</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Monuments at Hampi</p>
           <p>The capital of a vanished empire, scattered across a landscape of giant boulders. The stone chariot of the Vittala Temple, the royal elephant stables, a coracle across the Tungabhadra, and sunset from Hemakuta Hill.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">2 nights</span></div>
@@ -1075,6 +1084,7 @@ var HOTEL_SLIDES = {
         <div class="ext-body">
           <h4>Aurangabad</h4>
           <p class="ext-route">2 nights · the caves of Ajanta and Ellora</p>
+          <p class="ext-unesco"><span>UNESCO World Heritage</span> Ajanta Caves · Ellora Caves</p>
           <p>Two World Heritage Sites from one base. At Ajanta, Buddhist murals painted two thousand years ago; at Ellora, the Kailasa Temple, carved downward from a single rock. With time for Daulatabad Fort and the Bibi ka Maqbara.</p>
           <div class="ext-meta">
             <div><span class="k">Add</span><span class="v">2 nights</span></div>
