@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Private Luxury India Tour — Oberoi &amp; Taj Palace Hotels, 13 Nights | Travel Pals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="styles.css?v=37">
+<style>
+.lux-hero {
+  position: relative; min-height: 92vh; display: flex; align-items: flex-end;
+  background: var(--ink);
+  background-image:
+    linear-gradient(90deg, rgba(20,24,46,0.82) 0%, rgba(20,24,46,0.62) 42%, rgba(20,24,46,0.12) 78%),
+    linear-gradient(180deg, rgba(20,24,46,0.25) 0%, rgba(20,24,46,0.55) 62%, rgba(20,24,46,0.94) 100%),
+    url('images/amber-fort-jaipur.jpg');
+  background-size: cover; background-position: center 40%;
+  color: var(--linen); padding: 120px 0 80px;
+}
+.lux-hero .crumb { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 28px; }
+.lux-hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 84px); line-height: 1.14; color: var(--linen); letter-spacing: -0.015em; margin-bottom: 24px; }
+.lux-hero h1 em { font-family: var(--serif); font-style: italic; color: var(--linen-2); font-weight: 400; }
+.lux-hero h1 { text-shadow: 0 2px 28px rgba(14,17,34,0.45); }
+.lux-hero .lede { font-family: var(--serif); font-style: italic; color: var(--linen); max-width: 44ch; text-wrap: balance; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.38; position: relative; padding-top: 28px; }
+.lux-hero .lede::before { content: ''; position: absolute; top: 0; left: 0; width: 56px; height: 1px; background: var(--linen-2); }
+.lux-hero .hero-route { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 0; margin: 28px 0 0; padding: 0; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); }
+.lux-hero .hero-route li + li::before { content: '·'; margin: 0 14px; color: rgba(212,184,150,0.7); }
+.lux-hero .hero-note { margin-top: 22px; max-width: 58ch; text-wrap: balance; font-size: 17.5px; line-height: 1.7; color: rgba(251,247,238,0.9); }
+@media (max-width: 600px) { .lux-hero .hero-route { font-size: 11px; letter-spacing: 0.24em; } .lux-hero .hero-route li + li::before { margin: 0 9px; } .lux-hero .hero-note { font-size: 16px; } }
+.lux-hero .meta { display: flex; gap: 48px; margin-top: 48px; flex-wrap: wrap; padding-top: 32px; border-top: 1px solid rgba(212,184,150,0.3); }
+.lux-hero .meta div .k { display: block; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 8px; }
+.lux-hero .meta div .v { font-family: var(--display); font-size: 22px; color: var(--linen); letter-spacing: 0.02em; }
+
+.lux-banner { background: var(--ivory-2); border-top: 1px solid var(--terracotta-deep); border-bottom: 1px solid var(--terracotta-deep); padding: 28px 0; text-align: center; }
+.lux-banner .pill { display: inline-block; font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen); background: var(--terracotta-deep); padding: 6px 14px; margin-right: 16px; font-weight: 600; }
+.lux-banner span.txt { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink-soft); }
+
+/* Narrative arc */
+.arc { background: var(--linen); padding: 120px 0; }
+.arc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--terracotta-deep); border: 1px solid var(--terracotta-deep); margin-top: 56px; }
+.arc-cell { background: var(--linen); padding: 48px 36px; }
+.arc-cell .arc-num { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.36em; color: var(--gold-deep); font-weight: 600; margin-bottom: 18px; }
+.arc-cell h3 { font-family: var(--display); font-size: 26px; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
+.arc-cell h3 em { font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-weight: 400; }
+.arc-cell .arc-where { font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 15px; margin-bottom: 14px; }
+.arc-cell p { color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+@media (max-width: 1000px) { .arc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .arc-grid { grid-template-columns: 1fr; } }
+
+/* Day-by-day */
+.itin { background: var(--ivory); padding: 96px 0; }
+.day-stack { max-width: 1180px; margin: 56px auto 0; }
+.day-card { background: var(--linen); padding: 0 0 0 48px; margin-bottom: 4px; display: grid; grid-template-columns: 190px 1fr 340px; gap: 40px; align-items: stretch; border-left: 2px solid var(--terracotta-deep); }
+.day-card > div { padding: 40px 0; }
+.day-photo { margin: 0; position: relative; min-height: 240px; overflow: hidden; }
+.day-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.day-card:hover .day-photo img { transform: scale(1.04); }
+.day-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 18px 14px; background: linear-gradient(180deg, rgba(20,33,61,0) 0%, rgba(20,33,61,0.78) 100%); color: var(--linen); font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; }
+@media (max-width: 1000px) { .day-card { grid-template-columns: 190px 1fr; padding: 0 0 0 32px; gap: 28px; } .day-card > div:nth-child(2) { padding-right: 32px; } .day-photo { grid-column: 1 / -1; grid-row: 1; margin-left: -32px; height: 260px; } .day-card > div { padding: 28px 0 36px; } }
+.day-card .day-num { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.32em; color: var(--terracotta-deep); font-weight: 600; margin-bottom: 6px; }
+.day-card .day-where { font-family: var(--display); font-size: 24px; color: var(--ink); line-height: 1.2; }
+.day-card .day-hotel { font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 15px; margin-top: 6px; }
+.day-card .day-where .arrow { color: var(--terracotta-deep); margin: 0 6px; }
+.day-card .day-body p { color: var(--ink-soft); margin-bottom: 12px; font-size: 16px; line-height: 1.7; }
+.day-card .day-body p:last-child { margin-bottom: 0; }
+.day-card .day-body .moment { display: inline-block; font-family: var(--serif); font-style: italic; color: var(--gold-deep); font-size: 16px; margin-top: 4px; border-left: 1px solid var(--terracotta-deep); padding-left: 14px; }
+@media (max-width: 800px) { .day-card { grid-template-columns: 1fr; padding: 0 24px 32px; gap: 0; } .day-card > div { padding: 24px 0 0; } .day-card > div:nth-child(2) { padding-right: 0; padding-top: 14px; } .day-photo { margin: 0 -24px; height: 220px; grid-row: 1; } }
+
+/* Hotels gallery */
+.hotels { background: var(--ink); color: var(--linen); padding: 120px 0; }
+.hotels h2, .hotels .eyebrow { color: var(--linen); }
+.hotels .eyebrow { color: var(--linen-2); }
+.hotels .lede { color: rgba(251,247,238,0.85); }
+.hotel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(212,184,150,0.18); margin-top: 56px; border: 1px solid rgba(212,184,150,0.18); }
+.hotel-cell { background: var(--ink); padding: 40px 32px; }
+.hotel-cell:has(.hotel-ph) { padding-top: 0 !important; }
+.hotel-ph { position: relative; aspect-ratio: 3 / 2; overflow: hidden; margin: 0 -32px 28px; background: #0d1830; }
+.hotel-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.hotel-ph img.on { opacity: 1; }
+.hotel-ph .hotel-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 12px; background: linear-gradient(180deg, rgba(20,33,61,0) 0%, rgba(20,33,61,0.8) 100%); color: var(--linen); font-family: var(--caps); font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; }
+.hotel-fill { background: var(--ink); padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.hotel-fill p { font-family: var(--display); font-size: 24px; line-height: 1.3; color: var(--linen); max-width: 22ch; }
+.hotel-fill span { display: block; margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--linen-2); max-width: 44ch; }
+.hotel-fill a { margin-top: 26px; }
+@media (max-width: 900px) { .hotel-fill { grid-column: 1 / -1; padding: 36px 32px; } }
+@media (prefers-reduced-motion: reduce) { .hotel-ph img { transition: none; } }
+.hotel-cell .hotel-city { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.36em; color: var(--linen-2); margin-bottom: 12px; font-weight: 600; }
+.hotel-cell h4 { font-family: var(--display); font-size: 22px; color: var(--linen); line-height: 1.25; margin-bottom: 10px; }
+.hotel-cell p { color: rgba(251,247,238,0.78); font-size: 15px; line-height: 1.65; }
+@media (max-width: 900px) { .hotel-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .hotel-grid { grid-template-columns: 1fr; } }
+
+/* Pricing */
+.pricing { background: var(--ivory); padding: 96px 0; }
+.price-card { max-width: 760px; margin: 56px auto 0; background: var(--linen); border: 1px solid var(--terracotta-deep); padding: 56px; position: relative; }
+.price-card::before { content: "✦"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--ivory); color: var(--terracotta-deep); padding: 0 16px; font-size: 18px; }
+.price-card h3 { font-family: var(--display); font-size: 30px; color: var(--ink); margin-bottom: 8px; }
+.price-card .price-sub { font-family: var(--serif); font-style: italic; color: var(--gold-deep); margin-bottom: 32px; }
+.price-table { display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; padding: 24px 0; border-top: 1px solid var(--ivory-2); border-bottom: 1px solid var(--ivory-2); margin-bottom: 28px; }
+.price-table .row-label { color: var(--ink-soft); font-size: 16px; }
+.price-table .row-val { font-family: var(--display); font-size: 18px; color: var(--ink); text-align: right; }
+.price-card .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.price-card .actions a { flex: 1; min-width: 200px; text-align: center; }
+
+/* Departures */
+.departures { background: var(--linen); padding: 96px 0; }
+.dep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--terracotta-deep); margin-top: 56px; border: 1px solid var(--terracotta-deep); max-width: 1100px; margin-left:auto; margin-right:auto; }
+.dep-cell { background: var(--linen); padding: 28px; }
+.dep-cell .dep-month { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.36em; color: var(--gold-deep); margin-bottom: 10px; font-weight: 600; }
+.dep-cell .dep-date { font-family: var(--display); font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+.dep-cell .dep-note { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 14px; }
+.dep-cell.dep-sold .dep-date { text-decoration: line-through; opacity: 0.5; }
+.dep-cell.dep-sold .dep-note { font-family: var(--caps); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: 12.5px; color: var(--terracotta-deep); }
+.dep-flat { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 22px 28px; text-decoration: none; transition: background .15s ease; }
+.dep-flat:hover { background: var(--paper); }
+.dep-flat .dep-flat-text { font-family: var(--display); font-size: 17px; color: var(--ink); letter-spacing: 0.01em; }
+.dep-flat .dep-flat-arrow { font-family: var(--display); font-size: 18px; color: inherit; }
+.quote-card { max-width: 760px; margin: 56px auto 0; background: var(--ink); border: 1px solid var(--gold); padding: 56px 48px 48px; text-align: center; position: relative; }
+.quote-card::before { content: "✦"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--ivory); color: var(--gold); padding: 0 16px; font-size: 18px; }
+.quote-card .k { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+.quote-card h3 { font-family: var(--display); font-size: 34px; color: var(--linen); margin-bottom: 8px; }
+.quote-card .sub { font-family: var(--serif); font-style: italic; color: var(--linen-2); margin-bottom: 24px; }
+.quote-card .txt { color: rgba(251,247,238,0.85); font-size: 16.5px; line-height: 1.7; max-width: 52ch; margin: 0 auto 32px; }
+.quote-card .acts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.quote-card .btn:not(.btn-ghost) { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.quote-card .btn-ghost { color: var(--linen); border-color: rgba(212,184,150,0.6); }
+@media (max-width: 600px) { .quote-card { padding: 44px 24px 36px; } .quote-card h3 { font-size: 28px; } }
+.dep-grid.dep-four { grid-template-columns: repeat(4, 1fr); }
+.dep-four .dep-cell { text-align: center; }
+.dep-four .dep-date, .dep-four .dep-month { white-space: nowrap; }
+@media (max-width: 900px) { .dep-grid, .dep-grid.dep-four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .dep-grid, .dep-grid.dep-four { grid-template-columns: 1fr; } }
+.gt-hl { background: var(--ink); padding: 104px 0; color: var(--linen); }
+.gt-hl .sec-head h2 { color: var(--linen); }
+.gt-hl .sec-head .eyebrow { color: var(--gold); }
+.gt-hl .sec-head .lede { color: rgba(251,247,238,0.85); max-width: 60ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.gt-hl .sec-head h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold-soft); }
+.gt-hl .tadka-def { max-width: 620px; margin: 30px auto 22px; padding: 22px 30px; border-top: 1px solid rgba(212,184,150,0.35); border-bottom: 1px solid rgba(212,184,150,0.35); font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--linen); text-wrap: balance; }
+.gt-hl .tadka-def b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--gold-soft); margin-right: 4px; }
+.gt-hl .tadka-def i { color: rgba(251,247,238,0.7); }
+.gt-hl .tadka-def span { display: block; margin: 6px 0 10px; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); }
+@media (max-width: 600px) { .gt-hl .tadka-def { font-size: 17px; padding: 18px 8px; } }
+.gthl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1180px; margin: 56px auto 0; }
+.gthl-card { border: 1px solid rgba(184,145,70,0.55); padding: 44px 34px 40px; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(251,247,238,0.04), rgba(251,247,238,0)); }
+.gthl-card .num { font-family: var(--display); font-size: 54px; line-height: 1; color: var(--gold); opacity: 0.9; }
+.gthl-card .k { display: block; margin-top: 18px; font-family: var(--caps); font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.gthl-card h3 { font-family: var(--display); font-size: 26px; line-height: 1.2; color: var(--linen); margin: 12px 0 18px; }
+.gthl-card p { color: rgba(251,247,238,0.86); font-size: 16.5px; line-height: 1.75; }
+.gthl-card ul { list-style: none; margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(212,184,150,0.28); }
+.gthl-card li { position: relative; padding: 0 0 12px 26px; font-family: var(--serif); font-style: italic; font-size: 16.5px; line-height: 1.5; color: var(--linen); }
+.gthl-card li:last-child { padding-bottom: 0; }
+.gthl-card li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-style: normal; font-size: 12px; color: var(--gold); }
+.gthl-card .ph { margin: -44px -34px 32px; aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 1px solid rgba(184,145,70,0.55); }
+.gthl-card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.gthl-card:hover .ph img { transform: scale(1.04); }
+@media (max-width: 1000px) { .gthl-card .ph { margin: -36px -26px 28px; } }
+@media (prefers-reduced-motion: reduce) { .gthl-card .ph img { transition: none; } .gthl-card:hover .ph img { transform: none; } }
+.gthl-foot { max-width: 60ch; margin: 44px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--linen-2); }
+@media (max-width: 1000px) { .gt-hl { padding: 72px 0; } .gthl-grid { grid-template-columns: 1fr; gap: 20px; max-width: 640px; } .gthl-card { padding: 36px 26px 32px; } .gthl-card h3 { font-size: 26px; } .gthl-card .num { font-size: 44px; } }
+.route-map { background: var(--linen); padding: 104px 0; }
+.rm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; max-width: 1180px; margin: 56px auto 0; }
+.rm-map { margin: 0; border: 1px solid var(--gold); box-shadow: 0 0 0 8px var(--ivory), 0 0 0 9px rgba(184,146,74,0.45), 0 40px 80px -44px rgba(20,33,61,0.5); }
+.rmz-viewport{position:relative;overflow:hidden;background:#FBF8F0;touch-action:none;cursor:grab;}
+      .rmz-viewport.is-panning{cursor:grabbing;}
+      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
+      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
+      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
+      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
+      .rmz-reset{font-size:19px;}
+      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-family:var(--caps,system-ui);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
+      .rmz-hint.is-hidden{opacity:0;}
+.rm-total { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; padding-bottom: 18px; border-bottom: 1px solid var(--gold); }
+.rm-stops { list-style: none; margin: 0; padding: 0; }
+.rm-stops li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid rgba(184,146,74,0.3); }
+.rm-stops li > b { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #9E532B; color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 400; font-size: 17px; }
+.rm-stops strong { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--ink); }
+.rm-stops span { display: block; margin-top: 3px; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); }
+.rm-stops em { display: block; margin-top: 8px; font-family: var(--serif); font-size: 15.5px; color: var(--gold-deep); }
+.rm-credit { margin-top: 18px; font-size: 12px; color: var(--ink-soft); opacity: 0.8; }
+@media (max-width: 900px) { .route-map { padding: 72px 0; } .rm-grid { grid-template-columns: 1fr; gap: 36px; max-width: 620px; } .rm-map { box-shadow: none; } }
+</style>
+  <meta name="description" content="Exotic Luxury: a private five-star journey through India with Oberoi and Taj hotels, your own car and guides, leaving whenever you want. By Travel Pals." />
+  <link rel="canonical" href="https://travelpals.us/private-exotic-luxury.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Travel Pals" />
+  <meta property="og:title" content="Private Luxury India Tour — Oberoi &amp; Taj Palace Hotels, 13 Nights | Travel Pals" />
+  <meta property="og:description" content="Exotic Luxury: a private five-star journey through India with Oberoi and Taj hotels, your own car and guides, leaving whenever you want. By Travel Pals." />
+  <meta property="og:url" content="https://travelpals.us/private-exotic-luxury.html" />
+  <meta property="og:image" content="https://travelpals.us/images/udaipur-lake-night.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Private Luxury India Tour — Oberoi &amp; Taj Palace Hotels, 13 Nights | Travel Pals" />
+  <meta name="twitter:description" content="Exotic Luxury: a private five-star journey through India with Oberoi and Taj hotels, your own car and guides, leaving whenever you want. By Travel Pals." />
+  <meta name="twitter:image" content="https://travelpals.us/images/udaipur-lake-night.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "Exotic Luxury — a private five-star journey",
+  "description": "Exotic Luxury — a private five-star journey through India with Oberoi and Taj hotels, your own car and guides, leaving whenever you want. By Travel Pals.",
+  "image": "https://travelpals.us/images/udaipur-lake-night.jpg",
+  "provider": {
+    "@type": "TravelAgency",
+    "name": "Travel Pals",
+    "url": "https://travelpals.us/"
+  }
+}
+</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14213D">
+<script src="analytics.js?v=6" defer></script>
+<script src="enquire.js?v=12" defer></script>
+<!-- ld-extra -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://travelpals.us/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Private Journeys",
+      "item": "https://travelpals.us/private.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Exotic Luxury — a private five-star journey",
+      "item": "https://travelpals.us/private-exotic-luxury.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div><div><div class="brand-name">Travel Pals</div><span class="brand-tag">Curated Journeys</span></div></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li class="nav-dropdown nav-dropdown-groups"><a href="tours.html">Group Tours <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027<span class="nav-dur"><b>17</b> nights <i>◆</i> <b>18</b> days</span></a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="exotic-luxury.html">Exotic Luxury<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="renewal-retreat.html">Renewal Retreat · Costa Rica · Jul 2027<span class="nav-dur"><b>09</b> nights <i>◆</i> <b>10</b> days</span></a></li><li><a href="completed-tours.html">Completed Tours</a></li><li><a href="tours.html">All group tours →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="private.html" class="active">Private Journeys <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="golden-triangle.html">The Golden Triangle<span class="nav-dur"><b>06</b> nights <i>◆</i> <b>07</b> days</span></a></li><li><a href="private-exotic-luxury.html">Exotic Luxury<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="private-quintessential.html">Quintessential India<span class="nav-dur"><b>21</b> nights <i>◆</i> <b>22</b> days</span></a></li><li><a href="private-north-kerala.html">North to Kerala<span class="nav-dur"><b>18</b> nights <i>◆</i> <b>19</b> days</span></a></li><li><a href="private-three-kingdoms.html">Three Kingdoms · India, Nepal &amp; Bhutan<span class="nav-dur"><b>22</b> nights <i>◆</i> <b>23</b> days</span></a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness<span class="nav-dur"><b>05</b> – <b>21</b> nights</span></a></li><li><a href="private.html">All private journeys →</a></li></ul></li>
+      <li class="nav-dropdown nav-dropdown-groups"><a href="india.html">Discover India <span class="nav-caret">▾</span></a><ul class="nav-dropdown-menu"><li><a href="india.html">About India</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li></ul></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="travel-shows.html">Meet Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="nav-dropdown">
+        <button type="button" class="nav-login" aria-haspopup="true" aria-expanded="false" onclick="var p=this.parentElement;p.classList.toggle('open');this.setAttribute('aria-expanded',p.classList.contains('open'));">Login <span class="nav-caret">▾</span></button>
+        <ul class="nav-dropdown-menu">
+          <li><a href="https://client.app.travelpals.us">Client</a></li>
+          <li><a href="https://partner.app.travelpals.us">Partner</a></li>
+          <li><a href="https://staff.app.travelpals.us">Travelpals Team</a></li>
+        </ul>
+      </li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="lux-hero">
+  <div class="container">
+    <div class="crumb">Private Journeys · Five-Star Throughout</div>
+    <h1>Exotic <em>Luxury,</em><br>end to end.</h1>
+    <p class="lede">Thirteen nights through five thousand years of India.</p>
+    <ul class="hero-route" aria-label="The route"><li>Delhi</li><li>Agra</li><li>Ranthambore</li><li>Jaipur</li><li>Udaipur</li><li>Mumbai</li></ul>
+    <p class="hero-note">An Oberoi or Taj landmark in every city, private guides at every stop, and the soft, slow pace of a journey nothing has been rushed for.</p>
+    <div class="meta">
+      <div><span class="k">Duration</span><span class="v">13 N / 14 D</span></div>
+      <div><span class="k">Tier</span><span class="v">Five-Star Luxury</span></div>
+      <div><span class="k">Style</span><span class="v">Private throughout</span></div>
+      <div><span class="k">Departures</span><span class="v">Whenever you want</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="lux-banner">
+  <div class="container" style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
+    <span class="pill">Private Journey</span>
+    <span class="txt">Leave whenever you want. No fixed dates and no strangers: the car, the driver and the guides are yours alone.</span>
+  </div>
+</div>
+
+<!-- NARRATIVE ARC -->
+<section class="arc">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">The Arc of the Journey</span>
+      <h2 style="margin-top:16px;">Four Indias, in five thousand years.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">A chronological sweep from the Rajput citadels that pre-date the Mughals, through the marble of Shah Jahan, into the Raj's Lutyens' Delhi, and out through Mumbai's colonial-modern waterfront.</p>
+    </div>
+
+    <div class="arc-grid">
+      <div class="arc-cell">
+        <div class="arc-num">— 01 · Pre-Mughal</div>
+        <h3>Rajput <em>Rajasthan</em></h3>
+        <div class="arc-where">Udaipur · Jaipur · Jodhpur</div>
+        <p>The lake palaces and hilltop forts of the Sisodia, Kachhwaha and Rathore kings, older than the Mughals, who never quite conquered them. Mewar, Marwar, the Pink City.</p>
+      </div>
+
+      <div class="arc-cell">
+        <div class="arc-num">— 02 · Mughal</div>
+        <h3>The Marble <em>Empire</em></h3>
+        <div class="arc-where">Agra · Fatehpur Sikri</div>
+        <p>The Taj at dawn, the red-sandstone fort, Akbar's abandoned capital. Five hundred years of Persian-Indian fusion in marble, sandstone and inlay.</p>
+      </div>
+
+      <div class="arc-cell">
+        <div class="arc-num">— 03 · The Raj</div>
+        <h3>Lutyens' <em>Delhi</em></h3>
+        <div class="arc-where">New Delhi · Old Delhi</div>
+        <p>The broad colonial sweep of Rajpath, Rashtrapati Bhawan and India Gate, laid against the Mughal monuments of Old Delhi: Humayun's Tomb, Jama Masjid, the lanes of Chandni Chowk.</p>
+      </div>
+
+      <div class="arc-cell">
+        <div class="arc-num">— 04 · Modern India</div>
+        <h3>Maximum <em>Mumbai</em></h3>
+        <div class="arc-where">Mumbai · Marine Drive</div>
+        <p>The Gateway of India, the rock-cut caves at Elephanta, dhobi ghats, Bollywood, and the curved necklace of Marine Drive at dusk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+
+<!-- HIGHLIGHTS -->
+<section class="gt-hl" id="highlights">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Live India Like a Local</span>
+      <h2 style="margin-top:16px;">Add a <em>tadka</em> to your trip.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="tadka-def"><b>tadka</b> <i>(tud-kaa)</i> <span>Hindi, noun</span> The finishing touch of the Indian kitchen: whole spices crackled in hot ghee and poured over a dish just before it is served. One spoonful, and the flavour stays with you forever.</p>
+      <p class="lede">These hours do the same for your journey. Step out of the monuments and into everyday India, as a guest of the people who live it, and the taste of the country will last long after you are home.</p>
+    </div>
+
+    <div class="gthl-grid">
+      <article class="gthl-card">
+        <figure class="ph"><img src="images/hl-village.jpg" alt="A village woman carrying her child, with women in bright veils behind her" loading="lazy" decoding="async"></figure>
+        <div class="num">I</div>
+        <span class="k">A village morning</span>
+        <h3>Walk a village with its headman.</h3>
+        <p>Leave the highway behind and walk through a working village as the guest of its head. He shows you rural India as it is lived: the fields, the cattle, the well, the courtyards where the day's work is done. It is unhurried and unstaged, and you are welcomed as a visitor rather than watched as a tourist.</p>
+        <ul>
+          <li>Chai in a village home, when a family invites you in</li>
+          <li>Time with the children at the village school</li>
+          <li>Notepads and pencils to hand out in class, if you would like to</li>
+        </ul>
+        <a href="#" class="tpe-link tpe-gold" data-enquire data-ask="The village morning with the headman: may we really sit in on the class? I would love to know more.">May we really sit in on the class? →</a>
+      </article>
+
+      <article class="gthl-card">
+        <figure class="ph"><img src="images/hl-market.jpg?v=2" alt="A market stall heaped with tomatoes, cucumbers, cabbages, carrots and white radish" loading="lazy" decoding="async"></figure>
+        <div class="num">II</div>
+        <span class="k">A Jaipur kitchen</span>
+        <h3>Shop, bargain and cook with a local family.</h3>
+        <p>The lesson starts in the street market, not the kitchen. With your host beside you, you choose your own vegetables and try your hand at bargaining for them, which is an art, a sport and great fun. Then it is home to cook together and sit down as a family to the meal you made.</p>
+        <ul>
+          <li>Buy your own vegetables from the street vendors</li>
+          <li>Learn the art of bargaining from people who do it daily</li>
+          <li>Cook and eat at the family table in a Jaipur home</li>
+        </ul>
+        <a href="#" class="tpe-link tpe-gold" data-enquire data-ask="The Jaipur kitchen: do we really shop and bargain for our own vegetables? Tell me how the day runs.">Do we really do our own grocery shopping? →</a>
+      </article>
+
+      <article class="gthl-card">
+        <figure class="ph"><img src="images/hl-henna.jpg" alt="Guests in sarees holding out their hands and arms, freshly painted with henna" loading="lazy" decoding="async"></figure>
+        <div class="num">III</div>
+        <span class="k">Dressed for India</span>
+        <h3>Henna on your hands, and the art of the saree.</h3>
+        <p>A henna artist draws the fine, flowing patterns Indian brides wear, freehand and in minutes, and they stay with you long after you fly home. Then learn how six yards of cloth become the most graceful dress in the world, draped for you by women who wear it every day.</p>
+        <ul>
+          <li>Traditional henna, drawn by hand by a local artist</li>
+          <li>A saree draped for you, step by step</li>
+          <li>Time for photographs you will want to frame</li>
+        </ul>
+        <a href="#" class="tpe-link tpe-gold" data-enquire data-ask="I love the henna and saree afternoon. Tell me more.">I love this. Tell me more →</a>
+      </article>
+    </div>
+
+    <p class="gthl-foot">Each is private to your party and arranged by us, at your pace.</p>
+  </div>
+</section>
+
+<!-- ROUTE MAP -->
+<section class="route-map" id="route">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">The Route</span>
+      <h2 style="margin-top:16px;">From the Mughal north to the Arabian Sea.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">By express train from Delhi to Agra, then your own car through the tiger forests of Ranthambore to Jaipur, and two short flights: to the lakes of Udaipur and on to Mumbai.</p>
+    </div>
+    <div class="rm-grid">
+      <figure class="rm-map">
+        <div class="rmz-viewport" id="rmzViewport">
+          <img class="rmz-img" id="rmzImg" src="images/private-exotic-luxury-route-map.jpg" alt="Map of India showing the Exotic Luxury route: Delhi to Agra by train, on to Ranthambore and Jaipur by road, then by air to Udaipur and Mumbai" width="1700" height="2169" draggable="false">
+          <div class="rmz-controls">
+            <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
+            <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
+          </div>
+          <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
+        </div>
+      </figure>
+      <div class="rm-side">
+        <div class="rm-total">6 stops · 13 nights · 14 days</div>
+        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>3 nights</span><em>Gatimaan Express to Agra · about 1 hr 40 min</em></div></li><li><b>2</b><div><strong>Agra</strong><span>2 nights</span><em>By road to Ranthambore, via Fatehpur Sikri</em></div></li><li><b>3</b><div><strong>Ranthambore</strong><span>2 nights</span><em>By road to Jaipur</em></div></li><li><b>4</b><div><strong>Jaipur</strong><span>2 nights</span><em>By air to Udaipur</em></div></li><li><b>5</b><div><strong>Udaipur</strong><span>2 nights</span><em>By air to Mumbai</em></div></li><li><b>6</b><div><strong>Mumbai</strong><span>2 nights</span></div></li></ol>
+        <p class="rm-credit">Base map: Incredible India tourist map, © MapsofIndia.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var vp = document.getElementById('rmzViewport');
+  var img = document.getElementById('rmzImg');
+  if (!vp || !img) return;
+  var scale = 1, tx = 0, ty = 0;
+  var MIN = 1, MAX = 5;
+  var hint = document.getElementById('rmzHint');
+
+  function clamp() {
+    var w = vp.clientWidth, h = vp.clientHeight;
+    var minTx = w - w * scale, minTy = h - h * scale;
+    if (scale <= 1) { tx = 0; ty = 0; return; }
+    if (tx > 0) tx = 0; if (tx < minTx) tx = minTx;
+    if (ty > 0) ty = 0; if (ty < minTy) ty = minTy;
+  }
+  function apply() {
+    clamp();
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function zoomAt(cx, cy, factor) {
+    var prev = scale;
+    scale = Math.min(MAX, Math.max(MIN, scale * factor));
+    if (scale === prev) return;
+    tx = cx - (cx - tx) * (scale / prev);
+    ty = cy - (cy - ty) * (scale / prev);
+    apply();
+    if (hint) hint.classList.add('is-hidden');
+  }
+  function rel(e) {
+    var r = vp.getBoundingClientRect();
+    return [ (e.clientX || 0) - r.left, (e.clientY || 0) - r.top ];
+  }
+
+  vp.addEventListener('wheel', function (e) {
+    if (e.deltaY > 0 && scale <= MIN) return;
+    e.preventDefault();
+    var p = rel(e);
+    zoomAt(p[0], p[1], e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+
+  document.getElementById('rmzIn').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1.4); });
+  document.getElementById('rmzOut').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1 / 1.4); });
+  document.getElementById('rmzReset').addEventListener('click', function () { scale = 1; tx = 0; ty = 0; apply(); });
+  vp.addEventListener('dblclick', function (e) { var p = rel(e); if (scale > 1) { scale = 1; tx = 0; ty = 0; apply(); } else { zoomAt(p[0], p[1], 2); } });
+
+  var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+  vp.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || (e.target.closest && e.target.closest('.rmz-controls'))) return;
+    dragging = true; vp.classList.add('is-panning');
+    sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+    vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy); apply();
+  });
+  function endDrag() { dragging = false; vp.classList.remove('is-panning'); }
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  var pts = {}, pinchDist = 0;
+  vp.addEventListener('pointerdown', function (e) { pts[e.pointerId] = e; });
+  vp.addEventListener('pointermove', function (e) {
+    if (!(e.pointerId in pts)) return;
+    pts[e.pointerId] = e;
+    var ks = Object.keys(pts);
+    if (ks.length === 2) {
+      var a = pts[ks[0]], b = pts[ks[1]];
+      var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchDist) {
+        var r = vp.getBoundingClientRect();
+        zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinchDist);
+      }
+      pinchDist = d;
+    }
+  });
+  function clearPt(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinchDist = 0; }
+  vp.addEventListener('pointerup', clearPt);
+  vp.addEventListener('pointercancel', clearPt);
+
+  window.addEventListener('resize', apply);
+})();
+</script>
+
+<!-- DAY-BY-DAY -->
+<section class="itin">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">The Itinerary · 13 Nights</span>
+      <h2 style="margin-top:16px;">A landmark hotel in every city.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">Each stay is an Oberoi, a Taj, or a heritage palace of equivalent standing. A private guide and air-conditioned car at every stop.</p>
+    </div>
+
+    <div class="day-stack">
+      <div class="day-card">
+        <div>
+          <div class="day-num">Days 01 – 03</div>
+          <div class="day-where">Delhi</div>
+          <div class="day-hotel">The Imperial Delhi, on Janpath</div>
+        </div>
+        <div class="day-body">
+          <p>Marigold welcome at Indira Gandhi International. Three nights to take Delhi properly: Old Delhi by cycle-rickshaw through Chandni Chowk, the Mughal monuments of Humayun's Tomb and Jama Masjid, and Lutyens' broad sweep through Rajpath. The Crafts Museum, the Lodi Gardens at dusk, an evening at Khan Market, dinner at Indian Accent.</p>
+          <p class="moment">Tea at the Imperial's 1911 lounge, with Art Deco mirrors, Raj-era prints, and the city held at arm's length.</p>
+        </div>
+        <figure class="day-photo"><img src="images/gt-humayuns-tomb.jpg" alt="Humayun's Tomb, Delhi" loading="lazy" decoding="async"><figcaption>Humayun's Tomb, Delhi</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Days 04 – 05</div>
+          <div class="day-where">Delhi <span class="arrow">→</span> Agra <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);"><span style="white-space:nowrap;">by train,</span> <span style="white-space:nowrap;">1 hr 40 min</span></span></div>
+          <div class="day-hotel">The Oberoi Amarvilas, Taj-facing</div>
+        </div>
+        <div class="day-body">
+          <p>The Gatimaan Express from Hazrat Nizamuddin station at 08:10, in Executive Chair Car, reaching Agra at 09:50.</p>
+          <p>You board with nothing to carry. Your luggage travels ahead in your own car, and car, driver and bags are waiting for you in Agra, so the train is simply a pleasure: a window seat, breakfast at your table, and India going by.</p>
+          <p>Every room at Amarvilas faces the Taj, with sunrise on marble that is six hundred metres away. The west gate at first light, two unhurried hours with the Taj before the crowds, then Agra Fort and Itmad-ud-Daula. Sunset from Mehtab Bagh, across the river.</p>
+          <p class="moment">A second dawn at the Taj from your terrace, chai in hand, the marble already warm.</p>
+        </div>
+        <figure class="day-photo"><img src="images/taj-mahal-agra.jpg" alt="The Taj Mahal, Agra" loading="lazy" decoding="async"><figcaption>The Taj Mahal, Agra</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Days 06 – 07</div>
+          <div class="day-where">Agra <span class="arrow">→</span> Ranthambore <span style="display:block; margin-top:6px; font-size:15px; line-height:1.4; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">via Fatehpur Sikri</span></div>
+          <div class="day-hotel">The Oberoi Vanyavilas, tented luxury</div>
+        </div>
+        <div class="day-body">
+          <p>West through Akbar's abandoned red-sandstone capital at Fatehpur Sikri, then on to the Sawai Madhopur jungles. Two days of dawn and dusk safaris by open jeep through Ranthambore: sambar deer at the lake, langurs in the banyan, and if the rains have been kind, a tigress at the kill.</p>
+          <p class="moment">Returning to camp at dusk for a private dinner under the stars at Vanyavilas, with embroidered tents and a brazier between you and the cold desert sky.</p>
+        </div>
+        <figure class="day-photo"><img src="images/wildlife-tiger.jpg" alt="A Bengal tiger in the forest" loading="lazy" decoding="async"><figcaption>Tiger country</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Days 08 – 09</div>
+          <div class="day-where">Ranthambore <span class="arrow">→</span> Jaipur</div>
+          <div class="day-hotel">The Rambagh Palace, gardens of the Kachhwahas</div>
+        </div>
+        <div class="day-body">
+          <p>The road north-west to the Pink City. Amber Fort by jeep, the City Palace's painted gates, Jantar Mantar's stone instruments, a photo stop at Hawa Mahal, and an evening of block-print and silver in Bapu Bazaar.</p>
+          <p class="moment">High tea at the Rambagh's verandah, peacocks on the lawns, the marble of the Suvarna Mahal behind you.</p>
+        </div>
+        <figure class="day-photo"><img src="images/amber-fort-jaipur.jpg" alt="Amber Fort above Jaipur" loading="lazy" decoding="async"><figcaption>Amber Fort, Jaipur</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Days 10 – 11</div>
+          <div class="day-where">Jaipur <span class="arrow">→</span> Udaipur</div>
+          <div class="day-hotel">The Oberoi Udaivilas, lakefront</div>
+        </div>
+        <div class="day-body">
+          <p>Fly south-west to Mewar. The marble courtyards of the City Palace, Jagdish Temple at dawn, Sahelion ki Bari, and a sunset boat across Lake Pichola, past the Lake Palace, the Jag Mandir and the herons coming in to roost.</p>
+          <p class="moment">Breakfast at Udaivilas in your domed pavilion — the lake on three sides, mist still on the water.</p>
+        </div>
+        <figure class="day-photo"><img src="images/udaipur-lake-night.jpg" alt="Lake Pichola and the City Palace at night, Udaipur" loading="lazy" decoding="async"><figcaption>Lake Pichola, Udaipur</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Days 12 – 13</div>
+          <div class="day-where">Udaipur <span class="arrow">→</span> Mumbai</div>
+          <div class="day-hotel">The Taj Mahal Palace, sea-facing</div>
+        </div>
+        <div class="day-body">
+          <p>A short flight south to the Arabian Sea. The Gateway of India at dusk, the rock-cut Elephanta caves by ferry, the dhobi ghats, the Crawford Market, and the Asiatic Society's reading rooms.</p>
+          <p class="moment">Dinner at the Sea Lounge, watching the Gateway lights come on across the harbour.</p>
+        </div>
+        <figure class="day-photo"><img src="images/mumbai-gateway-taj.jpg" alt="The Taj Mahal Palace and the Gateway of India, Mumbai" loading="lazy" decoding="async"><figcaption>The Gateway of India, Mumbai</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Day 14</div>
+          <div class="day-where">Departure · Mumbai</div>
+          <div class="day-hotel">Day-use room at the Taj until your flight</div>
+        </div>
+        <div class="day-body">
+          <p>A late-day flight home, with day-use of your Heritage Wing room for showers, supper, and a slow goodbye to the harbour.</p>
+        </div>
+        <figure class="day-photo"><img src="images/mumbai-cstm-night.jpg" alt="Chhatrapati Shivaji Terminus lit at night, Mumbai" loading="lazy" decoding="async"><figcaption>Mumbai by night</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- EXTENSION: Jodhpur + Jaisalmer -->
+    <div class="sec-head" style="margin-top:120px;">
+      <span class="eyebrow">Optional Extension</span>
+      <h2 style="margin-top:16px;">The desert add-on — Jodhpur &amp; Jaisalmer.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">Insert four nights between Jaipur and Udaipur: the Blue City of the Rathores, then on to the Golden City rising out of the Thar.</p>
+    </div>
+
+    <div class="day-stack">
+      <div class="day-card">
+        <div>
+          <div class="day-num">Extension · 02 nights</div>
+          <div class="day-where">Jaipur <span class="arrow">→</span> Jodhpur</div>
+          <div class="day-hotel">Umaid Bhawan Palace, the Maharaja's residence</div>
+        </div>
+        <div class="day-body">
+          <p>The road west through the Aravallis to the <em>Blue City</em>: Mehrangarh Fort towering above the indigo-washed havelis, the Jaswant Thada cenotaph in white marble, and the spice-and-bandhani bazaars of Sardar Market.</p>
+          <p class="moment">Two nights at Umaid Bhawan, the world's largest private residence, where one wing is still home to the Maharaja and the other is a hotel of unimaginable scale.</p>
+        </div>
+        <figure class="day-photo"><img src="images/hotels/umaid-bhawan-palace.jpg" alt="Umaid Bhawan Palace, Jodhpur" loading="lazy" decoding="async"><figcaption>Umaid Bhawan Palace, Jodhpur</figcaption></figure>
+      </div>
+
+      <div class="day-card">
+        <div>
+          <div class="day-num">Extension · 02 nights</div>
+          <div class="day-where">Jodhpur <span class="arrow">→</span> Jaisalmer</div>
+          <div class="day-hotel">SUJÁN The Serai, on the desert edge</div>
+        </div>
+        <div class="day-body">
+          <p>Deeper west, into the Thar. Jaisalmer Fort rises like a sandcastle out of the dunes, a living fort, still inhabited, its honey-stone havelis carved like lace. Patwon Ki Haveli, the Jain temples within the walls, and an afternoon ride out to the Sam Sand Dunes for sunset on camelback.</p>
+          <p class="moment">Dinner at SUJÁN's open-air firepit, the Milky Way overhead, a Manganiyar musician singing in the dark.</p>
+        </div>
+        <figure class="day-photo"><img src="images/jaisalmer-fort.jpg" alt="Jaisalmer Fort rising above the town" loading="lazy" decoding="async"><figcaption>Jaisalmer Fort</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+
+<!-- HOTELS GALLERY -->
+<section class="hotels">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:var(--linen-2);">Where You Stay</span>
+      <h2 style="margin-top:16px;">Landmark hotels, end to end.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold" style="background:var(--linen-2);"></div></div>
+    </div>
+
+    <div class="hotel-grid">
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/imperial-delhi-facade.jpg" alt="The Imperial, on Janpath" data-cap="The Imperial, on Janpath" loading="lazy" decoding="async" class="on"><img src="images/hotels/imperial-delhi-room.jpg" alt="A room at The Imperial" data-cap="A room at The Imperial" loading="lazy" decoding="async"><img src="images/hotels/imperial-delhi-dining.jpg" alt="Dining at The Imperial" data-cap="Dining at The Imperial" loading="lazy" decoding="async"><span class="hotel-cap">The Imperial, on Janpath</span></div>
+        <div class="hotel-city">Delhi</div>
+        <h4>The Imperial Delhi</h4>
+        <p>Janpath · 1936. Art Deco and Raj-era prints, the 1911 lounge, palms in the courtyard. The capital's grand dame, around the corner from Connaught Place.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/leela-palace-delhi-facade.jpg" alt="The Leela Palace, New Delhi" data-cap="The Leela Palace, New Delhi" loading="lazy" decoding="async" class="on"><img src="images/hotels/leela-palace-delhi-lobby.jpg" alt="The lobby" data-cap="The lobby" loading="lazy" decoding="async"><img src="images/hotels/leela-palace-delhi-room.jpg" alt="A room at The Leela Palace" data-cap="A room at The Leela Palace" loading="lazy" decoding="async"><img src="images/hotels/leela-palace-delhi-dining.jpg" alt="Dining at The Leela Palace" data-cap="Dining at The Leela Palace" loading="lazy" decoding="async"><span class="hotel-cap">The Leela Palace, New Delhi</span></div>
+        <div class="hotel-city">Delhi · alt.</div>
+        <h4>The Leela Palace, New Delhi</h4>
+        <p>Diplomatic Enclave · a modern palace in the Lutyens' tradition. Hand-painted murals, an indoor pool, the rooftop's views to Rashtrapati Bhavan.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/oberoi-amarvilas-taj-view.jpg" alt="The Taj Mahal, beyond the hotel gardens" data-cap="The Taj Mahal, beyond the hotel gardens" loading="lazy" decoding="async" class="on"><img src="images/hotels/oberoi-amarvilas-pool.jpg" alt="The pool through the colonnade" data-cap="The pool through the colonnade" loading="lazy" decoding="async"><img src="images/hotels/oberoi-amarvilas-room.jpg" alt="A room with the Taj Mahal in the window" data-cap="A room with the Taj Mahal in the window" loading="lazy" decoding="async"><span class="hotel-cap">The Taj Mahal, beyond the hotel gardens</span></div>
+        <div class="hotel-city">Agra</div>
+        <h4>The Oberoi Amarvilas</h4>
+        <p>Six hundred metres from the Taj, every room directly faces the monument. Step pools, fountains and marble pavilions the Mughals would approve of.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/oberoi-vanyavilas-exterior.jpg" alt="The Oberoi Vanyavilas at dusk" data-cap="The Oberoi Vanyavilas at dusk" loading="lazy" decoding="async" class="on"><img src="images/hotels/oberoi-vanyavilas-tent.jpg" alt="A luxury tent" data-cap="A luxury tent" loading="lazy" decoding="async"><img src="images/hotels/oberoi-vanyavilas-veranda.jpg" alt="The tent veranda" data-cap="The tent veranda" loading="lazy" decoding="async"><img src="images/hotels/oberoi-vanyavilas-lobby.jpg" alt="The lobby" data-cap="The lobby" loading="lazy" decoding="async"><img src="images/hotels/oberoi-vanyavilas-dining.jpg" alt="The dining room" data-cap="The dining room" loading="lazy" decoding="async"><span class="hotel-cap">The Oberoi Vanyavilas at dusk</span></div>
+        <div class="hotel-city">Ranthambore</div>
+        <h4>The Oberoi Vanyavilas</h4>
+        <p>Embroidered jungle tents on private decks, a watchtower, an open-air dinner pavilion. The closest luxury camp to the park gate.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/aman-i-khas-tent.jpg" alt="A tent at Aman-i-Khas" data-cap="A tent at Aman-i-Khas" loading="lazy" decoding="async" class="on"><img src="images/hotels/aman-i-khas-deck.jpg" alt="The tent deck" data-cap="The tent deck" loading="lazy" decoding="async"><img src="images/hotels/aman-i-khas-dining.jpg" alt="The dining tent" data-cap="The dining tent" loading="lazy" decoding="async"><span class="hotel-cap">A tent at Aman-i-Khas</span></div>
+        <div class="hotel-city">Ranthambore · alt.</div>
+        <h4>Aman-i-Khas</h4>
+        <p>Ten muslin tents in a wilderness clearing. A camp-fire dinner under fig trees, butler-led safaris, and the deepest hush you can find in India.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/rambagh-palace-jaipur.jpg" alt="The Rambagh Palace, Jaipur" data-cap="The Rambagh Palace, Jaipur" loading="lazy" decoding="async" class="on"><img src="images/hotels/rambagh-palace-room.jpg" alt="A room at The Rambagh Palace" data-cap="A room at The Rambagh Palace" loading="lazy" decoding="async"><img src="images/hotels/rambagh-palace-dining.jpg" alt="Dining at The Rambagh Palace" data-cap="Dining at The Rambagh Palace" loading="lazy" decoding="async"><span class="hotel-cap">The Rambagh Palace, Jaipur</span></div>
+        <div class="hotel-city">Jaipur</div>
+        <h4>The Rambagh Palace</h4>
+        <p>The Kachhwaha princes' garden palace, now a Taj hotel. Forty-seven acres of lawns, peacocks, and the suite where the last Maharani lived.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/oberoi-udaivilas-exterior.jpg" alt="The Oberoi Udaivilas on Lake Pichola" data-cap="The Oberoi Udaivilas on Lake Pichola" loading="lazy" decoding="async" class="on"><img src="images/hotels/oberoi-udaivilas-lobby.jpg" alt="The lobby dome" data-cap="The lobby dome" loading="lazy" decoding="async"><img src="images/hotels/oberoi-udaivilas-room.jpg" alt="A room at The Oberoi Udaivilas" data-cap="A room at The Oberoi Udaivilas" loading="lazy" decoding="async"><img src="images/hotels/oberoi-udaivilas-dining.jpg" alt="Courtyard dining at dusk" data-cap="Courtyard dining at dusk" loading="lazy" decoding="async"><span class="hotel-cap">The Oberoi Udaivilas on Lake Pichola</span></div>
+        <div class="hotel-city">Udaipur</div>
+        <h4>The Oberoi Udaivilas</h4>
+        <p>Domed pavilions on Lake Pichola, three pools, white marble, peacocks. Repeatedly voted the best hotel in the world.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/taj-lake-palace-exterior.jpg" alt="Taj Lake Palace on Lake Pichola" data-cap="Taj Lake Palace on Lake Pichola" loading="lazy" decoding="async" class="on"><img src="images/hotels/taj-lake-palace-room.jpg" alt="A suite at Taj Lake Palace" data-cap="A suite at Taj Lake Palace" loading="lazy" decoding="async"><img src="images/hotels/taj-lake-palace-dining.jpg" alt="Rooftop dining over the lake" data-cap="Rooftop dining over the lake" loading="lazy" decoding="async"><span class="hotel-cap">Taj Lake Palace on Lake Pichola</span></div>
+        <div class="hotel-city">Udaipur · alt.</div>
+        <h4>Taj Lake Palace</h4>
+        <p>An eighteenth-century marble palace that seems to float on Lake Pichola, reached only by boat. Lily ponds, a courtyard of fountains, and the City Palace across the water.</p>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-ph"><img src="images/hotels/taj-mahal-palace-mumbai.jpg" alt="The hotel and the Gateway of India" data-cap="The hotel and the Gateway of India" loading="lazy" decoding="async" class="on"><span class="hotel-cap">The hotel and the Gateway of India</span></div>
+        <div class="hotel-city">Mumbai</div>
+        <h4>The Taj Mahal Palace</h4>
+        <p>The grand dame of Bombay, opened in 1903. Sea-facing rooms in the Heritage Wing, the Gateway of India framed in your window.</p>
+      </div>
+      <div class="hotel-cell" style="border-top: 1px dashed rgba(245,201,154,0.3); padding-top:24px;">
+        <div class="hotel-ph"><img src="images/hotels/umaid-bhawan-palace-exterior.jpg" alt="Umaid Bhawan Palace, Jodhpur" data-cap="Umaid Bhawan Palace, Jodhpur" loading="lazy" decoding="async" class="on"><img src="images/hotels/umaid-bhawan-palace-room.jpg" alt="A suite at Umaid Bhawan Palace" data-cap="A suite at Umaid Bhawan Palace" loading="lazy" decoding="async"><img src="images/hotels/umaid-bhawan-palace-dining.jpg" alt="The dining room" data-cap="The dining room" loading="lazy" decoding="async"><img src="images/hotels/umaid-bhawan-palace-dining-2.jpg" alt="Dining on the terrace" data-cap="Dining on the terrace" loading="lazy" decoding="async"><span class="hotel-cap">Umaid Bhawan Palace, Jodhpur</span></div>
+        <div class="hotel-city">Extension · Jodhpur</div>
+        <h4>Umaid Bhawan Palace</h4>
+        <p>The Maharaja's working residence, with the world's largest private dome. Royal Suites, Indo-Saracenic gardens, and high tea on the marble terrace.</p>
+      </div>
+      <div class="hotel-cell" style="border-top: 1px dashed rgba(245,201,154,0.3); padding-top:24px;">
+        <div class="hotel-ph"><img src="images/hotels/sujan-serai-tent.jpg" alt="The main tent at SUJÁN The Serai" data-cap="The main tent at SUJÁN The Serai" loading="lazy" decoding="async" class="on"><img src="images/hotels/sujan-serai-room.jpg" alt="A tented suite" data-cap="A tented suite" loading="lazy" decoding="async"><span class="hotel-cap">The main tent at SUJÁN The Serai</span></div>
+        <div class="hotel-city">Extension · Jaisalmer</div>
+        <h4>SUJÁN The Serai</h4>
+        <p>Tented suites on the desert edge, Bedouin-grand. Private plunge pools, a pillared central tent, and Manganiyar musicians at the firepit.</p>
+      </div>
+      <div class="hotel-fill">
+        <p>Prefer a different address?</p>
+        <span>Every stay can be changed to suit your taste. Tell us the hotels you love and we will build the journey around them.</span>
+        <a href="contact.html?interest=exotic" class="btn btn-ghost" style="color:var(--linen); border-color:rgba(212,184,150,0.6);">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+
+<script>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.hotel-ph'), function(ph, n){
+    var imgs = ph.querySelectorAll('img'), cap = ph.querySelector('.hotel-cap'), at = 0;
+    if (imgs.length < 2) return;
+    function next(){ imgs[at].classList.remove('on'); at = (at + 1) % imgs.length; imgs[at].classList.add('on'); cap.textContent = imgs[at].getAttribute('data-cap'); }
+    ph.style.cursor = 'pointer'; ph.addEventListener('click', next);
+    if (!still) setTimeout(function(){ setInterval(function(){ if (ph.offsetParent !== null && !ph.matches(':hover')) next(); }, 4500); }, n * 400);
+  });
+})();
+</script>
+<!-- DEPARTURES -->
+<section class="departures">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Departures</span>
+      <h2 style="margin-top:16px;">Whenever you want.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">This is a private journey, so there is no calendar to fit into. Tell us the day you land in Delhi and the itinerary starts there.</p>
+    </div>
+
+    <div class="dep-grid dep-four">
+      <div class="dep-cell"><div class="dep-month">Your date</div><div class="dep-date">Any day you choose</div><div class="dep-note">built around your flights</div></div>
+      <div class="dep-cell"><div class="dep-month">Best season</div><div class="dep-date">October – March</div><div class="dep-note">cool, clear days</div></div>
+      <div class="dep-cell"><div class="dep-month">Worth knowing</div><div class="dep-date">Taj closed Fridays</div><div class="dep-note">we plan your Agra days around it</div></div>
+      <div class="dep-cell"><div class="dep-month">Your party</div><div class="dep-date">Two or more</div><div class="dep-note">couples, families, friends</div></div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+
+<!-- PRICING -->
+<section class="pricing" id="price" style="background:var(--ivory); padding:96px 0;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Price</span>
+      <h2 style="margin-top:16px;">Priced for your party, on your dates.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+    </div>
+    <div class="quote-card">
+      <div class="k">Luxury · Five-Star Throughout</div>
+      <h3>Exotic Luxury, privately</h3>
+      <p class="sub">13 nights · an Oberoi or a Taj in every city</p>
+      <p class="txt">Tell us when you would like to travel and who is coming, and we will send the price for your party, with the hotels and rooms set out city by city.</p>
+      <div class="acts">
+        <a href="contact.html?interest=exotic&amp;brief=Exotic%20Luxury%2C%20as%20a%20private%20journey." class="btn">Request a Quote</a>
+        <a href="travel-shows.html" class="btn btn-ghost">Meet Us at a Travel Show</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
+
+<!-- OTHER PRIVATE JOURNEYS -->
+<style>
+.tp-others { background: #EFE9DB; padding: 96px 0; color: #14213D; }
+.tp-others-in { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.tp-others-head { text-align: center; }
+.tp-others-head span { font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size: 12.5px; letter-spacing: 0.3em; text-transform: uppercase; color: #9E532B; font-weight: 600; }
+.tp-others-head h2 { font-family: 'Libre Baskerville',Baskerville,Georgia,serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; color: #14213D; margin: 16px auto 0; max-width: 28ch; text-wrap: balance; letter-spacing: 0; text-transform: none; }
+.tp-others-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+.tp-other { display: flex; flex-direction: column; background: #F4F0E6; border: 1px solid #E5DCC7; text-decoration: none; color: inherit; text-align: center; transition: box-shadow .3s ease, transform .3s ease; }
+.tp-other:hover { box-shadow: 0 24px 60px -20px rgba(26,31,58,0.28); transform: translateY(-3px); }
+.tp-other img { display: block; width: 100%; height: 200px; object-fit: cover; }
+.tp-other-body { padding: 30px 26px 34px; display: flex; flex-direction: column; flex: 1; }
+.tp-other-meta { font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #7A5A20; font-weight: 600; margin-bottom: 12px; }
+.tp-other h3 { font-family: 'Libre Baskerville',Baskerville,Georgia,serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #14213D; margin: 0 0 12px; letter-spacing: 0; text-transform: none; }
+.tp-other-route { font-family: 'Libre Baskerville',Baskerville,Georgia,serif; font-style: italic; color: #7A5A20; font-size: 15px; line-height: 1.55; margin: 0 0 14px; text-wrap: balance; }
+.tp-other-text { font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; color: #2D3654; font-size: 16px; line-height: 1.6; margin: 0 0 22px; max-width: none; }
+.tp-other-go { margin-top: auto; align-self: center; font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #14213D; border-bottom: 1px solid #9E532B; padding-bottom: 4px; }
+@media (max-width: 1000px) { .tp-others-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .tp-others { padding: 64px 0; } .tp-others-in { padding: 0 22px; } .tp-others-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="tp-others">
+  <div class="tp-others-in">
+    <div class="tp-others-head">
+      <span>More Private Journeys</span>
+      <h2>A few other ways of exploring the Indian subcontinent.</h2>
+    </div>
+    <div class="tp-others-grid">
+      <a href="golden-triangle.html" class="tp-other">
+        <img src="images/taj-mahal-agra.jpg" alt="The Taj Mahal and its reflecting pool, Agra" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">6 nights · The Classic</div>
+          <h3>The Golden Triangle</h3>
+          <p class="tp-other-route">Delhi · Agra · Jaipur</p>
+          <p class="tp-other-text">India's most-loved first journey, arranged for you alone: Old Delhi, the Taj at dawn and the Amber Fort.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-quintessential.html" class="tp-other">
+        <img src="images/varanasi-ghats.jpg" alt="Boats moored below the temples on the ghats of Varanasi" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">21 nights · Boutique Heritage</div>
+          <h3>Quintessential India</h3>
+          <p class="tp-other-route">Delhi · Shimla · Mumbai · Pench · Kanha · Varanasi · Agra · Ranthambore · Jaipur · Udaipur</p>
+          <p class="tp-other-text">A north-India sweep with Himalayan hill stations, two jungle reserves, and the ghats of Varanasi.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-north-kerala.html" class="tp-other">
+        <img src="images/kerala-houseboat-backwaters.jpg" alt="A houseboat on the palm-lined backwaters of Kerala" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">18 nights · North to South</div>
+          <h3>North to Kerala</h3>
+          <p class="tp-other-route">Delhi · Agra · Ranthambore · Jaipur · Udaipur · Mumbai · Cochin · the backwaters</p>
+          <p class="tp-other-text">The palaces and tigers of the north, then south to a private houseboat on the Kerala backwaters.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-three-kingdoms.html" class="tp-other">
+        <img src="images/himalaya-peaks.jpg" alt="Snow-covered Himalayan peaks above a pine forest" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">22 nights · Three Countries</div>
+          <h3>Three Kingdoms</h3>
+          <p class="tp-other-route">India · Nepal · Bhutan: Kathmandu, Pokhara, Paro, Rajasthan, the Taj and Amritsar</p>
+          <p class="tp-other-text">Everest from a mountain flight, Tiger's Nest, four desert citadels, and the Golden Temple.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="wildlife.html" class="tp-other">
+        <img src="images/wildlife-tiger.jpg" alt="A tiger in an Indian national park" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">13 nights · Safari</div>
+          <h3>Wildlife Safaris</h3>
+          <p class="tp-other-route">Tiger reserves, the last Asiatic lions, rhino on the Brahmaputra</p>
+          <p class="tp-other-text">Into the Indian jungle with naturalists, by open jeep at dawn and dusk, with a palace and the Taj on the way home.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="pure-awakening.html" class="tp-other">
+        <img src="images/ananda/Ananda_Palace_Lawns.jpg" alt="The palace lawns at Ananda in the Himalayas" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">5 to 21 nights · Wellness</div>
+          <h3>Pure Awakening</h3>
+          <p class="tp-other-route">Ananda in the Himalayas, above Rishikesh</p>
+          <p class="tp-other-text">A hundred acres of forest, a palace, and a doctor who writes your week: yoga, Ayurveda and stillness.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BEGIN THE CONVERSATION -->
+<section class="bleed" style="background-image: linear-gradient(90deg, rgba(26,31,58,0.85) 0%, rgba(26,31,58,0.4) 100%), url('images/amber-fort-jaipur.jpg'); padding:120px 0; color:var(--linen);">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--linen-2);">Begin the Conversation</span>
+    <h2 style="margin-top:16px; max-width:22ch; color:var(--linen);">Half the joy is the planning.</h2>
+    <p class="lede" style="margin-top:24px; max-width:62ch; color:rgba(251,247,238,0.92);">Send us a note and one of our travel curators will pick up the thread. Expect to learn the small things, such as which week the jacarandas flower in Delhi, why the Mehrangarh walls are blue and where to find the best <em>jalebi</em> in Old Jaipur, and to feel the journey come alive long before you board the plane.</p>
+    <p class="lede" style="margin-top:16px; max-width:62ch; color:rgba(251,247,238,0.85); font-style:italic; font-family:var(--serif);">Hotels are tailored to your taste, the days are paced to your rhythm, and the whole itinerary is yours to shape. By the time the marigold garland goes around your neck at the airport, you'll already know the country a little.</p>
+    <div style="margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;">
+      <a href="contact.html?interest=exotic&amp;brief=Exotic%20Luxury%2C%20as%20a%20private%20journey." class="btn">Start Planning</a>
+      <a href="private.html" class="btn btn-ghost">All Private Journeys</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- related-guides -->
+<section class="related-guides">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Before You Go</span>
+      <h2 style="margin-top:16px;">Reading for this journey.</h2>
+    </div>
+    <div class="highlights">
+      <a class="highlight guide-link" href="best-places-to-visit-in-india.html"><span class="num">India travel guide</span><h4>Best Places to Visit in India</h4><p>A regional guide to where to go, who each place suits, and how to weave them into one journey.</p><span class="btn-text">Read the guide →</span></a>
+      <a class="highlight guide-link" href="best-time-to-visit-rajasthan.html"><span class="num">India travel guide</span><h4>Best Time to Visit Rajasthan</h4><p>Month-by-month weather, the cool October–March season, and when the great fairs and festivals fall.</p><span class="btn-text">Read the guide →</span></a>
+      <a class="highlight guide-link" href="is-india-safe-for-tourists.html"><span class="num">India travel guide</span><h4>Is India Safe for Tourists?</h4><p>An honest, practical answer: precautions, solo and women travellers, food, scams and hosted travel.</p><span class="btn-text">Read the guide →</span></a>
+    </div>
+    <p style="text-align:center; margin-top:36px;"><a href="guides.html" class="btn-text">All India travel guides →</a></p>
+  </div>
+</section>
+<!-- evisa-cta -->
+<section class="evisa-band">
+  <div class="container">
+    <div class="evisa-card">
+      <div class="evisa-main">
+        <span class="eyebrow">Before You Travel</span>
+        <h2 class="evisa-title">Your Indian e-Visa, made simple.</h2>
+        <p class="evisa-lede">A guided, step-by-step tourist e-Visa application: we walk you through every field and document so you arrive ready.</p>
+        <a href="evisa.html" class="btn evisa-cta">Start e-Visa Application →</a>
+      </div>
+      <aside class="evisa-aside">
+        <span class="evisa-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> New for 2026</span>
+        <h3>Air Suvidha health form</h3>
+        <p>Every international arrival must file the free Air Suvidha 2.0 health self-declaration in the 24 hours before you land, separate from your visa. We'll remind you before you fly.</p>
+        <a class="evisa-link" href="https://airsuvidha.civilaviation.gov.in/" target="_blank" rel="noopener">Open the official portal →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><div class="brand" style="margin-bottom:20px;"><div class="brand-mark" style="border-color: var(--sandstone); color: var(--sandstone);"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" /></div><div><div class="brand-name" style="color:var(--cream);">Travel Pals</div><span class="brand-tag" style="color: var(--sandstone);">Curated Journeys</span></div></div><p>Bespoke and small-group journeys through Incredible India. From the marble of Agra to the blue alleys of Jodhpur, we plan each journey with the warmth of a friend and the precision of a connoisseur.</p></div>
+    <div><h4>Journeys</h4><ul><li><a href="tour-feb-2027.html">Spirit of Rajasthan · Feb 2027<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="tour-feb-2027-stitching.html">Stitching Tracks · Feb 2027<span class="nav-dur"><b>17</b> nights <i>◆</i> <b>18</b> days</span></a></li><li><a href="tour-incredible-india-2027.html">Incredible India · 2027–28<span class="nav-dur"><b>13</b> nights <i>◆</i> <b>14</b> days</span></a></li><li><a href="tours.html">All Group Tours</a></li><li><a href="private.html">Private Journeys</a></li><li><a href="wildlife.html">Wildlife Safaris</a></li><li><a href="pure-awakening.html">Pure Awakening · Wellness<span class="nav-dur"><b>05</b> – <b>21</b> nights</span></a></li><li><a href="completed-tours.html">Completed Tours</a></li></ul></div>
+    <div><h4>Discover</h4><ul><li><a href="india.html">About India</a></li><li><a href="about.html">Our Story</a></li><li><a href="guides.html">Travel Guides</a></li><li><a href="evisa.html">Indian e-Visa</a></li><li><a href="booking.html">Booking</a></li><li><a href="travel-shows.html">Meet Us at Travel Shows</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="mailto:tours@travelpals.us">tours@travelpals.us</a></li><li><a href="tel:+15875865189">+1 587 586 5189</a></li><li><a href="https://instagram.com/travelpalsindia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:6px;"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@travelpalsindia</a></li><li><a href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">Reviews on TripAdvisor</a></li><li><a href="https://wa.me/15875865189" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Travel Pals · Atithi Devo Bhava</span><span>Curated with care · North America · India</span><span><a href="privacy.html">Privacy Policy</a></span></div>
+</footer>
+
+</body>
+</html>

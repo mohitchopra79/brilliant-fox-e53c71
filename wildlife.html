@@ -15,6 +15,8 @@
 <meta property="og:url" content="https://travelpals.us/wildlife.html" />
 <meta property="og:image" content="https://travelpals.us/images/wildlife-tiger.jpg" />
 <style>
+h1, h2, h3, h4, .lede, blockquote, figcaption { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
   :root { --bark:#1F1810; --bark2:#2A2117; --deep:#171009; --paper:#E9E0CB; --brass:#B48A3F; --brass-lt:#D9B871; --fern:#36452E; --moss:#8FA07A; --clay:#8C4A2F; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bark); color:var(--paper); font-family:'Space Grotesk',system-ui,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
@@ -211,7 +213,62 @@
     .wl-day { grid-template-columns:1fr; gap:8px; }
     .wl-foot-grid { grid-template-columns:1fr; gap:32px; }
   }
+.route-map { }
+.rm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; max-width: 1180px; margin: 56px auto 0; }
+.rm-map { margin: 0; border: 1px solid var(--brass); box-shadow: 0 0 0 8px #F4EEDD, 0 0 0 9px rgba(184,146,74,0.45), 0 40px 80px -44px rgba(20,33,61,0.5); }
+.rmz-viewport{position:relative;overflow:hidden;background:#FBF8F0;touch-action:none;cursor:grab;}
+      .rmz-viewport.is-panning{cursor:grabbing;}
+      .rmz-img{display:block;width:100%;height:auto;margin:0;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;}
+      .rmz-controls{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3;}
+      .rmz-btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;font-family:Georgia,serif;color:#14213D;background:rgba(251,248,240,0.94);border:1px solid rgba(158,83,43,0.6);border-radius:3px;cursor:pointer;transition:background .15s ease,color .15s ease;box-shadow:0 4px 14px -6px rgba(20,33,61,0.5);}
+      .rmz-btn:hover{background:#9E532B;color:#FBF8F0;border-color:#9E532B;}
+      .rmz-reset{font-size:19px;}
+      .rmz-hint{position:absolute;bottom:14px;right:14px;z-index:3;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#14213D;background:rgba(251,248,240,0.9);padding:7px 11px;border-radius:3px;border:1px solid rgba(158,83,43,0.4);pointer-events:none;transition:opacity .4s ease;}
+      .rmz-hint.is-hidden{opacity:0;}
+.rm-total {  font-size: 11.5px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--clay); font-weight: 600; padding-bottom: 18px; border-bottom: 1px solid var(--brass); }
+.rm-stops { list-style: none; margin: 0; padding: 0; }
+.rm-stops li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid rgba(184,146,74,0.3); }
+.rm-stops li > b { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 3px solid #9E532B; color: var(--bark); display: flex; align-items: center; justify-content: center; font-family: inherit; font-weight: 400; font-size: 17px; }
+.rm-stops strong { display: block; font-family: inherit; font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--bark); }
+.rm-stops span { display: block; margin-top: 3px;  font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--bark2); }
+.rm-stops em { display: block; margin-top: 8px; font-family: inherit; font-size: 15.5px; color: var(--clay); }
+.rm-credit { margin-top: 18px; font-size: 12px; color: var(--bark2); opacity: 0.8; }
+@media (max-width: 900px) { .rm-grid { grid-template-columns: 1fr; gap: 36px; max-width: 620px; } .rm-map { box-shadow: none; } }
 </style>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14213D">
+<script src="analytics.js?v=6" defer></script>
+<script src="enquire.js?v=12" defer></script>
+<!-- ld-extra -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://travelpals.us/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Private Journeys",
+      "item": "https://travelpals.us/private.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Indian Wildlife Safaris",
+      "item": "https://travelpals.us/wildlife.html"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -223,16 +280,14 @@
     </a>
     <button class="wl-nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
     <ul id="nav-links">
-      <li><a href="index.html">Home</a></li>
       <li><a href="tours.html">Group Tours</a></li>
-      <li><a href="private.html">Private</a></li>
-      <li><a href="pure-awakening.html">Pure Awakening</a></li>
+      <li><a href="private.html">Private Journeys</a></li>
       <li><a href="wildlife.html" class="active">Wildlife</a></li>
-      <li><a href="india.html">About India</a></li>
-      <li><a href="guides.html">Travel Tips</a></li>
+      <li><a href="pure-awakening.html">Wellness</a></li>
+      <li><a href="india.html">Discover India</a></li>
       <li><a href="about.html">Our Story</a></li>
+      <li><a href="travel-shows.html">Meet Us</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="evisa.html">e-Visa</a></li>
       <li><a href="booking.html" class="wl-cta">Enquire</a></li>
     </ul>
   </div>
@@ -244,12 +299,12 @@
   <div class="wl-hero-inner">
     <div class="wl-rule top">
       <span class="gold">Travel Pals Field Guide — Volume One</span>
-      <span>106 national parks · 58 tiger reserves · 3 subspecies of great cat</span>
+      <span>106 national parks · 58 tiger reserves · 4 species of big cat</span>
     </div>
     <div style="padding:64px 0;">
       <p class="wl-kicker">The other safari continent</p>
       <h1>Into the Indian jungle</h1>
-      <p class="wl-lede">Three-quarters of the world's wild tigers. The last wild lions outside Africa. Rhino on the Brahmaputra floodplain and snow leopard at four thousand metres — inside one country, with a palace and a Taj Mahal on the way home.</p>
+      <p class="wl-lede">Three-quarters of the world's wild tigers, the last wild lions outside Africa, rhino on the Brahmaputra floodplain and snow leopard at four thousand metres, all inside one country, with a palace and a Taj Mahal on the way home.</p>
       <div class="btn-row">
         <a href="contact.html" class="btn">Plan a wildlife journey</a>
         <a href="#plates" class="btn ghost">The five plates</a>
@@ -269,7 +324,7 @@
         <span class="eyebrow">Plates I – V</span>
         <h2 style="max-width:16ch;">The Indian Big Five</h2>
       </div>
-      <p>Africa's Big Five was a hunter's list. This one is a naturalist's — five apex species, five landscapes, and an honest reading of your chances. Hover to hold a plate still.</p>
+      <p>Africa's Big Five was a hunter's list. This one is a naturalist's: five apex species, five landscapes, and an honest reading of your chances. Hover to hold a plate still.</p>
     </div>
     <div class="wl-marquee"><div class="wl-track" id="wl-plates"></div></div>
   </div>
@@ -291,7 +346,7 @@
     <div>
       <span class="eyebrow">If you have already done Africa</span>
       <h2>The same thrill.<br />A different animal.</h2>
-      <p style="font-size:17.5px; line-height:1.8; margin:30px 0 0; max-width:50ch;">A Serengeti migration and a Kruger game drive are extraordinary, and most of our wildlife travellers have already done both. India is not a substitute — it is a different proposition. You track one animal rather than scan for many, in forest rather than open plain, and you find it in a country whose temples, palaces and food would justify the flight on their own.</p>
+      <p style="font-size:17.5px; line-height:1.8; margin:30px 0 0; max-width:50ch;">A Serengeti migration and a Kruger game drive are extraordinary, and most of our wildlife travellers have already done both. India is a different proposition: you track one animal rather than scan for many, in forest rather than open plain, and you find it in a country whose temples, palaces and food would justify the flight on their own.</p>
       <p style="font-size:16px; line-height:1.8; margin:20px 0 0; max-width:50ch;">No other country puts five apex species within two weeks of travel.</p>
     </div>
     <div class="wl-contrast-list" id="wl-contrasts"></div>
@@ -348,13 +403,123 @@
   <div class="wrap route">
     <div>
       <span class="eyebrow">A sample route</span>
-      <h2>Fourteen nights,<br />three forests,<br />one Taj Mahal.</h2>
+      <h2>Thirteen nights,<br />three forests,<br />one Taj Mahal.</h2>
       <p>A starting point, not a fixed departure. Every wildlife journey we build is private and rearranged around your dates, your species, and how hard you want to work for a sighting.</p>
       <a href="contact.html" class="btn gold">Request the full itinerary</a>
     </div>
     <div id="wl-itinerary"></div>
   </div>
 </section>
+
+<!-- ROUTE MAP -->
+<section class="paper route-map" id="route">
+  <div class="wrap">
+    <span class="eyebrow">The map</span>
+    <h2 style="font-size:clamp(28px,3.6vw,56px); line-height:1.02; margin:24px 0 0; max-width:22ch;">Where the forests are.</h2>
+    <div class="rm-grid">
+      <figure class="rm-map">
+        <div class="rmz-viewport" id="rmzViewport">
+          <img class="rmz-img" id="rmzImg" src="images/wildlife-route-map.jpg" alt="Map of India showing a sample wildlife route from Delhi to Ranthambore, Agra, Bandhavgarh, Kanha and Nagpur" width="1700" height="2169" draggable="false">
+          <div class="rmz-controls">
+            <button type="button" class="rmz-btn" id="rmzIn" aria-label="Zoom in">+</button>
+            <button type="button" class="rmz-btn" id="rmzOut" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="rmz-btn rmz-reset" id="rmzReset" aria-label="Reset zoom">&#8634;</button>
+          </div>
+          <span class="rmz-hint" id="rmzHint">Scroll or pinch to zoom · drag to pan</span>
+        </div>
+      </figure>
+      <div class="rm-side">
+        <div class="rm-total">6 stops · 13 nights · 14 days</div>
+        <ol class="rm-stops"><li><b>1</b><div><strong>Delhi</strong><span>Days 1 – 2</span></div></li><li><b>2</b><div><strong>Ranthambore</strong><span>Days 3 – 5</span></div></li><li><b>3</b><div><strong>Agra</strong><span>Day 6</span></div></li><li><b>4</b><div><strong>Bandhavgarh</strong><span>Days 7 – 10</span></div></li><li><b>5</b><div><strong>Kanha</strong><span>Days 11 – 13</span></div></li><li><b>6</b><div><strong>Nagpur</strong><span>Day 14</span><em>Fly out via Mumbai</em></div></li></ol>
+        <p class="rm-credit">Base map: Incredible India tourist map, © MapsofIndia.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var vp = document.getElementById('rmzViewport');
+  var img = document.getElementById('rmzImg');
+  if (!vp || !img) return;
+  var scale = 1, tx = 0, ty = 0;
+  var MIN = 1, MAX = 5;
+  var hint = document.getElementById('rmzHint');
+
+  function clamp() {
+    var w = vp.clientWidth, h = vp.clientHeight;
+    var minTx = w - w * scale, minTy = h - h * scale;
+    if (scale <= 1) { tx = 0; ty = 0; return; }
+    if (tx > 0) tx = 0; if (tx < minTx) tx = minTx;
+    if (ty > 0) ty = 0; if (ty < minTy) ty = minTy;
+  }
+  function apply() {
+    clamp();
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function zoomAt(cx, cy, factor) {
+    var prev = scale;
+    scale = Math.min(MAX, Math.max(MIN, scale * factor));
+    if (scale === prev) return;
+    tx = cx - (cx - tx) * (scale / prev);
+    ty = cy - (cy - ty) * (scale / prev);
+    apply();
+    if (hint) hint.classList.add('is-hidden');
+  }
+  function rel(e) {
+    var r = vp.getBoundingClientRect();
+    return [ (e.clientX || 0) - r.left, (e.clientY || 0) - r.top ];
+  }
+
+  vp.addEventListener('wheel', function (e) {
+    if (e.deltaY > 0 && scale <= MIN) return;
+    e.preventDefault();
+    var p = rel(e);
+    zoomAt(p[0], p[1], e.deltaY < 0 ? 1.18 : 1 / 1.18);
+  }, { passive: false });
+
+  document.getElementById('rmzIn').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1.4); });
+  document.getElementById('rmzOut').addEventListener('click', function () { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, 1 / 1.4); });
+  document.getElementById('rmzReset').addEventListener('click', function () { scale = 1; tx = 0; ty = 0; apply(); });
+  vp.addEventListener('dblclick', function (e) { var p = rel(e); if (scale > 1) { scale = 1; tx = 0; ty = 0; apply(); } else { zoomAt(p[0], p[1], 2); } });
+
+  var dragging = false, sx = 0, sy = 0, stx = 0, sty = 0;
+  vp.addEventListener('pointerdown', function (e) {
+    if (scale <= 1 || (e.target.closest && e.target.closest('.rmz-controls'))) return;
+    dragging = true; vp.classList.add('is-panning');
+    sx = e.clientX; sy = e.clientY; stx = tx; sty = ty;
+    vp.setPointerCapture(e.pointerId);
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    tx = stx + (e.clientX - sx); ty = sty + (e.clientY - sy); apply();
+  });
+  function endDrag() { dragging = false; vp.classList.remove('is-panning'); }
+  vp.addEventListener('pointerup', endDrag);
+  vp.addEventListener('pointercancel', endDrag);
+
+  var pts = {}, pinchDist = 0;
+  vp.addEventListener('pointerdown', function (e) { pts[e.pointerId] = e; });
+  vp.addEventListener('pointermove', function (e) {
+    if (!(e.pointerId in pts)) return;
+    pts[e.pointerId] = e;
+    var ks = Object.keys(pts);
+    if (ks.length === 2) {
+      var a = pts[ks[0]], b = pts[ks[1]];
+      var d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchDist) {
+        var r = vp.getBoundingClientRect();
+        zoomAt((a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top, d / pinchDist);
+      }
+      pinchDist = d;
+    }
+  });
+  function clearPt(e) { delete pts[e.pointerId]; if (Object.keys(pts).length < 2) pinchDist = 0; }
+  vp.addEventListener('pointerup', clearPt);
+  vp.addEventListener('pointercancel', clearPt);
+
+  window.addEventListener('resize', apply);
+})();
+</script>
 
 <section class="paper">
   <div class="wrap">
@@ -364,12 +529,103 @@
   </div>
 </section>
 
+<!-- OTHER PRIVATE JOURNEYS -->
+<style>
+.tp-others { background: #EFE9DB; padding: 96px 0; color: #14213D; }
+.tp-others-in { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.tp-others-head { text-align: center; }
+.tp-others-head span { font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size: 12.5px; letter-spacing: 0.3em; text-transform: uppercase; color: #9E532B; font-weight: 600; }
+.tp-others-head h2 { font-family: 'Libre Baskerville',Baskerville,Georgia,serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; color: #14213D; margin: 16px auto 0; max-width: 28ch; text-wrap: balance; letter-spacing: 0; text-transform: none; }
+.tp-others-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+.tp-other { display: flex; flex-direction: column; background: #F4F0E6; border: 1px solid #E5DCC7; text-decoration: none; color: inherit; text-align: center; transition: box-shadow .3s ease, transform .3s ease; }
+.tp-other:hover { box-shadow: 0 24px 60px -20px rgba(26,31,58,0.28); transform: translateY(-3px); }
+.tp-other img { display: block; width: 100%; height: 200px; object-fit: cover; }
+.tp-other-body { padding: 30px 26px 34px; display: flex; flex-direction: column; flex: 1; }
+.tp-other-meta { font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #7A5A20; font-weight: 600; margin-bottom: 12px; }
+.tp-other h3 { font-family: 'Libre Baskerville',Baskerville,Georgia,serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #14213D; margin: 0 0 12px; letter-spacing: 0; text-transform: none; }
+.tp-other-route { font-family: 'Libre Baskerville',Baskerville,Georgia,serif; font-style: italic; color: #7A5A20; font-size: 15px; line-height: 1.55; margin: 0 0 14px; text-wrap: balance; }
+.tp-other-text { font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; color: #2D3654; font-size: 16px; line-height: 1.6; margin: 0 0 22px; max-width: none; }
+.tp-other-go { margin-top: auto; align-self: center; font-family: 'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #14213D; border-bottom: 1px solid #9E532B; padding-bottom: 4px; }
+@media (max-width: 1000px) { .tp-others-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .tp-others { padding: 64px 0; } .tp-others-in { padding: 0 22px; } .tp-others-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="tp-others">
+  <div class="tp-others-in">
+    <div class="tp-others-head">
+      <span>More Private Journeys</span>
+      <h2>A few other ways of exploring the Indian subcontinent.</h2>
+    </div>
+    <div class="tp-others-grid">
+      <a href="golden-triangle.html" class="tp-other">
+        <img src="images/taj-mahal-agra.jpg" alt="The Taj Mahal and its reflecting pool, Agra" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">6 nights · The Classic</div>
+          <h3>The Golden Triangle</h3>
+          <p class="tp-other-route">Delhi · Agra · Jaipur</p>
+          <p class="tp-other-text">India's most-loved first journey, arranged for you alone: Old Delhi, the Taj at dawn and the Amber Fort.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-exotic-luxury.html" class="tp-other">
+        <img src="images/udaipur-lake-night.jpg" alt="Udaipur's City Palace lit at night across Lake Pichola" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">13 nights · Five-Star Luxury</div>
+          <h3>Exotic Luxury</h3>
+          <p class="tp-other-route">Delhi · Agra · Ranthambore · Jaipur · Udaipur · Mumbai</p>
+          <p class="tp-other-text">An Oberoi or Taj landmark in every city, tigers at Ranthambore and the lakes of Udaipur.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-quintessential.html" class="tp-other">
+        <img src="images/varanasi-ghats.jpg" alt="Boats moored below the temples on the ghats of Varanasi" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">21 nights · Boutique Heritage</div>
+          <h3>Quintessential India</h3>
+          <p class="tp-other-route">Delhi · Shimla · Mumbai · Pench · Kanha · Varanasi · Agra · Ranthambore · Jaipur · Udaipur</p>
+          <p class="tp-other-text">A north-India sweep with Himalayan hill stations, two jungle reserves, and the ghats of Varanasi.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-north-kerala.html" class="tp-other">
+        <img src="images/kerala-houseboat-backwaters.jpg" alt="A houseboat on the palm-lined backwaters of Kerala" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">18 nights · North to South</div>
+          <h3>North to Kerala</h3>
+          <p class="tp-other-route">Delhi · Agra · Ranthambore · Jaipur · Udaipur · Mumbai · Cochin · the backwaters</p>
+          <p class="tp-other-text">The palaces and tigers of the north, then south to a private houseboat on the Kerala backwaters.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="private-three-kingdoms.html" class="tp-other">
+        <img src="images/himalaya-peaks.jpg" alt="Snow-covered Himalayan peaks above a pine forest" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">22 nights · Three Countries</div>
+          <h3>Three Kingdoms</h3>
+          <p class="tp-other-route">India · Nepal · Bhutan: Kathmandu, Pokhara, Paro, Rajasthan, the Taj and Amritsar</p>
+          <p class="tp-other-text">Everest from a mountain flight, Tiger's Nest, four desert citadels, and the Golden Temple.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+      <a href="pure-awakening.html" class="tp-other">
+        <img src="images/ananda/Ananda_Palace_Lawns.jpg" alt="The palace lawns at Ananda in the Himalayas" loading="lazy" decoding="async">
+        <div class="tp-other-body">
+          <div class="tp-other-meta">5 to 21 nights · Wellness</div>
+          <h3>Pure Awakening</h3>
+          <p class="tp-other-route">Ananda in the Himalayas, above Rishikesh</p>
+          <p class="tp-other-text">A hundred acres of forest, a palace, and a doctor who writes your week: yoga, Ayurveda and stillness.</p>
+          <span class="tp-other-go">Read the itinerary →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="cta">
   <div class="wrap">
     <div>
       <span class="eyebrow">Next step</span>
       <h2>Tell us which animal you came for.</h2>
-      <p>We will tell you honestly which park, which month and how many nights give you the best chance of it — then build the palaces, the food and the Taj Mahal around the forests.</p>
+      <p>We will tell you honestly which park, which month and how many nights give you the best chance of it, then build the palaces, the food and the Taj Mahal around the forests.</p>
       <div class="btn-row" style="margin-top:38px;">
         <a href="contact.html" class="btn">Plan a wildlife journey</a>
         <a href="booking.html" class="btn ghost">Check dates</a>
@@ -411,13 +667,13 @@
       <ul>
         <li><a href="mailto:tours@travelpals.us">tours@travelpals.us</a></li>
         <li><a href="tel:+15875865189">+1 587 586 5189</a></li>
-        <li><a href="https://instagram.com/travelpalsindia">@travelpalsindia</a></li>
+        <li><a href="https://instagram.com/travelpalsindia">@travelpalsindia</a></li><li><a href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">Reviews on TripAdvisor</a></li>
       </ul>
     </div>
   </div>
   <div class="wl-foot-bottom">
     <span>© 2026 Travel Pals · Atithi Devo Bhava</span>
-    <span>Curated with care · North America · India</span>
+    <span>Curated with care · North America · India</span><span><a href="privacy.html">Privacy Policy</a></span>
   </div>
 </footer>
 

@@ -1,0 +1,392 @@
+/* Enquiry drawer for travelpals.us: a "Request itinerary & price" tab that stays with the visitor as they scroll,
+   and a form that slides in when they ask for it. Loaded by the ad landing page (private-india-tours.html) and
+   the private itinerary pages, including the Golden Triangle, Wildlife and Pure Awakening pages.
+
+   Open it from anywhere on a page that loads this file:
+     <a href="#" data-enquire="Quintessential India">Request itinerary and price</a>     (journey pre-selected)
+     window.tpEnquire.open({ journey: 'North to Kerala', brief: 'Notes to send with the enquiry' });
+
+   The form posts to FormSubmit, like contact.html, and lands on thank-you.html. */
+(function () {
+  if (window.tpEnquire) return;
+
+  var TO = 'mohit@travelpals.in', CC = 'amit@travelpals.in';
+  var PAGE = location.pathname.split('/').pop() || 'index.html';
+  /* On an itinerary page the form opens with that journey already chosen. */
+  var PAGE_JOURNEY = {
+    'private-quintessential.html': 'Quintessential India',
+    'private-north-kerala.html': 'North to Kerala',
+    'private-three-kingdoms.html': 'Three Kingdoms (India, Nepal and Bhutan)',
+    'exotic-luxury.html': 'Exotic Luxury',
+    'private-exotic-luxury.html': 'Exotic Luxury',
+    'golden-triangle.html': 'Golden Triangle: Delhi, Agra, Jaipur',
+    'wildlife.html': 'Wildlife and tiger safaris',
+    'pure-awakening.html': 'Wellness at Ananda in the Himalayas'
+  };
+  /* Group tour pages: fixed dates and a published price, so the form asks a question about the tour, with no budget field. */
+  var GROUP = {
+    'tour-feb-2027.html': 'Spirit of Rajasthan, February 2027',
+    'tour-feb-2027-stitching.html': 'Stitching Tracks, February 2027',
+    'tour-incredible-india-2027.html': 'Incredible India, 2027–28'
+  };
+  var IS_GROUP = !!GROUP[PAGE];
+  for (var g in GROUP) PAGE_JOURNEY[g] = GROUP[g];
+  /* Budget bands offered in the form. Exotic Luxury starts at US$6,990 per person, so its pages offer no band below that. */
+  var BUDGETS = ['US$2,000 – 4,000', 'US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
+  var LONG = ['US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
+  var PAGE_BUDGETS = {
+    'exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
+    'private-exotic-luxury.html': ['US$6,500 – 8,000', 'US$8,000 – 10,000', 'US$10,000 and above'],
+    /* Golden Triangle: Deluxe from about US$1,100 in summer, Luxury up to about US$4,700 in season. */
+    'golden-triangle.html': ['US$1,000 – 2,000', 'US$2,000 – 3,500', 'US$3,500 – 5,000', 'US$5,000 and above'],
+    /* Journeys longer than seven days: nothing below US$4,000. */
+    'private-quintessential.html': LONG, 'private-north-kerala.html': LONG, 'private-three-kingdoms.html': LONG, 'wildlife.html': LONG
+  };
+  var JOURNEYS = ['Help me decide', 'Golden Triangle: Delhi, Agra, Jaipur', 'Royal Rajasthan', 'Kerala and the South',
+    'Wildlife and tiger safaris', 'Himalayan North', 'Wellness at Ananda in the Himalayas', 'Quintessential India', 'North to Kerala',
+    'Three Kingdoms (India, Nepal and Bhutan)', 'Exotic Luxury'];
+  /* Names used by the journey planner, matched to the list above. */
+  var ALIAS = { 'Three Kingdoms': 'Three Kingdoms (India, Nepal and Bhutan)', 'The Golden Triangle': 'Golden Triangle: Delhi, Agra, Jaipur',
+    'The Great Indian Safari': 'Wildlife and tiger safaris', 'Pure Awakening': 'Wellness at Ananda in the Himalayas' };
+
+  var CSS =
+    '.tpe-tab{position:fixed;right:0;top:50%;z-index:900;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;' +
+    'background:#B8924A;color:#14213D;border:0;cursor:pointer;padding:22px 13px;font:600 12.5px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;' +
+    'letter-spacing:.2em;text-transform:uppercase;box-shadow:0 14px 36px -12px rgba(10,16,32,.55);transition:background .2s,padding .2s}' +
+    '.tpe-tab:hover,.tpe-tab:focus-visible{background:#D8C28A;padding-left:17px;outline:none}' +
+    '.tpe-open .tpe-tab{display:none}' +
+    '.tpe-back{position:fixed;inset:0;z-index:950;background:rgba(10,16,32,.55);opacity:0;pointer-events:none;transition:opacity .3s}' +
+    '.tpe-open .tpe-back{opacity:1;pointer-events:auto}' +
+    '.tpe-drawer{position:fixed;top:0;right:0;bottom:0;z-index:960;width:min(480px,100vw);background:#FBF8F0;color:#14213D;' +
+    'border-left:3px solid #B8924A;box-shadow:-30px 0 80px -30px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .35s ease;' +
+    'overflow-y:auto;-webkit-overflow-scrolling:touch;padding:34px 34px 40px;visibility:hidden}' +
+    '.tpe-open .tpe-drawer{transform:none;visibility:visible}' +
+    '.tpe-x{position:absolute;top:14px;right:16px;background:none;border:0;font-size:30px;line-height:1;color:#2D3654;cursor:pointer;padding:6px 10px}' +
+    '.tpe-x:hover{color:#9E532B}' +
+    '.tpe-drawer h2{font-size:25px;line-height:1.2;margin:0 34px 6px 0;color:#14213D}' +
+    '.tpe-sub{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;color:#2D3654;font-size:15.5px;margin:0 0 20px}' +
+    '.tpe-for{display:none;margin:0 0 18px;padding:12px 16px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#2D3654}' +
+    '.tpe-for b{color:#14213D;font-weight:600}' +
+    '.tpe-drawer .field{margin-bottom:14px}' +
+    '.tpe-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}' +
+    '.tpe-drawer button.btn{width:100%;cursor:pointer;margin-top:6px;white-space:normal;line-height:1.35}' +
+    '.tpe-fine{font-size:13.5px;color:#2D3654;text-align:center;margin:14px 0 0}' +
+    '@media (max-width:760px){' +
+    '.tpe-tab{top:auto;bottom:0;left:0;right:0;transform:none;writing-mode:horizontal-tb;padding:17px 12px;text-align:center;font-size:13px;box-shadow:0 -10px 30px -12px rgba(10,16,32,.5)}' +
+    '.tpe-tab:hover,.tpe-tab:focus-visible{padding-left:12px}' +
+    'body.tpe-has-tab{padding-bottom:52px}' +
+    '.tpe-drawer{padding:30px 22px 34px;border-left:0;border-top:3px solid #B8924A}' +
+    '}' +
+    '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}' +
+    /* Prompts placed between the sections of a page, each opening the form. */
+    '.tpe-ask{box-sizing:border-box;background:#FBF8F0;border-top:1px solid rgba(184,146,74,.55);border-bottom:1px solid rgba(184,146,74,.55);padding:26px 24px;' +
+    'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 30px;text-align:center}' +
+    '.tpe-ask.tpe-dark{background:#14213D;border-color:rgba(203,176,121,.5)}' +
+    '.tpe-ask p{margin:0;max-width:none;font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:#14213D;text-wrap:balance}' +
+    '.tpe-ask.tpe-dark p{color:#F4F0E6}' +
+    '.tpe-ask button{cursor:pointer;white-space:nowrap;border-radius:999px;padding:12px 26px;border:1px solid #B8924A;background:linear-gradient(180deg,#E9CF8C 0%,#C29A45 100%);color:#14213D;' +
+    'font:600 12.5px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:filter .2s,transform .2s}' +
+    '.tpe-ask button:hover,.tpe-ask button:focus-visible{filter:brightness(1.08);transform:translateY(-1px);outline:none}' +
+    /* A question written for one part of the page, as a link that opens the form with that question already in it. */
+    '.tpe-link{display:inline-block;margin-top:18px;font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.4;color:#8A6418;' +
+    'text-decoration:none;border-bottom:1px solid rgba(184,146,74,.7);padding-bottom:3px;cursor:pointer;transition:color .2s,border-color .2s,letter-spacing .2s}' +
+    '.tpe-link:hover,.tpe-link:focus-visible{color:#9E532B;border-color:#9E532B;outline:none}' +
+    '.tpe-link.tpe-gold{color:#E3C77E;border-color:rgba(227,199,126,.6)}.tpe-link.tpe-gold:hover,.tpe-link.tpe-gold:focus-visible{color:#FFF1C4;border-color:#FFF1C4}' +
+    '.tpe-link-row{text-align:center;margin:34px 0 0}' +
+    '.tpe-cal{position:fixed;inset:0;z-index:980;display:none;align-items:center;justify-content:center;background:rgba(10,16,32,.72);padding:26px}' +
+    '.tpe-cal-open .tpe-cal{display:flex}.tpe-cal-open,.tpe-cal-open body{overflow:hidden}' +
+    '.tpe-cal-box{position:relative;width:min(1120px,100%);height:min(860px,100%);background:#fff;border:1px solid #B8924A;border-radius:6px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}' +
+    '.tpe-cal-box iframe{display:block;width:100%;height:100%;border:0;border-radius:6px}' +
+    '.tpe-cal-x{position:absolute;top:-17px;right:-17px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-size:26px;line-height:1;cursor:pointer;' +
+    'display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
+    '.tpe-cal-x:hover,.tpe-cal-x:focus-visible{background:#B8924A;color:#14213D;outline:none}' +
+    '@media (max-width:760px){.tpe-cal{padding:0}.tpe-cal-box{width:100%;height:100%;border:0;border-radius:0}.tpe-cal-box iframe{border-radius:0}.tpe-cal-x{top:10px;right:10px}}' +
+    '.tpe-ask.tpe-in{grid-column:1/-1;margin:34px 0;padding:20px 22px;background:rgba(184,146,74,.09)}.tpe-ask.tpe-in.tpe-dark{background:rgba(203,176,121,.1)}' +
+    '@media (max-width:760px){.tpe-ask{padding:22px 20px}.tpe-ask p{font-size:17px}}';
+
+  /* For a page that does not load styles.css (its own design), the form brings its field and button styling with it. */
+  var FALLBACK =
+    '.tpe-drawer,.tpe-drawer *{box-sizing:border-box}' +
+    '.tpe-drawer{font-family:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5}' +
+    '.tpe-drawer h2{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-weight:400;letter-spacing:0;text-transform:none}' +
+    '.tpe-drawer p{max-width:none}' +
+    '.tpe-drawer .field label{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#7E3F1F;margin-bottom:8px;font-weight:500}' +
+    '.tpe-drawer .field input,.tpe-drawer .field select,.tpe-drawer .field textarea{width:100%;padding:11px 14px;font:inherit;font-size:16px;color:#14213D;' +
+    'border:1px solid rgba(20,33,61,.2);background:#FFFDF8;border-radius:3px}' +
+    '.tpe-drawer .field input:focus,.tpe-drawer .field select:focus,.tpe-drawer .field textarea:focus{outline:none;border-color:#9E532B}' +
+    '.tpe-drawer button.btn{display:block;padding:16px 24px;background:#14213D;color:#FBF8F0;border:1px solid #14213D;border-radius:999px;' +
+    'font:600 15px/1.35 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.02em;text-transform:none}' +
+    '.tpe-drawer button.btn:hover{background:#9E532B;border-color:#9E532B}';
+
+  /* Every request is filed in the Travel Pals app (Lead Pipeline, stage New, source Website), which also emails the sales desk
+     and sends the traveller an acknowledgement. If the app cannot be reached the form is sent by FormSubmit email instead. */
+  var INTAKE = 'https://app.travelpals.us/api/leads/intake';
+  function fileLead(lead) {
+    return fetch(INTAKE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.lead) throw new Error(j.error || 'not saved'); return j; }); });
+  }
+  /* The app keeps one card for a traveller who writes twice within a month and does not store the second message,
+     so in that case the details are also emailed. */
+  function emailCopy(form) {
+    var o = {}; [].forEach.call(form.elements, function (el) { if (el.name && el.name !== '_honey' && el.name !== '_next' && (el.type !== 'checkbox' || el.checked)) o[el.name] = el.value; });
+    try { fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) }).catch(function () {}); } catch (e) {}
+  }
+
+  var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null, lastAsk = '', meet = '';
+  var TITLE = IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price';
+  var WHEN = IS_GROUP ? ['Departure you prefer', 'Date, or flexible'] : ['When would you travel?', 'e.g. October 2027'];
+  var SEND = IS_GROUP ? 'Send my question →' : 'Request a detailed itinerary with price →';
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  function build() {
+    if (drawer) return;
+    var st = el('style'); st.textContent = CSS + (document.querySelector('link[href*="styles.css"]') ? '' : FALLBACK); document.head.appendChild(st);
+
+    tab = el('button', 'tpe-tab'); tab.type = 'button'; tab.textContent = IS_GROUP ? 'Ask about this tour' : 'Request itinerary & price';
+    tab.addEventListener('click', function () { open({}); });
+
+    back = el('div', 'tpe-back'); back.addEventListener('click', close);
+
+    var opts = JOURNEYS.map(function (j) { return '<option>' + j.replace(/&/g, '&amp;') + '</option>'; }).join('');
+    drawer = el('aside', 'tpe-drawer');
+    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price');
+    drawer.innerHTML =
+      '<button type="button" class="tpe-x" aria-label="Close">×</button>' +
+      '<h2>' + (IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price') + '</h2>' +
+      '<p class="tpe-sub">Tell us a little. We reply personally within one business day.</p>' +
+      '<p class="tpe-for"></p>' +
+      '<form action="https://formsubmit.co/' + TO + '" method="POST">' +
+        '<input type="hidden" name="_subject" value="' + (IS_GROUP ? 'Group tour question from travelpals.us' : 'Private India enquiry from travelpals.us') + '" />' +
+        '<input type="hidden" name="_cc" value="' + CC + '" />' +
+        '<input type="hidden" name="_template" value="table" />' +
+        '<input type="hidden" name="_captcha" value="false" />' +
+        '<input type="hidden" name="_next" value="https://travelpals.us/thank-you.html" />' +
+        '<input type="hidden" name="Source page" value="' + PAGE + '" />' +
+        '<input type="hidden" name="Planner answers" value="" />' +
+        /* Spam trap: hidden from people and from browser autofill; filled in by bots. */
+        '<div style="display:none;" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" /></div>' +
+        '<div class="field"><label for="tpe-name">Your Name</label><input id="tpe-name" type="text" name="Name" placeholder="Full name" autocomplete="name" required /></div>' +
+        '<div class="tpe-two">' +
+          '<div class="field"><label for="tpe-email">Email Address</label><input id="tpe-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" required /></div>' +
+          '<div class="field"><label for="tpe-phone">Phone (optional)</label><input id="tpe-phone" type="tel" name="Phone" placeholder="+1 555 555 5555" autocomplete="tel" /></div>' +
+        '</div>' +
+        '<div class="tpe-two">' +
+          '<div class="field"><label for="tpe-when">' + (IS_GROUP ? 'Departure you prefer' : 'When would you travel?') + '</label><input id="tpe-when" type="text" name="Travel dates" placeholder="' + (IS_GROUP ? 'Date, or flexible' : 'e.g. October 2027') + '" /></div>' +
+          '<div class="field"><label for="tpe-pax">Travellers</label><select id="tpe-pax" name="Travellers"><option>2</option><option>1</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>' +
+        '</div>' +
+        (IS_GROUP ? '' : '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
+          '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>') +
+        '<div class="field"><label for="tpe-journey">' + (IS_GROUP ? 'Tour' : 'Journey') + '</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
+        '<div class="field"><label for="tpe-msg">' + (IS_GROUP ? 'Your question' : 'Anything you would love to see or do?') + '</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="' +
+          (IS_GROUP ? 'Availability, single rooms, flights, extending your stay…' : 'Palaces, tigers, textiles, food, a special occasion…') + '"></textarea></div>' +
+        '<button type="submit" class="btn">' + (IS_GROUP ? 'Send my question →' : 'Request a detailed itinerary with price →') + '</button>' +
+        '<p class="tpe-msg" role="status" style="display:none;margin:12px 0 0;padding:10px 14px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#14213D;"></p>' +
+        '<p class="tpe-fine">No obligation. We never share your details.</p>' +
+      '</form>';
+    form = drawer.querySelector('form');
+    drawer.querySelector('.tpe-x').addEventListener('click', close);
+
+    /* Real typing, clicking or tapping in the form marks the visitor as a person. Scripts that fill fields directly do not fire these. */
+    ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) {
+      drawer.addEventListener(ev, function (e) { if (e.isTrusted) human++; }, true);
+    });
+    /* A blocked send is never silent: the visitor is told, and a second press always goes through. */
+    var tries = 0;
+    function hold(e) {
+      e.preventDefault(); tries++;
+      var m = drawer.querySelector('.tpe-msg');
+      m.textContent = 'One moment. Please press the button once more to send your request.'; m.style.display = 'block';
+    }
+    form.addEventListener('submit', function (e) {
+      var hp = form.elements._honey;
+      if (tries === 0 && Date.now() - shownAt < 3000) { hold(e); return; }
+      /* Browser autofill sometimes fills the hidden trap for a real visitor. If a person has been using the form, empty it and send. */
+      if (hp.value) { if (human < 2 && tries === 0) { hold(e); return; } if (human < 2) { e.preventDefault(); return; } hp.value = ''; }
+      var btn = form.querySelector('button.btn');
+      if (!window.fetch) { btn.textContent = 'Sending your request…'; return; }
+      e.preventDefault(); btn.disabled = true; btn.textContent = 'Sending your request…';
+      var v = function (n) { var el = form.elements[n]; return el ? String(el.value || '').replace(/\s+/g, ' ').trim() : ''; };
+      var money = (v('Budget per person').match(/[\d,]+/g) || []).map(function (x) { return Number(x.replace(/,/g, '')); });
+      var notes = [['Meeting requested at', meet], ['Preferred day and time', meet ? v('Travel dates') : ''], ['Message', v('Message')], ['Budget per person', v('Budget per person')], ['Travellers', v('Travellers')], ['Planner answers', v('Planner answers')]]
+        .filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ': ' + l[1]; }).join('\n');
+      fileLead({
+        name: v('Name'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: meet ? ('Show meeting · ' + meet).slice(0, 118) : (IS_GROUP ? 'Tour question · ' : 'Itinerary request · ') + PAGE,
+        destinations: v('Journey of interest'), approx_dates: meet ? '' : v('Travel dates'), party_size: parseInt(v('Travellers'), 10) || '',
+        budget_min: money[0] || '', budget_max: money[1] || '', trip_type: meet ? 'Show meeting' : IS_GROUP ? 'Group tour' : 'Private journey', notes: notes
+      }).then(function (j) {
+        if (j.repeat) emailCopy(form);
+        form.style.display = 'none'; drawer.querySelector('.tpe-for').style.display = 'none';
+        drawer.querySelector('h2').textContent = 'Thank you';
+        drawer.querySelector('.tpe-sub').textContent = 'Your request has reached us. We will reply personally within one business day, and a confirmation is on its way to your inbox.';
+      }).catch(function () { form.submit(); });
+    });
+
+    document.body.appendChild(back); document.body.appendChild(drawer); document.body.appendChild(tab);
+    document.body.classList.add('tpe-has-tab');
+  }
+
+  function setJourney(name) {
+    var sel = form.elements['Journey of interest'], want = ALIAS[name] || name, i;
+    if (!want) return;
+    for (i = 0; i < sel.options.length; i++) if (sel.options[i].text === want) { sel.selectedIndex = i; return; }
+    var o = document.createElement('option'); o.text = want; sel.add(o); sel.selectedIndex = sel.options.length - 1;
+  }
+
+  function open(o) {
+    build(); o = o || {};
+    var journey = o.journey || PAGE_JOURNEY[PAGE] || '';
+    if (journey) setJourney(journey);
+    form.elements['Planner answers'].value = o.brief || '';
+    /* A link written for one part of the page starts the message for the visitor, unless they have already typed their own. */
+    var box = form.elements.Message;
+    if (o.ask !== undefined && (!box.value || box.value === lastAsk)) { box.value = o.ask; lastAsk = o.ask; }
+    /* A meeting at a travel show: the same form, asking for a day and time instead of a budget. */
+    meet = o.meet || '';
+    drawer.querySelector('h2').textContent = meet ? 'Book fifteen minutes at the show' : TITLE;
+    drawer.querySelector('.tpe-sub').textContent = meet ? 'Tell us the day and time that suit you. We confirm your slot by email.' : 'Tell us a little. We reply personally within one business day.';
+    drawer.querySelector('label[for="tpe-when"]').textContent = meet ? 'Day and time you prefer' : WHEN[0];
+    form.elements['Travel dates'].placeholder = meet ? 'e.g. Saturday, 2pm' : WHEN[1];
+    var bf = document.getElementById('tpe-budget'); if (bf) bf.closest('.field').style.display = meet ? 'none' : '';
+    drawer.querySelector('label[for="tpe-journey"]').textContent = meet ? 'Journey you are curious about' : (IS_GROUP ? 'Tour' : 'Journey');
+    form.querySelector('button.btn').textContent = meet ? 'Request my fifteen minutes →' : SEND;
+    var note = drawer.querySelector('.tpe-for');
+    if (meet) { note.innerHTML = 'Meeting at: <b></b>'; note.querySelector('b').textContent = meet; note.style.display = 'block'; journey = ''; }
+    if (journey && journey !== 'Help me decide') { note.innerHTML = IS_GROUP ? 'You are asking about: <b></b>.' : 'Your starting point: <b></b>. We will tailor it to you.'; note.querySelector('b').textContent = ALIAS[journey] || journey; note.style.display = 'block'; }
+    else note.style.display = 'none';
+    lastFocus = document.activeElement;
+    document.documentElement.classList.add('tpe-open');
+    setTimeout(function () { try { document.getElementById('tpe-name').focus({ preventScroll: true }); } catch (e) {} }, 360);
+  }
+  function close() {
+    document.documentElement.classList.remove('tpe-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  window.tpEnquire = { open: open, close: close };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-enquire]');
+    if (!t) return;
+    e.preventDefault();
+    var ask = t.getAttribute('data-ask');
+    open({ journey: t.getAttribute('data-enquire') || '', ask: ask === null ? undefined : ask });
+  });
+  /* Calendly's booking calendar in a large window of our own, with a close button at the top right. */
+  var cal = null;
+  function calendar(url, title) {
+    build();
+    if (!cal) {
+      cal = el('div', 'tpe-cal', '<div class="tpe-cal-box" role="dialog" aria-modal="true"><button type="button" class="tpe-cal-x" aria-label="Close">×</button><iframe title="Book a meeting" allow="payment"></iframe></div>');
+      cal.addEventListener('click', function (e) { if (e.target === cal || e.target.closest('.tpe-cal-x')) closeCalendar(); });
+      document.body.appendChild(cal);
+    }
+    var f = cal.querySelector('iframe');
+    f.title = 'Book a meeting' + (title ? ': ' + title : '');
+    f.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'embed_domain=' + encodeURIComponent(location.hostname || 'travelpals.us') + '&embed_type=Inline';
+    lastFocus = document.activeElement;
+    document.documentElement.classList.add('tpe-cal-open');
+    setTimeout(function () { try { cal.querySelector('.tpe-cal-x').focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+  function closeCalendar() {
+    if (!cal) return;
+    document.documentElement.classList.remove('tpe-cal-open'); cal.querySelector('iframe').src = 'about:blank';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* "Book fifteen minutes" beside a travel show. With a Calendly link on the button (data-calendly) the visitor picks a slot in
+     Calendly's own calendar; until a link is added, the button opens the form and the slot is confirmed by email. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-meet]');
+    if (!t) return;
+    e.preventDefault();
+    var url = t.getAttribute('data-calendly');
+    if (!url) { open({ meet: t.getAttribute('data-meet'), ask: 'I would like fifteen minutes with you at this show.' }); return; }
+    calendar(url, t.getAttribute('data-meet'));
+  });
+  /* Any "request a quote", "talk to us" or "start planning" button on the page opens the form here, with the note its link carried.
+     The Contact links in the menu and the footer still go to the contact page. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('a[href^="contact.html"]');
+    if (!t || e.defaultPrevented || t.closest('nav, header, footer, .site-nav, .site-footer, [data-enquire]')) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    var brief = ''; try { brief = new URL(t.href).searchParams.get('brief') || ''; } catch (err) {}
+    open({ brief: brief });
+  });
+
+  /* A question and a button between the sections of the page, roughly one for every screen and a half of reading,
+     so a visitor who wants to ask something never has to hunt for the way to do it. */
+  var ASKS = [
+    ['Wondering what this would cost for your dates?', 'Ask for the price'],
+    ['Would you like this journey shaped around you?', 'Request your itinerary'],
+    ['A question about the hotels, the pace or the season?', 'Ask us anything'],
+    ['Travelling for an anniversary, a birthday, a honeymoon?', 'Tell us the occasion'],
+    ['Like what you see so far?', 'Request itinerary & price'],
+    ['Not quite right? We will redraw it around you.', 'Tell us what to change'],
+    ['Ready to see it on paper, day by day, with a price?', 'Send me the itinerary']
+  ];
+  if (IS_GROUP) ASKS = [
+    ['Is there still a place on the date you want?', 'Check availability'],
+    ['Travelling on your own? Ask about single rooms and sharing.', 'Ask about rooms'],
+    ['A question about the hotels, the pace or the weather?', 'Ask us anything'],
+    ['Thinking of a few more days before or after the tour?', 'Ask about extensions'],
+    ['Not sure about flights, visas or what to pack?', 'Ask the people who run it'],
+    ['Would you prefer this route privately, on your own dates?', 'Ask for a private version'],
+    ['Something we have not answered yet?', 'Send us your question']
+  ];
+  function isDark(node) {
+    for (; node && node.nodeType === 1; node = node.parentNode) {
+      var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(node).backgroundColor);
+      if (m && (m[4] === undefined || Number(m[4]) > 0.5)) return (Number(m[1]) * 299 + Number(m[2]) * 587 + Number(m[3]) * 114) / 1000 < 110;
+    }
+    return false;
+  }
+  function prompts() {
+    if (PAGE === 'private-india-tours.html' || PAGE === 'travel-shows.html' || document.querySelector('.tpe-ask')) return;
+    var INVITE = 'a[href^="contact.html"], [data-enquire]';
+    var secs = [].filter.call(document.querySelectorAll('section'), function (x) { return !x.parentNode.closest('section') && x.offsetHeight > 0; });
+    var gap = Math.max(1100, Math.min(1700, window.innerHeight * 1.5)), since = 0, n = 0;
+    secs.forEach(function (sec, i) {
+      since += sec.offsetHeight;
+      /* A section that already invites an enquiry counts as a prompt. */
+      if (sec.querySelector(INVITE)) { since = 0; return; }
+      var next = secs[i + 1];
+      if (i === 0 || !next || since < gap || next.parentNode !== sec.parentNode || next.querySelector(INVITE)) return;
+      /* Cream between two cream sections would vanish, so those alternate with navy; beside a dark section the cream band stands out. */
+      var a = ASKS[n % ASKS.length], bar = el('div', 'tpe-ask' + (!isDark(sec) && !isDark(next) && n % 2 === 0 ? ' tpe-dark' : ''));
+      bar.appendChild(el('p', '', a[0]));
+      var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({}); }); bar.appendChild(b);
+      sec.parentNode.insertBefore(bar, next); since = 0; n++;
+    });
+    /* A long section, such as the day-by-day itinerary, gets its prompts between its own entries. */
+    secs.forEach(function (sec) {
+      if (sec.offsetHeight < gap * 1.7) return;
+      var best = null, most = 0;
+      [].forEach.call(sec.querySelectorAll('*'), function (c) {
+        if (c.children.length < 4 || c.children.length <= most || c.offsetHeight < sec.offsetHeight * 0.5 || c.closest('.tpe-ask')) return;
+        var d = getComputedStyle(c).display;
+        if (d === 'block' || d === 'flow-root' || d === 'grid') { best = c; most = c.children.length; }   /* the list with the most entries */
+      });
+      if (!best) return;
+      var kids = [].filter.call(best.children, function (k) { return k.offsetHeight > 0; });
+      if (kids.length < 4) return;
+      var tops = kids.map(function (k) { return k.offsetTop; }), end = tops[tops.length - 1] + kids[kids.length - 1].offsetHeight, mark = tops[0], dark = isDark(best);
+      kids.forEach(function (k, i) {
+        if (k.querySelector(INVITE) || k.matches(INVITE)) { mark = tops[i] + k.offsetHeight; return; }
+        /* Only where one row ends and the next begins, so a grid of tiles is never split mid-row. */
+        if (i + 1 >= kids.length || tops[i + 1] < tops[i] + k.offsetHeight - 2) return;
+        if (tops[i + 1] - mark < gap || end - tops[i + 1] < gap * 0.5) return;
+        var a = ASKS[n % ASKS.length], bar = el('div', 'tpe-ask tpe-in' + (dark ? ' tpe-dark' : ''));
+        bar.appendChild(el('p', '', a[0]));
+        var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({}); }); bar.appendChild(b);
+        best.insertBefore(bar, kids[i + 1]); mark = tops[i + 1]; n++;
+      });
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(prompts, 0); else window.addEventListener('load', function () { setTimeout(prompts, 0); });
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); closeCalendar(); } });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
