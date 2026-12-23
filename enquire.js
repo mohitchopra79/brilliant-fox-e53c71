@@ -358,7 +358,7 @@
     return false;
   }
   function prompts() {
-    if (PAGE === 'private-india-tours.html' || PAGE === 'travel-shows.html' || document.querySelector('.tpe-ask')) return;
+    if (['private-india-tours.html', 'travel-shows.html', 'index.html', 'private.html'].indexOf(PAGE) >= 0 || document.querySelector('.tpe-ask')) return;
     var INVITE = 'a[href^="contact.html"], [data-enquire]';
     var secs = [].filter.call(document.querySelectorAll('section'), function (x) { return !x.parentNode.closest('section') && x.offsetHeight > 0; });
     var gap = Math.max(1100, Math.min(1700, window.innerHeight * 1.5)), since = 0, n = 0;
