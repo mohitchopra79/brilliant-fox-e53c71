@@ -104,6 +104,33 @@
     '.tpe-cal-x{position:absolute;top:-17px;right:-17px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-size:26px;line-height:1;cursor:pointer;' +
     'display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
     '.tpe-cal-x:hover,.tpe-cal-x:focus-visible{background:#B8924A;color:#14213D;outline:none}' +
+    '.tpe-pick{display:none;position:absolute;inset:0;overflow-y:auto;border-radius:6px;background:radial-gradient(120% 80% at 50% 0%,#22335C 0%,#14213D 55%,#0E1830 100%);color:#F4F0E6;padding:54px 56px 60px;-webkit-overflow-scrolling:touch}' +
+    '.tpe-cal.is-pick .tpe-pick{display:block}.tpe-cal.is-pick iframe{visibility:hidden}' +
+    '.tpe-pick-head{text-align:center;max-width:720px;margin:0 auto 38px}' +
+    '.tpe-pick-k{font-family:var(--caps,inherit);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#D8C28A}' +
+    '.tpe-pick-head h2{font-family:var(--display,Georgia,serif);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.12;color:#F4F0E6;margin:14px 0 0}' +
+    '.tpe-pick-head h2 em{font-family:var(--serif,Georgia,serif);font-style:italic;background:linear-gradient(180deg,#FFF8D6 0%,#E3B94C 45%,#B98A2E 62%,#F1D37A 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#E3B94C}' +
+    '.tpe-pick-rule{width:64px;height:1px;margin:20px auto 18px;background:linear-gradient(90deg,transparent,#D8C28A,transparent)}' +
+    '.tpe-pick-head p{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17.5px;line-height:1.6;color:rgba(244,240,230,.82);margin:0 auto;max-width:54ch}' +
+    '.tpe-pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1240px;margin:0 auto}' +
+    '.tpe-pick-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;width:100%;text-align:left;padding:22px 24px;background:rgba(244,240,230,.035);border:1px solid rgba(216,194,138,.34);border-radius:3px;color:inherit;cursor:pointer;font:inherit;transition:background .25s,border-color .25s,transform .25s}' +
+    '.tpe-pick-card:hover,.tpe-pick-card:focus-visible{background:rgba(216,194,138,.11);border-color:#E3B94C;transform:translateY(-2px);outline:none}' +
+    '.tpe-pick-no{font-family:var(--display,Georgia,serif);font-size:15px;color:#D8C28A;letter-spacing:.06em}' +
+    '.tpe-pick-city{display:block;font-family:var(--display,Georgia,serif);font-size:25px;line-height:1.15;color:#F4F0E6}' +
+    '.tpe-pick-when{display:block;margin-top:7px;font-family:var(--caps,inherit);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#E3C77E;font-weight:600}' +
+    '.tpe-pick-venue{display:block;margin-top:5px;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:15.5px;color:rgba(244,240,230,.72)}' +
+    '.tpe-pick-go{display:block;margin-top:11px;font-family:var(--caps,inherit);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#D8C28A}' +
+    '.tpe-pick-card:hover .tpe-pick-go,.tpe-pick-card:focus-visible .tpe-pick-go{color:#FFF1BE}' +
+    '.tpe-pick-booth{position:relative;min-width:104px;text-align:center;padding:11px 14px 13px;border:1px solid #D8C28A}' +
+    '.tpe-pick-booth::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(216,194,138,.4)}' +
+    '.tpe-pick-booth span{display:block;font-family:var(--caps,inherit);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#D8C28A}' +
+    '.tpe-pick-booth b{display:block;margin-top:3px;font-family:var(--display,Georgia,serif);font-weight:400;font-size:27px;line-height:1;color:#F4F0E6}' +
+    '.tpe-pick-foot{text-align:center;margin:30px auto 0;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:15.5px;color:rgba(244,240,230,.7)}' +
+    '.tpe-cal-back{display:none;position:absolute;top:-17px;left:22px;z-index:2;height:36px;padding:0 18px;border-radius:18px;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-family:var(--caps,inherit);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
+    '.tpe-cal-back:hover,.tpe-cal-back:focus-visible{background:#B8924A;color:#14213D;outline:none}' +
+    '.tpe-cal.has-back .tpe-cal-back{display:block}' +
+    '@media (max-width:900px){.tpe-pick-grid{grid-template-columns:1fr}.tpe-pick{padding:46px 26px 44px}}' +
+    '@media (max-width:760px){.tpe-pick{border-radius:0;padding:64px 16px 36px}.tpe-cal-back{top:12px;left:12px}.tpe-pick-card{gap:14px;padding:18px 16px}.tpe-pick-city{font-size:21px}.tpe-pick-booth{min-width:82px;padding:9px 8px 11px}.tpe-pick-booth b{font-size:22px}.tpe-pick-no{display:none}.tpe-pick-card{grid-template-columns:minmax(0,1fr) auto}}' +
     '@media (max-width:760px){.tpe-cal{padding:0}.tpe-cal-box{width:100%;height:100%;border:0;border-radius:0}.tpe-cal-box iframe{border-radius:0}.tpe-cal-x{top:10px;right:10px}}' +
     '.tpe-ask.tpe-in{grid-column:1/-1;margin:34px 0;padding:20px 22px;background:rgba(184,146,74,.09)}.tpe-ask.tpe-in.tpe-dark{background:rgba(203,176,121,.1)}' +
     '@media (max-width:760px){.tpe-ask{padding:22px 20px}.tpe-ask p{font-size:17px}}';
@@ -284,16 +311,44 @@
   function calendar(url, title) {
     build();
     if (!cal) {
-      cal = el('div', 'tpe-cal', '<div class="tpe-cal-box" role="dialog" aria-modal="true"><button type="button" class="tpe-cal-x" aria-label="Close">×</button><iframe title="Book a meeting" allow="payment"></iframe></div>');
-      cal.addEventListener('click', function (e) { if (e.target === cal || e.target.closest('.tpe-cal-x')) closeCalendar(); });
+      cal = el('div', 'tpe-cal', '<div class="tpe-cal-box" role="dialog" aria-modal="true"><button type="button" class="tpe-cal-x" aria-label="Close">×</button><button type="button" class="tpe-cal-back">← All shows</button><iframe title="Book a meeting" allow="payment"></iframe><div class="tpe-pick"></div></div>');
+      cal.addEventListener('click', function (e) {
+        if (e.target === cal || e.target.closest('.tpe-cal-x')) return closeCalendar();
+        if (e.target.closest('.tpe-cal-back')) return picker();
+        var c = e.target.closest('.tpe-pick-card');
+        if (c) { calendar(c.getAttribute('data-url'), c.getAttribute('data-title')); cal.classList.add('has-back'); }
+      });
       document.body.appendChild(cal);
     }
+    cal.classList.remove('is-pick', 'has-back');
     var f = cal.querySelector('iframe');
     f.title = 'Book a meeting' + (title ? ': ' + title : '');
     f.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'embed_domain=' + encodeURIComponent(location.hostname || 'travelpals.us') + '&embed_type=Inline';
     lastFocus = document.activeElement;
     document.documentElement.classList.add('tpe-cal-open');
     setTimeout(function () { try { cal.querySelector('.tpe-cal-x').focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+  /* "Fix a time": our own list of the shows on this page, read from the calendar rows, so a show added there appears here.
+     Choosing one opens that show's Calendly in the same window, with a way back to the list. */
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function picker() {
+    var rows = [].slice.call(document.querySelectorAll('.shows .show')).map(function (li) {
+      var a = li.querySelector('[data-calendly]'), q = function (s) { var n = li.querySelector(s); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+      return a && { url: a.getAttribute('data-calendly'), title: a.getAttribute('data-meet') || '', no: q('.show-no'), city: q('.show-where h3'), when: q('.show-when .d'), year: (q('.show-when .y').match(/\d{4}/) || [''])[0], venue: q('.show-where p'), booth: q('.show-booth .n') };
+    }).filter(Boolean);
+    if (!rows.length) return false;
+    calendar('about:blank', '');
+    cal.querySelector('iframe').src = 'about:blank';
+    cal.querySelector('.tpe-pick').innerHTML =
+      '<div class="tpe-pick-head"><div class="tpe-pick-k">Fix a Time · Fifteen Minutes, One to One</div><h2>Choose your show, <em>then your time.</em></h2><div class="tpe-pick-rule"></div>' +
+      '<p>Pick the city nearest you and reserve fifteen minutes with Mohit at the Travel Pals booth. No charge, and no obligation.</p></div>' +
+      '<div class="tpe-pick-grid">' + rows.map(function (r) {
+        return '<button type="button" class="tpe-pick-card" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '"><span class="tpe-pick-no">' + esc(r.no) + '</span>' +
+          '<span><span class="tpe-pick-city">' + esc(r.city) + '</span><span class="tpe-pick-when">' + esc(r.when) + (r.year ? ' · ' + esc(r.year) : '') + '</span><span class="tpe-pick-venue">' + esc(r.venue) + '</span><span class="tpe-pick-go">Choose a time →</span></span>' +
+          (r.booth ? '<span class="tpe-pick-booth"><span>Booth</span><b>' + esc(r.booth) + '</b></span>' : '') + '</button>';
+      }).join('') + '</div><p class="tpe-pick-foot">Atithi Devo Bhava: the guest is God.</p>';
+    cal.classList.add('is-pick'); cal.querySelector('.tpe-pick').scrollTop = 0;
+    return true;
   }
   function closeCalendar() {
     if (!cal) return;
@@ -307,6 +362,7 @@
     var t = e.target.closest && e.target.closest('[data-meet]');
     if (!t) return;
     e.preventDefault();
+    if (t.hasAttribute('data-meet-list') && picker()) return;
     var url = t.getAttribute('data-calendly');
     if (!url) { open({ meet: t.getAttribute('data-meet'), ask: 'I would like fifteen minutes with you at this show.' }); return; }
     calendar(url, t.getAttribute('data-meet'));
