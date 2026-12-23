@@ -138,7 +138,12 @@
   }
 
   /* Does a journey survive the answers given so far? Each answer can only narrow the field. */
+  /* Pure Awakening is a wellness retreat, not a tour: it is offered only when wellness is the one interest ticked. */
+  function allowed(j, a) {
+    return j.id !== 'ananda' || !a.interest || (a.interests.length === 1 && a.interests[0] === 'wellness');
+  }
   function fits(j, a) {
+    if (!allowed(j, a)) return false;
     if (a.mode && j.modes.indexOf(a.mode) < 0) return false;
     if (a.days && (DAYS[a.days].mid < j.range[0] || DAYS[a.days].mid > j.range[1])) return false;
     if (a.interest && fitOf(j, a) < 2) return false;
@@ -189,6 +194,16 @@
   function list(items) { return '<ul>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>'; }
 
   var form = root.querySelector('form'), out = root.querySelector('.atelier-result'), hint = root.querySelector('.atelier-hint');
+  /* "Begin with this journey" opens the request itinerary and price form in place, with the suggested journey chosen and the
+     planner's answers attached. Without the form script on the page, the link still goes to the contact page. */
+  out.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('a.atelier-btn');
+    if (!btn || !window.tpEnquire || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    var brief = ''; try { brief = new URL(btn.getAttribute('href'), location.href).searchParams.get('brief') || ''; } catch (err) {}
+    var h = out.querySelector('.atelier-card h3');
+    window.tpEnquire.open({ journey: h ? h.textContent : '', brief: brief });
+  });
   var fields = ['days', 'interest', 'pace', 'tier'];
   if (form.elements.mode) fields.unshift('mode');
   var fixedMode = root.getAttribute('data-mode');   /* private.html: private journeys only */
@@ -216,7 +231,7 @@
   /* Pick the suggestion: the best of what survives; if nothing survives, the closest. */
   function choose(a) {
     var mode = a.mode;
-    var ranked = POOL.map(function (j) { return { j: j, s: score(j, a) }; }).sort(function (x, y) { return y.s - x.s; });
+    var ranked = POOL.filter(function (j) { return allowed(j, a); }).map(function (j) { return { j: j, s: score(j, a) }; }).sort(function (x, y) { return y.s - x.s; });
     var left = ranked.filter(function (r) { return fits(r.j, a); });
     var mine = mode ? ranked.filter(function (r) { return runs(r.j, mode); }) : ranked;
     var top, crossed = false;

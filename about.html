@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>About Travel Pals — 30 Years of Bespoke India Tours</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 <style>
   /* Indian-traditional portrait frame for founder bios */
   .portrait-frame {
@@ -58,6 +58,73 @@
   @media (max-width: 800px) {
     .portrait-frame { max-width: 320px; }
     .split.has-portrait { gap: 56px; }
+  }
+  /* ----- Our Story page ----- */
+  .ab-hero h1 { max-width: none; text-wrap: balance; }
+  .ab-hero h1 em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--sandstone); }
+  .ab-intro { padding: 96px 0 88px; text-align: center; }
+  .ab-intro .eyebrow { display: block; margin-bottom: 22px; }
+  .ab-intro .ab-lead { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.5vw, 33px); line-height: 1.42; color: var(--ink); max-width: 30ch; margin: 0 auto; text-wrap: balance; }
+  .ab-intro .hr-gold { margin: 34px auto; }
+  .ab-intro .ab-body { max-width: 62ch; margin: 0 auto; text-align: left; }
+  .ab-intro .ab-body p { color: var(--ink-soft); font-size: 18px; line-height: 1.8; margin: 0 0 20px; max-width: none; }
+  .ab-intro .ab-body p:first-child::first-letter { float: left; font-family: var(--display); font-size: 66px; line-height: 0.82; padding: 8px 12px 0 0; color: var(--gold-deep); }
+  .ab-intro .ab-body p:last-child { margin-bottom: 0; }
+
+  /* Three rules */
+  .ab-rules { background: var(--ink); color: var(--linen); padding: 88px 0; }
+  .ab-rules .sec-head { text-align: center; margin-bottom: 52px; }
+  .ab-rules .sec-head .eyebrow { color: var(--gold-soft); }
+  .ab-rules .sec-head h2 { color: var(--linen); margin-top: 16px; }
+  .ab-rules .sec-head h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold-soft); }
+  .ab-rules-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(216,194,138,0.32); }
+  .ab-rule { padding: 44px 36px 46px; text-align: center; border-left: 1px solid rgba(216,194,138,0.32); }
+  .ab-rule:first-child { border-left: 0; }
+  .ab-rule .n { font-family: var(--display); font-size: 40px; line-height: 1; color: #D9B255; background: linear-gradient(180deg, #FFF8D6 0%, #E3B94C 42%, #A8741C 58%, #F1D37A 86%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .ab-rule h3 { font-family: var(--display); font-weight: 400; font-size: 27px; color: var(--linen); margin: 16px 0 12px; }
+  .ab-rule p { font-family: var(--serif); font-style: italic; font-size: 16.5px; line-height: 1.6; color: rgba(244,240,230,0.82); margin: 0 auto; max-width: 28ch; text-wrap: balance; }
+
+  /* The people */
+  .ab-people-head { text-align: center; padding: 92px 0 8px; }
+  .ab-people-head h2 { margin-top: 16px; }
+  .ab-people-head h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--terracotta-deep, #9E532B); }
+  .ab-person { padding: 76px 0; }
+  .ab-person.alt { background: var(--ivory); border-top: 1px solid rgba(184,146,74,0.3); border-bottom: 1px solid rgba(184,146,74,0.3); }
+  .ab-person .split.has-portrait { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; max-width: 1080px; margin: 0 auto; }
+  .ab-person.alt .split.has-portrait { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ab-person.alt .ab-portrait { order: 2; }
+  .ab-person .portrait-frame { max-width: 360px; }
+  .ab-person h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 14px 0 0; }
+  .ab-role { font-family: var(--caps); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin-top: 12px; line-height: 1.7; }
+  .ab-person .hr-gold { margin: 24px 0 26px; }
+  .ab-person .ab-first { font-family: var(--serif); font-style: italic; font-size: 19.5px; line-height: 1.65; color: var(--ink); margin: 0 0 20px; max-width: none; }
+  .ab-person p { color: var(--ink-soft); font-size: 17.5px; line-height: 1.8; margin: 0 0 18px; max-width: none; }
+  .ab-person p:last-child { margin-bottom: 0; }
+  .ab-person .ab-aside { margin-top: 24px; padding: 14px 0 0; border-top: 1px solid rgba(184,146,74,0.45); font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); }
+
+  /* Closing */
+  .ab-fair { padding: 0; }
+  .ab-fair .container { padding-top: 96px; padding-bottom: 96px; }
+  .ab-fair h2 { margin-top: 16px; max-width: 20ch; text-wrap: balance; }
+  .ab-fair h2 em { font-family: var(--serif); font-style: italic; color: var(--sandstone); font-weight: 400; }
+  .ab-close { text-align: center; padding: 84px 24px 88px; background: var(--linen-2); }
+  .ab-close blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 3vw, 38px); line-height: 1.35; color: var(--ink); margin: 0 auto; max-width: 22ch; text-wrap: balance; }
+  .ab-close cite { display: block; margin-top: 18px; font-family: var(--caps); font-style: normal; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); }
+  .ab-close .ab-btns { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .ab-intro { padding: 64px 0 60px; }
+    .ab-rules { padding: 64px 0; }
+    .ab-rules-grid { grid-template-columns: 1fr; }
+    .ab-rule { border-left: 0; border-top: 1px solid rgba(216,194,138,0.32); padding: 34px 24px 36px; }
+    .ab-rule:first-child { border-top: 0; }
+    .ab-people-head { padding: 64px 0 0; }
+    .ab-person { padding: 68px 0 56px; }
+    .ab-person .split.has-portrait, .ab-person.alt .split.has-portrait { grid-template-columns: 1fr; gap: 58px; }
+    .ab-person.alt .ab-portrait { order: 0; }
+    .ab-person .ab-text { text-align: left; }
+    .ab-fair .container { padding-top: 68px; padding-bottom: 68px; }
+    .ab-close { padding: 60px 20px 64px; }
   }
 </style>
   <meta name="description" content="Our story: Travel Pals has crafted bespoke India tours for 30 years, blending boutique stays, expert local guides and the warmth of Atithi Devo Bhava." />
@@ -165,98 +232,121 @@
   </div>
 </header>
 
-<section class="has-bg-img tour-hero hero-strong" style="height:60vh; min-height:420px;"><img class="bg-img" src="images/taj-mahal-reflecting-pool.jpg" alt="The Taj Mahal reflected in its long garden pool" fetchpriority="high">
+<section class="has-bg-img tour-hero hero-strong ab-hero" style="height:60vh; min-height:420px;"><img class="bg-img" src="images/taj-mahal-reflecting-pool.jpg" alt="The Taj Mahal reflected in its long garden pool" fetchpriority="high">
   <style>.hero-strong::after { background: linear-gradient(180deg, rgba(20,28,58,0.85) 0%, rgba(20,28,58,0.5) 50%, rgba(20,28,58,0.92) 100%) !important; }</style>
   <div class="container">
     <div class="crumb">Our Story · Three Decades of Curated Travel</div>
-    <h1 style="max-width:14ch;">Two brothers, <em style="font-family:var(--serif); font-style:italic; color:var(--sandstone); font-weight:400;">one quiet obsession.</em></h1>
+    <h1>Two brothers, <em>one quiet obsession.</em></h1>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
-<section>
+<!-- INTRODUCTION -->
+<section class="ab-intro">
   <div class="container-narrow">
-    <p class="lede" style="margin-bottom:32px;">Travel Pals was founded by Mohit and Amit Chopra to bring three decades of curated travel expertise to discerning travellers from North America.</p>
-    <p style="margin-bottom:20px; color:var(--ink-soft); font-size:18px; line-height:1.75;">For thirty years the Chopra brothers have been quietly building journeys for repeat travellers, families, and the kind of guests who measure a trip by its smallest, truest moments. India has been our home, our school and our subject, and now, with a growing roster of curated experiences in development, we are bringing the full gamut of our services to discerning travellers across North America.</p>
-    <p style="margin-bottom:32px; color:var(--ink-soft); font-size:18px; line-height:1.75;">Every property we use is one we have stayed in, every restaurant one we have eaten at, and every guide one we have vetted in person. We say no to the chains and the rote, and yes to the hosts who still set out marigolds because they want to.</p>
+    <span class="eyebrow">Our Story</span>
+    <p class="ab-lead">Travel Pals was founded by Mohit and Amit Chopra to bring three decades of curated travel expertise to discerning travellers from North America.</p>
     <div class="hr-gold"></div>
+    <div class="ab-body">
+      <p>For thirty years the Chopra brothers have been quietly building journeys for repeat travellers, families, and the kind of guests who measure a trip by its smallest, truest moments. India has been our home, our school and our subject, and now, with a growing roster of curated experiences in development, we are bringing the full gamut of our services to discerning travellers across North America.</p>
+      <p>Every property we use is one we have stayed in, every restaurant one we have eaten at, and every guide one we have vetted in person. We say no to the chains and the rote, and yes to the hosts who still set out marigolds because they want to.</p>
+    </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+<!-- THREE RULES -->
+<section class="ab-rules">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Three Rules · Thirty Years</span>
+      <h2>The right hotel, the right hour, <em>the right host.</em></h2>
+    </div>
+    <div class="ab-rules-grid">
+      <div class="ab-rule"><div class="n">I</div><h3>The right hotel</h3><p>Every property we use is one we have stayed in ourselves.</p></div>
+      <div class="ab-rule"><div class="n">II</div><h3>The right hour</h3><p>The Taj at sunrise, a fair on its busiest day: we time entire journeys around the moment.</p></div>
+      <div class="ab-rule"><div class="n">III</div><h3>The right host</h3><p>Every guide is vetted in person, and chosen for the welcome as much as the knowledge.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="ab-people-head">
+  <div class="container">
+    <span class="eyebrow">The People</span>
+    <h2>Who you will be <em>travelling with.</em></h2>
+    <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+  </div>
+</div>
 
 <!-- MOHIT -->
-<section class="tight">
+<section class="ab-person">
   <div class="container">
     <div class="split has-portrait">
-      <div><div class="portrait-frame"><div class="has-bg-img bg-rel photo" style="background-position:center 30%;"><img class="bg-img" src="images/mohit-chopra.jpg" alt="Mohit Chopra, co-founder of Travel Pals" loading="lazy" decoding="async" style="object-position:50% 30%"></div></div></div>
-      <div>
+      <div class="ab-portrait"><div class="portrait-frame"><div class="has-bg-img bg-rel photo"><img class="bg-img" src="images/mohit-chopra.jpg" alt="Mohit Chopra, co-founder of Travel Pals" loading="lazy" decoding="async" style="object-position:50% 60%"></div></div></div>
+      <div class="ab-text">
         <span class="eyebrow">The Founder</span>
-        <h2 style="margin-top:16px; font-size:48px;">Mohit Chopra</h2>
-        <div style="font-family: var(--caps); font-size:12.5px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-deep); font-weight:600; margin-top:12px;">Director · Travel Pals · India's Lifelong Student</div>
+        <h2>Mohit Chopra</h2>
+        <div class="ab-role">Director · Travel Pals · India's Lifelong Student</div>
         <div class="hr-gold"></div>
-        <p style="margin-bottom:20px; color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">Mohit Chopra was born into India and has never stopped learning it. He has lived and breathed this country from his very first day: its festivals and its forests, its palace corridors and village lanes, its monsoon rains and desert dawns. India is his inheritance.</p>
-        <p style="margin-bottom:20px; color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">By training a Chartered Accountant, Mohit has an instinct for precision that does not switch off. Every hotel, every guide, every transfer, every room with a view is weighed against a standard most travellers never notice, because when it is executed properly, they notice only the experience itself.</p>
-        <p style="color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">What moves him is the moment a traveller from Chicago or London stands before the Taj Mahal at sunrise and finds no words; the morning a tiger steps across the track forty feet from the jeep and time stops; the evening a Rajasthani family insists you stay for dinner, because that is simply what you do for a guest. He has devoted himself to ensuring these moments happen by design.</p>
+        <p class="ab-first">Mohit Chopra was born into India and has never stopped learning it. He has lived and breathed this country from his very first day: its festivals and its forests, its palace corridors and village lanes, its monsoon rains and desert dawns. India is his inheritance.</p>
+        <p>By training a Chartered Accountant, Mohit has an instinct for precision that does not switch off. Every hotel, every guide, every transfer, every room with a view is weighed against a standard most travellers never notice, because when it is executed properly, they notice only the experience itself.</p>
+        <p>What moves him is the moment a traveller from Chicago or London stands before the Taj Mahal at sunrise and finds no words; the morning a tiger steps across the track forty feet from the jeep and time stops; the evening a Rajasthani family insists you stay for dinner, because that is simply what you do for a guest. He has devoted himself to ensuring these moments happen by design.</p>
       </div>
     </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
-
 
 <!-- AMIT -->
-<section style="background:var(--ivory);">
-  <div class="container">
-    <div class="split flip has-portrait">
-      <div><div class="portrait-frame"><div class="has-bg-img bg-rel photo" style="background-position:center top;"><img class="bg-img" src="images/amit-chopra.png" alt="Amit Chopra, co-founder of Travel Pals" loading="lazy" decoding="async" style="object-position:50% 0%"></div></div></div>
-      <div>
-        <span class="eyebrow">The Co-Founder</span>
-        <h2 style="margin-top:16px; font-size:48px;">Amit Chopra</h2>
-        <div style="font-family: var(--caps); font-size:12.5px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-deep); font-weight:600; margin-top:12px;">The Fixer · Tourism in the Blood</div>
-        <div class="hr-gold"></div>
-        <p style="margin-bottom:20px; color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">A graduate in Tourism from Delhi University, Amit has a natural agenda of making people happy whilst on tour with him. A "never say no" attitude for the last twenty-plus years is what keeps him on his toes, and what keeps the wheels of every Travel Pals journey turning, day or night, on the road or off it.</p>
-        <p style="margin-bottom:20px; color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">Tourism and hospitality are in his blood. He grew up watching his family serve guests from across the world, and nothing is too big or too small for him. It's hard not to fall in love with India, or anywhere else he leads a trip, when Amit is around. He goes beyond the call of duty to ensure every single traveller has a good time on tour.</p>
-        <p style="color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">Loves cricket, photographing and riding trains, talking aviation — and a casual pint or two of proper beer at the end of a long, well-executed day.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
-
-
-<!-- MARY -->
-<section class="tight">
+<section class="ab-person alt">
   <div class="container">
     <div class="split has-portrait">
-      <div><div class="portrait-frame"><div class="has-bg-img bg-rel photo" style="background-position:center 25%;"><img class="bg-img" src="images/mary-crave.jpg" alt="Mary Crave, Travel Pals tour host" loading="lazy" decoding="async" style="object-position:50% 25%"></div></div></div>
-      <div>
-        <span class="eyebrow">Tour Host With a Difference</span>
-        <h2 style="margin-top:16px; font-size:48px;">Mary Crave</h2>
-        <div style="font-family: var(--caps); font-size:12.5px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-deep); font-weight:600; margin-top:12px;">Hosted Group Tours · A Traveller Who Hosts</div>
+      <div class="ab-portrait"><div class="portrait-frame"><div class="has-bg-img bg-rel photo"><img class="bg-img" src="images/amit-chopra.png" alt="Amit Chopra, co-founder of Travel Pals" loading="lazy" decoding="async" style="object-position:50% 0%"></div></div></div>
+      <div class="ab-text">
+        <span class="eyebrow">The Co-Founder</span>
+        <h2>Amit Chopra</h2>
+        <div class="ab-role">The Fixer · Tourism in the Blood</div>
         <div class="hr-gold"></div>
-        <p style="margin-bottom:18px; color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">Mary Crave first lived overseas in Sri Lanka on a 4-H exchange and has been working and travelling around the world ever since. After revisiting India in early 2025, she fell in love with the diversity, the colours and the culture of this enormous country.</p>
-        <p style="color:var(--ink-soft); font-size:17.5px; line-height:1.75; font-family: var(--serif); font-style: italic;">Now, drawing on years of leading groups to Africa, she partners with us to host the kind of small-group India tour that adventurous, experienced travellers have come to expect, including our flagship November 2026 and February 2027 departures. She is a traveller herself, and hosts other travellers as a friend would.</p>
+        <p class="ab-first">A graduate in Tourism from Delhi University, Amit has a natural agenda of making people happy whilst on tour with him. A "never say no" attitude for the last twenty-plus years is what keeps him on his toes, and what keeps the wheels of every Travel Pals journey turning, day or night, on the road or off it.</p>
+        <p>Tourism and hospitality are in his blood. He grew up watching his family serve guests from across the world, and nothing is too big or too small for him. It's hard not to fall in love with India, or anywhere else he leads a trip, when Amit is around. He goes beyond the call of duty to ensure every single traveller has a good time on tour.</p>
+        <p class="ab-aside">Loves cricket, photographing and riding trains, talking aviation, and a casual pint or two of proper beer at the end of a long, well-executed day.</p>
       </div>
     </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
+<!-- MARY -->
+<section class="ab-person">
+  <div class="container">
+    <div class="split has-portrait">
+      <div class="ab-portrait"><div class="portrait-frame"><div class="has-bg-img bg-rel photo"><img class="bg-img" src="images/mary-crave.jpg" alt="Mary Crave, Travel Pals tour host" loading="lazy" decoding="async" style="object-position:50% 25%"></div></div></div>
+      <div class="ab-text">
+        <span class="eyebrow">Tour Host With a Difference</span>
+        <h2>Mary Crave</h2>
+        <div class="ab-role">Hosted Group Tours · A Traveller Who Hosts</div>
+        <div class="hr-gold"></div>
+        <p class="ab-first">Mary Crave first lived overseas in Sri Lanka on a 4-H exchange and has been working and travelling around the world ever since. After revisiting India in early 2025, she fell in love with the diversity, the colours and the culture of this enormous country.</p>
+        <p>Now, drawing on years of leading groups to Africa, she partners with us to host the kind of small-group India tour that adventurous, experienced travellers have come to expect, including our flagship November 2026 and February 2027 departures. She is a traveller herself, and hosts other travellers as a friend would.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- NAGAUR FAIR -->
-<section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/nagaur-cattle-fair.jpg" alt="Herds on the road to the Nagaur Cattle Fair, Rajasthan" loading="lazy" decoding="async">
+<section class="has-bg-img bleed ab-fair"><img class="bg-img" src="images/nagaur-cattle-fair.jpg" alt="Herds on the road to the Nagaur Cattle Fair, Rajasthan" loading="lazy" decoding="async">
   <div class="container">
-    <span class="eyebrow">A Glimpse — The Nagaur Cattle Fair</span>
-    <h2 style="margin-top:16px; max-width:18ch;">Where 70,000 animals, <em style="font-family:var(--serif); font-style:italic; color:var(--sandstone); font-weight:400;">turbans and moustaches</em> arrive at once.</h2>
+    <span class="eyebrow">A Glimpse · The Nagaur Cattle Fair</span>
+    <h2>Where 70,000 animals, <em>turbans and moustaches</em> arrive at once.</h2>
     <p class="lede" style="margin-top:20px; max-width:60ch;">The kind of moment we live for, and the kind we time entire journeys around.</p>
     <div style="margin-top:32px;"><a href="tour-feb-2027.html" class="btn">February 2027 Departure →</a></div>
   </div>
 </section>
 
-<div class="pull">
-  <blockquote>"The right hotel, the right hour, the right host."</blockquote>
-  <cite>Three rules · thirty years</cite>
+<!-- CLOSING -->
+<div class="ab-close">
+  <blockquote>In India we say <em>Atithi Devo Bhava</em>: the guest is God.</blockquote>
+  <cite>That is how you will be welcomed</cite>
+  <div class="ab-btns">
+    <a href="contact.html" class="btn">Begin the Conversation →</a>
+    <a href="travel-shows.html" class="btn btn-ghost">Meet Us at a Travel Show</a>
+  </div>
 </div>
 
 <footer class="site-footer">

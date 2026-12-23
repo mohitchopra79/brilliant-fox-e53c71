@@ -1386,3 +1386,8 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
   .country-head-next { margin-top: 80px; }
   .country-head h2 { gap: 16px; }
 }
+
+/* Footer journey links: nights and days on their own small line */
+.site-footer .nav-dur { display: block; margin-top: 3px; font-family: var(--caps); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.72; }
+.site-footer .nav-dur b { font-weight: 600; letter-spacing: 0.06em; }
+.site-footer .nav-dur i { font-style: normal; font-size: 5px; margin: 0 5px; position: relative; top: -2px; color: var(--gold-soft); }
