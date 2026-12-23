@@ -87,6 +87,12 @@
     '.tpe-ask button{cursor:pointer;white-space:nowrap;border-radius:999px;padding:12px 26px;border:1px solid #B8924A;background:linear-gradient(180deg,#E9CF8C 0%,#C29A45 100%);color:#14213D;' +
     'font:600 12.5px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:filter .2s,transform .2s}' +
     '.tpe-ask button:hover,.tpe-ask button:focus-visible{filter:brightness(1.08);transform:translateY(-1px);outline:none}' +
+    /* A question written for one part of the page, as a link that opens the form with that question already in it. */
+    '.tpe-link{display:inline-block;margin-top:18px;font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.4;color:#8A6418;' +
+    'text-decoration:none;border-bottom:1px solid rgba(184,146,74,.7);padding-bottom:3px;cursor:pointer;transition:color .2s,border-color .2s,letter-spacing .2s}' +
+    '.tpe-link:hover,.tpe-link:focus-visible{color:#9E532B;border-color:#9E532B;outline:none}' +
+    '.tpe-link.tpe-gold{color:#E3C77E;border-color:rgba(227,199,126,.6)}.tpe-link.tpe-gold:hover,.tpe-link.tpe-gold:focus-visible{color:#FFF1C4;border-color:#FFF1C4}' +
+    '.tpe-link-row{text-align:center;margin:34px 0 0}' +
     '.tpe-ask.tpe-in{grid-column:1/-1;margin:34px 0;padding:20px 22px;background:rgba(184,146,74,.09)}.tpe-ask.tpe-in.tpe-dark{background:rgba(203,176,121,.1)}' +
     '@media (max-width:760px){.tpe-ask{padding:22px 20px}.tpe-ask p{font-size:17px}}';
 
@@ -118,7 +124,10 @@
     try { fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) }).catch(function () {}); } catch (e) {}
   }
 
-  var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null;
+  var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null, lastAsk = '', meet = '';
+  var TITLE = IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price';
+  var WHEN = IS_GROUP ? ['Departure you prefer', 'Date, or flexible'] : ['When would you travel?', 'e.g. October 2027'];
+  var SEND = IS_GROUP ? 'Send my question →' : 'Request a detailed itinerary with price →';
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -191,12 +200,12 @@
       e.preventDefault(); btn.disabled = true; btn.textContent = 'Sending your request…';
       var v = function (n) { var el = form.elements[n]; return el ? String(el.value || '').replace(/\s+/g, ' ').trim() : ''; };
       var money = (v('Budget per person').match(/[\d,]+/g) || []).map(function (x) { return Number(x.replace(/,/g, '')); });
-      var notes = [['Message', v('Message')], ['Budget per person', v('Budget per person')], ['Travellers', v('Travellers')], ['Planner answers', v('Planner answers')]]
+      var notes = [['Meeting requested at', meet], ['Preferred day and time', meet ? v('Travel dates') : ''], ['Message', v('Message')], ['Budget per person', v('Budget per person')], ['Travellers', v('Travellers')], ['Planner answers', v('Planner answers')]]
         .filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ': ' + l[1]; }).join('\n');
       fileLead({
-        name: v('Name'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: (IS_GROUP ? 'Tour question · ' : 'Itinerary request · ') + PAGE,
-        destinations: v('Journey of interest'), approx_dates: v('Travel dates'), party_size: parseInt(v('Travellers'), 10) || '',
-        budget_min: money[0] || '', budget_max: money[1] || '', trip_type: IS_GROUP ? 'Group tour' : 'Private journey', notes: notes
+        name: v('Name'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: meet ? ('Show meeting · ' + meet).slice(0, 118) : (IS_GROUP ? 'Tour question · ' : 'Itinerary request · ') + PAGE,
+        destinations: v('Journey of interest'), approx_dates: meet ? '' : v('Travel dates'), party_size: parseInt(v('Travellers'), 10) || '',
+        budget_min: money[0] || '', budget_max: money[1] || '', trip_type: meet ? 'Show meeting' : IS_GROUP ? 'Group tour' : 'Private journey', notes: notes
       }).then(function (j) {
         if (j.repeat) emailCopy(form);
         form.style.display = 'none'; drawer.querySelector('.tpe-for').style.display = 'none';
@@ -221,7 +230,20 @@
     var journey = o.journey || PAGE_JOURNEY[PAGE] || '';
     if (journey) setJourney(journey);
     form.elements['Planner answers'].value = o.brief || '';
+    /* A link written for one part of the page starts the message for the visitor, unless they have already typed their own. */
+    var box = form.elements.Message;
+    if (o.ask !== undefined && (!box.value || box.value === lastAsk)) { box.value = o.ask; lastAsk = o.ask; }
+    /* A meeting at a travel show: the same form, asking for a day and time instead of a budget. */
+    meet = o.meet || '';
+    drawer.querySelector('h2').textContent = meet ? 'Book fifteen minutes at the show' : TITLE;
+    drawer.querySelector('.tpe-sub').textContent = meet ? 'Tell us the day and time that suit you. We confirm your slot by email.' : 'Tell us a little. We reply personally within one business day.';
+    drawer.querySelector('label[for="tpe-when"]').textContent = meet ? 'Day and time you prefer' : WHEN[0];
+    form.elements['Travel dates'].placeholder = meet ? 'e.g. Saturday, 2pm' : WHEN[1];
+    var bf = document.getElementById('tpe-budget'); if (bf) bf.closest('.field').style.display = meet ? 'none' : '';
+    drawer.querySelector('label[for="tpe-journey"]').textContent = meet ? 'Journey you are curious about' : (IS_GROUP ? 'Tour' : 'Journey');
+    form.querySelector('button.btn').textContent = meet ? 'Request my fifteen minutes →' : SEND;
     var note = drawer.querySelector('.tpe-for');
+    if (meet) { note.innerHTML = 'Meeting at: <b></b>'; note.querySelector('b').textContent = meet; note.style.display = 'block'; journey = ''; }
     if (journey && journey !== 'Help me decide') { note.innerHTML = IS_GROUP ? 'You are asking about: <b></b>.' : 'Your starting point: <b></b>. We will tailor it to you.'; note.querySelector('b').textContent = ALIAS[journey] || journey; note.style.display = 'block'; }
     else note.style.display = 'none';
     lastFocus = document.activeElement;
@@ -239,7 +261,23 @@
     var t = e.target.closest && e.target.closest('[data-enquire]');
     if (!t) return;
     e.preventDefault();
-    open({ journey: t.getAttribute('data-enquire') || '' });
+    var ask = t.getAttribute('data-ask');
+    open({ journey: t.getAttribute('data-enquire') || '', ask: ask === null ? undefined : ask });
+  });
+  /* "Book fifteen minutes" beside a travel show. With a Calendly link on the button (data-calendly) the visitor picks a slot in
+     Calendly's own calendar; until a link is added, the button opens the form and the slot is confirmed by email. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-meet]');
+    if (!t) return;
+    e.preventDefault();
+    var url = t.getAttribute('data-calendly');
+    if (!url) { open({ meet: t.getAttribute('data-meet'), ask: 'I would like fifteen minutes with you at this show.' }); return; }
+    function pop() { window.Calendly.initPopupWidget({ url: url }); }
+    if (window.Calendly) { pop(); return; }
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'https://assets.calendly.com/assets/external/widget.js';
+    js.onload = pop; js.onerror = function () { window.open(url, '_blank', 'noopener'); };
+    document.head.appendChild(js);
   });
   /* Any "request a quote", "talk to us" or "start planning" button on the page opens the form here, with the note its link carried.
      The Contact links in the menu and the footer still go to the contact page. */
@@ -280,7 +318,7 @@
     return false;
   }
   function prompts() {
-    if (PAGE === 'private-india-tours.html' || document.querySelector('.tpe-ask')) return;
+    if (PAGE === 'private-india-tours.html' || PAGE === 'travel-shows.html' || document.querySelector('.tpe-ask')) return;
     var INVITE = 'a[href^="contact.html"], [data-enquire]';
     var secs = [].filter.call(document.querySelectorAll('section'), function (x) { return !x.parentNode.closest('section') && x.offsetHeight > 0; });
     var gap = Math.max(1100, Math.min(1700, window.innerHeight * 1.5)), since = 0, n = 0;
