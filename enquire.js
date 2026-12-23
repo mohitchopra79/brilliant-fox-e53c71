@@ -130,9 +130,17 @@
     '.tpe-map .land{fill:rgba(216,194,138,.085);stroke:#D8C28A;stroke-width:1.2;stroke-linejoin:round}.tpe-map .bord{fill:none;stroke:rgba(216,194,138,.26);stroke-width:.7}' +
     '.tpe-pin{cursor:pointer;outline:none}.tpe-pin .hit{fill:transparent}.tpe-pin .halo{fill:rgba(227,185,76,.2);transition:r .25s,fill .25s}.tpe-pin .dot{fill:#E3B94C;stroke:#FFF1BE;stroke-width:1.2}' +
     '.tpe-pin .lab{font-family:var(--display,Georgia,serif);font-size:19px;fill:#F4F0E6;paint-order:stroke;stroke:#14213D;stroke-width:5px;stroke-linejoin:round;transition:fill .25s}' +
-    '.tpe-pin:hover .lab,.tpe-pin:focus-visible .lab{fill:#F1D37A;text-decoration:underline}.tpe-pin:hover .halo,.tpe-pin:focus-visible .halo{r:17px;fill:rgba(227,185,76,.38)}' +
+    '.tpe-map{position:relative}.tpe-tip{display:none;position:absolute;z-index:3;width:max-content;max-width:min(400px,100%);padding:18px 22px 20px;background:linear-gradient(160deg,#FBF8F0,#F1EADB);color:#14213D;border:1px solid #B8924A;border-radius:4px;box-shadow:0 26px 60px -18px rgba(0,0,0,.75),inset 0 0 0 4px #FBF8F0,inset 0 0 0 5px rgba(184,146,74,.45);pointer-events:none;text-align:left}' +
+    '.tpe-tip.on{display:block}.tpe-tip-c{font-family:var(--display,Georgia,serif);font-size:24px;line-height:1.15}.tpe-tip-w{margin-top:6px;font-family:var(--caps,sans-serif);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#8A6A2A}' +
+    '.tpe-tip-row{display:flex;align-items:center;gap:20px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(184,146,74,.5)}.tpe-tip-t{min-width:0}' +
+    '.tpe-tip-v{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17.5px;line-height:1.4}.tpe-tip-h{margin-top:7px;font-family:var(--caps,sans-serif);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A5674}' +
+    '.tpe-tip-b{flex:none;text-align:center;padding:9px 16px 11px;border:1px solid #B8924A;outline:1px dashed rgba(184,146,74,.6);outline-offset:-5px}.tpe-tip-b span{display:block;font-family:var(--caps,sans-serif);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8A6A2A}' +
+    '.tpe-tip-b b{display:block;margin-top:2px;font-family:var(--display,Georgia,serif);font-weight:400;font-size:40px;line-height:1;color:#14213D}' +
+    '.tpe-tip-go{display:none;width:100%;margin-top:16px;padding:13px 10px;border:0;border-radius:2px;background:linear-gradient(180deg,#E9CF8A,#B8924A);color:#14213D;font-family:var(--caps,sans-serif);font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-align:center}' +
+    '@media (hover:none),(pointer:coarse){.tpe-tip{pointer-events:auto}.tpe-tip-go{display:block}}' +
+    '.tpe-pin .sub{font-family:var(--caps,sans-serif);font-weight:600;letter-spacing:.16em;text-transform:uppercase;fill:#E3C77E;paint-order:stroke;stroke:#14213D;stroke-width:4px;stroke-linejoin:round}.tpe-pin:hover .lab,.tpe-pin:focus-visible .lab{fill:#F1D37A;text-decoration:underline}.tpe-pin.is-on .lab{fill:#F1D37A}.tpe-pin:hover .halo,.tpe-pin:focus-visible .halo,.tpe-pin.is-on .halo{r:17px;fill:rgba(227,185,76,.38)}' +
     '.tpe-pick.is-map{padding-top:36px;padding-bottom:26px}.tpe-pick.is-map .tpe-pick-head{margin-bottom:10px}.tpe-pick.is-map .tpe-pick-head h2{margin-top:10px}.tpe-pick.is-map .tpe-pick-rule{margin:14px auto 12px}.tpe-pick.is-map .tpe-pick-foot{display:none}' +
-    '@media (max-width:760px){.tpe-map{max-width:none}.tpe-pin .lab{font-size:30px;stroke-width:9px}.tpe-pin .dot{r:11px;stroke-width:2.5px}.tpe-pin .halo{r:19px}.tpe-pin:hover .halo{r:24px}.tpe-pick.is-map{padding:70px 10px 36px}.tpe-pick.is-map .tpe-pick-head{padding:0 10px;margin-bottom:26px}}' +
+    '@media (max-width:760px){.tpe-map{max-width:none}.tpe-pin .lab{stroke-width:9px}.tpe-pin .sub{letter-spacing:.02em;text-transform:none;font-weight:500;stroke-width:7px}.tpe-pin .dot{r:11px;stroke-width:2.5px}.tpe-pin .halo{r:19px}.tpe-pin:hover .halo{r:24px}.tpe-pick.is-map{padding:70px 10px 36px}.tpe-pick.is-map .tpe-pick-head{padding:0 10px;margin-bottom:26px}}' +
     '.tpe-cal-back{display:none;position:absolute;top:-17px;left:22px;z-index:2;height:36px;padding:0 18px;border-radius:18px;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-family:var(--caps,inherit);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
     '.tpe-cal-back:hover,.tpe-cal-back:focus-visible{background:#B8924A;color:#14213D;outline:none}' +
     '.tpe-cal.has-back .tpe-cal-back{display:block}' +
@@ -322,7 +330,8 @@
       cal.addEventListener('click', function (e) {
         if (e.target === cal || e.target.closest('.tpe-cal-x')) return closeCalendar();
         if (e.target.closest('.tpe-cal-back')) return picker();
-        var c = e.target.closest('.tpe-pick-card');
+        var c = e.target.closest('.tpe-pick-card'), pk = cal.querySelector('.tpe-pick');
+        if (c && c.matches('g.tpe-pin') && touch() && pk._tipFor && !c.classList.contains('is-on')) return pk._tipFor(c);
         if (c) { calendar(c.getAttribute('data-url'), c.getAttribute('data-title')); cal.classList.add('has-back'); }
       });
       document.body.appendChild(cal);
@@ -338,10 +347,11 @@
   /* "Fix a time": our own list of the shows on this page, read from the calendar rows, so a show added there appears here.
      Choosing one opens that show's Calendly in the same window, with a way back to the list. */
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function touch() { return !!(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches); }
   function picker() {
     var rows = [].slice.call(document.querySelectorAll('.shows .show')).map(function (li) {
       var a = li.querySelector('[data-calendly]'), q = function (s) { var n = li.querySelector(s); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
-      return a && { url: a.getAttribute('data-calendly'), title: a.getAttribute('data-meet') || '', no: q('.show-no'), city: q('.show-where h3'), when: q('.show-when .d'), year: (q('.show-when .y').match(/\d{4}/) || [''])[0], venue: q('.show-where p'), booth: q('.show-booth .n'), xy: /^\d+,\d+$/.test(li.getAttribute('data-xy') || '') ? li.getAttribute('data-xy').split(',').map(Number) : null, lab: li.getAttribute('data-lab') || '' };
+      return a && { url: a.getAttribute('data-calendly'), title: a.getAttribute('data-meet') || '', no: q('.show-no'), city: q('.show-where h3'), when: q('.show-when .d'), year: (q('.show-when .y').match(/\d{4}/) || [''])[0], venue: q('.show-where p'), booth: q('.show-booth .n'), hrs: q('.show-where .hrs'), xy: /^\d+,\d+$/.test(li.getAttribute('data-xy') || '') ? li.getAttribute('data-xy').split(',').map(Number) : null, lab: li.getAttribute('data-lab') || '', labSmall: li.getAttribute('data-lab-small') || '' };
     }).filter(Boolean);
     if (!rows.length) return false;
     calendar('about:blank', '');
@@ -355,18 +365,47 @@
     if (mapped) {
       /* the shows on a map of the United States: a gold pin and the city's name, and a click on either opens that show's calendar.
          A row may say where its name sits (data-lab="left" or "below") when the default would run into a neighbour. */
+      var small = window.matchMedia && window.matchMedia('(max-width:760px)').matches, F = small ? 29 : 19, S = small ? 20 : 10.5;
       box.innerHTML = head + '<div class="tpe-map"><svg viewBox="0 0 ' + M.w + ' ' + M.h + '" role="group" aria-label="Map of the United States with the shows marked">' +
-        '<path class="land" d="' + M.land + '"/><path class="bord" d="' + M.borders + '"/>' + rows.map(function (r) {
-          var x = r.xy[0], y = r.xy[1], pos = r.lab || (x > M.w * 0.7 ? 'left' : 'right'), below = pos === 'below';
-          var edge = below && x < 130, lx = edge ? 2 : below ? x : x + (pos === 'left' ? -20 : 20), an = edge ? 'start' : below ? 'middle' : pos === 'left' ? 'end' : 'start';
+        '<path class="land" d="' + M.land + '"/><path class="bord" d="' + M.borders + '"/>' + rows.map(function (r, n) {
+          var x = r.xy[0], y = r.xy[1], pos = (small && r.labSmall) || r.lab || (x > M.w * 0.7 ? 'left' : 'right');
           var words = r.city.split(' '), lines = [r.city];
           if (r.city.length > 14 && words.length > 2) { var h = Math.ceil(words.length / 2); lines = [words.slice(0, h).join(' '), words.slice(h).join(' ')]; }
-          var top = below ? 1.55 : 0.34 - (lines.length - 1) * 0.55;
-          return '<g class="tpe-pin tpe-pick-card" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '" tabindex="0" role="button" aria-label="' + esc(r.city + ', ' + r.when + ': choose a time') + '">' +
-            '<circle class="hit" cx="' + x + '" cy="' + y + '" r="26"/><circle class="halo" cx="' + x + '" cy="' + y + '" r="12"/><circle class="dot" cx="' + x + '" cy="' + y + '" r="6"/>' +
-            '<text class="lab" x="' + lx + '" y="' + y + '" text-anchor="' + an + '">' + lines.map(function (s, k) { return '<tspan x="' + lx + '" dy="' + (k ? 1.1 : top) + 'em">' + esc(s) + '</tspan>'; }).join('') + '</text></g>';
-        }).join('') + '</svg></div>' + foot;
+          var day = r.when.replace(/^(\w{3})\w*/, '$1'), subs = [day];
+          /* the block of lines (city, then dates and booth) sits right or left of the pin, centred on it, or above or below it */
+          var lh = F * 1.08, gap = S * 1.45, tall = lines.length * lh + gap * subs.length, side = pos === 'left' || pos === 'right';
+          var edge = !side && x < 130, lx = edge ? 2 : side ? x + (pos === 'left' ? -20 : 20) : x, an = edge ? 'start' : side ? (pos === 'left' ? 'end' : 'start') : 'middle';
+          var top = side ? y - tall / 2 : pos === 'above' ? y - 18 - tall : y + 17;
+          var t = lines.map(function (s, k) { return '<text class="lab" style="font-size:' + F + 'px" x="' + lx + '" y="' + (top + lh * (k + 0.78)).toFixed(1) + '" text-anchor="' + an + '">' + esc(s) + '</text>'; }).join('') +
+            subs.map(function (s, k) { return '<text class="sub" style="font-size:' + S + 'px" x="' + lx + '" y="' + (top + lines.length * lh + gap * (k + 0.72)).toFixed(1) + '" text-anchor="' + an + '">' + esc(s) + '</text>'; }).join('');
+          return '<g class="tpe-pin tpe-pick-card" data-n="' + n + '" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '" tabindex="0" role="button" aria-label="' + esc(r.city + ', ' + r.when + (r.booth ? ', booth ' + r.booth : '') + ': choose a time') + '">' +
+            '<circle class="hit" cx="' + x + '" cy="' + y + '" r="26"/><circle class="halo" cx="' + x + '" cy="' + y + '" r="12"/><circle class="dot" cx="' + x + '" cy="' + y + '" r="6"/>' + t + '</g>';
+        }).join('') + '</svg><div class="tpe-tip" aria-hidden="true"></div></div>' + foot;
+      box._rows = rows;
       if (!box.getAttribute('data-keys')) { box.setAttribute('data-keys', '1');
+        /* a tile beside the pin with the venue, the show hours and the booth number: on hover or keyboard focus,
+           and on a touch screen at the first tap (the tile then carries the button that opens the calendar) */
+        var tipFor = function (g) {
+          var tip = box.querySelector('.tpe-tip'), map = box.querySelector('.tpe-map');
+          if (!g) { tip.classList.remove('on'); box.querySelectorAll('g.tpe-pin.is-on').forEach(function (p) { p.classList.remove('is-on'); }); return; }
+          var r = box._rows[+g.getAttribute('data-n')]; if (!r) return;
+          box.querySelectorAll('g.tpe-pin.is-on').forEach(function (p) { p.classList.remove('is-on'); }); g.classList.add('is-on');
+          tip.innerHTML = '<div class="tpe-tip-c">' + esc(r.city) + '</div><div class="tpe-tip-w">' + esc(r.when) + (r.year ? ' · ' + esc(r.year) : '') + '</div>' +
+            '<div class="tpe-tip-row"><div class="tpe-tip-t"><div class="tpe-tip-v">' + esc(r.venue) + '</div>' + (r.hrs ? '<div class="tpe-tip-h">' + esc(r.hrs) + '</div>' : '') + '</div>' +
+            (r.booth ? '<div class="tpe-tip-b"><span>Booth</span><b>' + esc(r.booth) + '</b></div>' : '') + '</div>' +
+            '<button type="button" class="tpe-tip-go tpe-pick-card" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '">Choose a time →</button>';
+          tip.classList.add('on');
+          var m = map.getBoundingClientRect(), d = g.querySelector('.dot').getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+          var cx = d.left + d.width / 2 - m.left, cy = d.top + d.height / 2 - m.top;
+          var left = Math.max(0, Math.min(m.width - w, cx - w / 2)), above = cy - h - 22 >= -40;
+          tip.style.left = left + 'px'; tip.style.top = (above ? cy - h - 22 : cy + 26) + 'px';
+        };
+        box._tipFor = tipFor;
+        box.addEventListener('mouseover', function (e) { if (touch()) return; var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g) tipFor(g); });
+        box.addEventListener('mouseout', function (e) { if (touch()) return; var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) tipFor(null); });
+        box.addEventListener('focusin', function (e) { if (touch()) return; var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g) tipFor(g); });
+        box.addEventListener('focusout', function (e) { if (!touch() && e.target.closest && e.target.closest('g.tpe-pin')) tipFor(null); });
+        box.addEventListener('click', function (e) { if (touch() && !(e.target.closest && e.target.closest('g.tpe-pin, .tpe-tip'))) tipFor(null); });
         box.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } }); }
     } else box.innerHTML = head +
       '<div class="tpe-pick-grid">' + rows.map(function (r) {
