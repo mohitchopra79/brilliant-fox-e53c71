@@ -93,6 +93,14 @@
     '.tpe-link:hover,.tpe-link:focus-visible{color:#9E532B;border-color:#9E532B;outline:none}' +
     '.tpe-link.tpe-gold{color:#E3C77E;border-color:rgba(227,199,126,.6)}.tpe-link.tpe-gold:hover,.tpe-link.tpe-gold:focus-visible{color:#FFF1C4;border-color:#FFF1C4}' +
     '.tpe-link-row{text-align:center;margin:34px 0 0}' +
+    '.tpe-cal{position:fixed;inset:0;z-index:980;display:none;align-items:center;justify-content:center;background:rgba(10,16,32,.72);padding:26px}' +
+    '.tpe-cal-open .tpe-cal{display:flex}.tpe-cal-open,.tpe-cal-open body{overflow:hidden}' +
+    '.tpe-cal-box{position:relative;width:min(1120px,100%);height:min(860px,100%);background:#fff;border:1px solid #B8924A;border-radius:6px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}' +
+    '.tpe-cal-box iframe{display:block;width:100%;height:100%;border:0;border-radius:6px}' +
+    '.tpe-cal-x{position:absolute;top:-17px;right:-17px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-size:26px;line-height:1;cursor:pointer;' +
+    'display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
+    '.tpe-cal-x:hover,.tpe-cal-x:focus-visible{background:#B8924A;color:#14213D;outline:none}' +
+    '@media (max-width:760px){.tpe-cal{padding:0}.tpe-cal-box{width:100%;height:100%;border:0;border-radius:0}.tpe-cal-box iframe{border-radius:0}.tpe-cal-x{top:10px;right:10px}}' +
     '.tpe-ask.tpe-in{grid-column:1/-1;margin:34px 0;padding:20px 22px;background:rgba(184,146,74,.09)}.tpe-ask.tpe-in.tpe-dark{background:rgba(203,176,121,.1)}' +
     '@media (max-width:760px){.tpe-ask{padding:22px 20px}.tpe-ask p{font-size:17px}}';
 
@@ -264,6 +272,28 @@
     var ask = t.getAttribute('data-ask');
     open({ journey: t.getAttribute('data-enquire') || '', ask: ask === null ? undefined : ask });
   });
+  /* Calendly's booking calendar in a large window of our own, with a close button at the top right. */
+  var cal = null;
+  function calendar(url, title) {
+    build();
+    if (!cal) {
+      cal = el('div', 'tpe-cal', '<div class="tpe-cal-box" role="dialog" aria-modal="true"><button type="button" class="tpe-cal-x" aria-label="Close">×</button><iframe title="Book a meeting" allow="payment"></iframe></div>');
+      cal.addEventListener('click', function (e) { if (e.target === cal || e.target.closest('.tpe-cal-x')) closeCalendar(); });
+      document.body.appendChild(cal);
+    }
+    var f = cal.querySelector('iframe');
+    f.title = 'Book a meeting' + (title ? ': ' + title : '');
+    f.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'embed_domain=' + encodeURIComponent(location.hostname || 'travelpals.us') + '&embed_type=Inline';
+    lastFocus = document.activeElement;
+    document.documentElement.classList.add('tpe-cal-open');
+    setTimeout(function () { try { cal.querySelector('.tpe-cal-x').focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+  function closeCalendar() {
+    if (!cal) return;
+    document.documentElement.classList.remove('tpe-cal-open'); cal.querySelector('iframe').src = 'about:blank';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
   /* "Book fifteen minutes" beside a travel show. With a Calendly link on the button (data-calendly) the visitor picks a slot in
      Calendly's own calendar; until a link is added, the button opens the form and the slot is confirmed by email. */
   document.addEventListener('click', function (e) {
@@ -272,12 +302,7 @@
     e.preventDefault();
     var url = t.getAttribute('data-calendly');
     if (!url) { open({ meet: t.getAttribute('data-meet'), ask: 'I would like fifteen minutes with you at this show.' }); return; }
-    function pop() { window.Calendly.initPopupWidget({ url: url }); }
-    if (window.Calendly) { pop(); return; }
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(css);
-    var js = document.createElement('script'); js.src = 'https://assets.calendly.com/assets/external/widget.js';
-    js.onload = pop; js.onerror = function () { window.open(url, '_blank', 'noopener'); };
-    document.head.appendChild(js);
+    calendar(url, t.getAttribute('data-meet'));
   });
   /* Any "request a quote", "talk to us" or "start planning" button on the page opens the form here, with the note its link carried.
      The Contact links in the menu and the footer still go to the contact page. */
@@ -361,7 +386,7 @@
   }
   if (document.readyState === 'complete') setTimeout(prompts, 0); else window.addEventListener('load', function () { setTimeout(prompts, 0); });
 
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); closeCalendar(); } });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
