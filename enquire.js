@@ -23,6 +23,14 @@
     'wildlife.html': 'Wildlife and tiger safaris',
     'pure-awakening.html': 'Wellness at Ananda in the Himalayas'
   };
+  /* Group tour pages: fixed dates and a published price, so the form asks a question about the tour, with no budget field. */
+  var GROUP = {
+    'tour-feb-2027.html': 'Spirit of Rajasthan, February 2027',
+    'tour-feb-2027-stitching.html': 'Stitching Tracks, February 2027',
+    'tour-incredible-india-2027.html': 'Incredible India, 2027–28'
+  };
+  var IS_GROUP = !!GROUP[PAGE];
+  for (var g in GROUP) PAGE_JOURNEY[g] = GROUP[g];
   /* Budget bands offered in the form. Exotic Luxury starts at US$6,990 per person, so its pages offer no band below that. */
   var BUDGETS = ['US$2,000 – 4,000', 'US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
   var LONG = ['US$4,000 – 7,000', 'US$7,000 – 12,000', 'US$12,000 or more', 'Not sure yet'];
@@ -118,21 +126,21 @@
     if (drawer) return;
     var st = el('style'); st.textContent = CSS + (document.querySelector('link[href*="styles.css"]') ? '' : FALLBACK); document.head.appendChild(st);
 
-    tab = el('button', 'tpe-tab'); tab.type = 'button'; tab.textContent = 'Request itinerary & price';
+    tab = el('button', 'tpe-tab'); tab.type = 'button'; tab.textContent = IS_GROUP ? 'Ask about this tour' : 'Request itinerary & price';
     tab.addEventListener('click', function () { open({}); });
 
     back = el('div', 'tpe-back'); back.addEventListener('click', close);
 
     var opts = JOURNEYS.map(function (j) { return '<option>' + j.replace(/&/g, '&amp;') + '</option>'; }).join('');
     drawer = el('aside', 'tpe-drawer');
-    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', 'Request your itinerary and price');
+    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price');
     drawer.innerHTML =
       '<button type="button" class="tpe-x" aria-label="Close">×</button>' +
-      '<h2>Request your itinerary and price</h2>' +
+      '<h2>' + (IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price') + '</h2>' +
       '<p class="tpe-sub">Tell us a little. We reply personally within one business day.</p>' +
       '<p class="tpe-for"></p>' +
       '<form action="https://formsubmit.co/' + TO + '" method="POST">' +
-        '<input type="hidden" name="_subject" value="Private India enquiry from travelpals.us" />' +
+        '<input type="hidden" name="_subject" value="' + (IS_GROUP ? 'Group tour question from travelpals.us' : 'Private India enquiry from travelpals.us') + '" />' +
         '<input type="hidden" name="_cc" value="' + CC + '" />' +
         '<input type="hidden" name="_template" value="table" />' +
         '<input type="hidden" name="_captcha" value="false" />' +
@@ -147,14 +155,15 @@
           '<div class="field"><label for="tpe-phone">Phone (optional)</label><input id="tpe-phone" type="tel" name="Phone" placeholder="+1 555 555 5555" autocomplete="tel" /></div>' +
         '</div>' +
         '<div class="tpe-two">' +
-          '<div class="field"><label for="tpe-when">When would you travel?</label><input id="tpe-when" type="text" name="Travel dates" placeholder="e.g. October 2027" /></div>' +
+          '<div class="field"><label for="tpe-when">' + (IS_GROUP ? 'Departure you prefer' : 'When would you travel?') + '</label><input id="tpe-when" type="text" name="Travel dates" placeholder="' + (IS_GROUP ? 'Date, or flexible' : 'e.g. October 2027') + '" /></div>' +
           '<div class="field"><label for="tpe-pax">Travellers</label><select id="tpe-pax" name="Travellers"><option>2</option><option>1</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>' +
         '</div>' +
-        '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
-          '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
-        '<div class="field"><label for="tpe-journey">Journey</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
-        '<div class="field"><label for="tpe-msg">Anything you would love to see or do?</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="Palaces, tigers, textiles, food, a special occasion…"></textarea></div>' +
-        '<button type="submit" class="btn">Request a detailed itinerary with price →</button>' +
+        (IS_GROUP ? '' : '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
+          '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>') +
+        '<div class="field"><label for="tpe-journey">' + (IS_GROUP ? 'Tour' : 'Journey') + '</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
+        '<div class="field"><label for="tpe-msg">' + (IS_GROUP ? 'Your question' : 'Anything you would love to see or do?') + '</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="' +
+          (IS_GROUP ? 'Availability, single rooms, flights, extending your stay…' : 'Palaces, tigers, textiles, food, a special occasion…') + '"></textarea></div>' +
+        '<button type="submit" class="btn">' + (IS_GROUP ? 'Send my question →' : 'Request a detailed itinerary with price →') + '</button>' +
         '<p class="tpe-msg" role="status" style="display:none;margin:12px 0 0;padding:10px 14px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#14213D;"></p>' +
         '<p class="tpe-fine">No obligation. We never share your details.</p>' +
       '</form>';
@@ -185,9 +194,9 @@
       var notes = [['Message', v('Message')], ['Budget per person', v('Budget per person')], ['Travellers', v('Travellers')], ['Planner answers', v('Planner answers')]]
         .filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ': ' + l[1]; }).join('\n');
       fileLead({
-        name: v('Name'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: 'Itinerary request · ' + PAGE,
+        name: v('Name'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: (IS_GROUP ? 'Tour question · ' : 'Itinerary request · ') + PAGE,
         destinations: v('Journey of interest'), approx_dates: v('Travel dates'), party_size: parseInt(v('Travellers'), 10) || '',
-        budget_min: money[0] || '', budget_max: money[1] || '', trip_type: 'Private journey', notes: notes
+        budget_min: money[0] || '', budget_max: money[1] || '', trip_type: IS_GROUP ? 'Group tour' : 'Private journey', notes: notes
       }).then(function (j) {
         if (j.repeat) emailCopy(form);
         form.style.display = 'none'; drawer.querySelector('.tpe-for').style.display = 'none';
@@ -213,7 +222,7 @@
     if (journey) setJourney(journey);
     form.elements['Planner answers'].value = o.brief || '';
     var note = drawer.querySelector('.tpe-for');
-    if (journey && journey !== 'Help me decide') { note.innerHTML = 'Your starting point: <b></b>. We will tailor it to you.'; note.querySelector('b').textContent = ALIAS[journey] || journey; note.style.display = 'block'; }
+    if (journey && journey !== 'Help me decide') { note.innerHTML = IS_GROUP ? 'You are asking about: <b></b>.' : 'Your starting point: <b></b>. We will tailor it to you.'; note.querySelector('b').textContent = ALIAS[journey] || journey; note.style.display = 'block'; }
     else note.style.display = 'none';
     lastFocus = document.activeElement;
     document.documentElement.classList.add('tpe-open');
@@ -253,6 +262,15 @@
     ['Like what you see so far?', 'Request itinerary & price'],
     ['Not quite right? We will redraw it around you.', 'Tell us what to change'],
     ['Ready to see it on paper, day by day, with a price?', 'Send me the itinerary']
+  ];
+  if (IS_GROUP) ASKS = [
+    ['Is there still a place on the date you want?', 'Check availability'],
+    ['Travelling on your own? Ask about single rooms and sharing.', 'Ask about rooms'],
+    ['A question about the hotels, the pace or the weather?', 'Ask us anything'],
+    ['Thinking of a few more days before or after the tour?', 'Ask about extensions'],
+    ['Not sure about flights, visas or what to pack?', 'Ask the people who run it'],
+    ['Would you prefer this route privately, on your own dates?', 'Ask for a private version'],
+    ['Something we have not answered yet?', 'Send us your question']
   ];
   function isDark(node) {
     for (; node && node.nodeType === 1; node = node.parentNode) {
