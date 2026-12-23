@@ -130,14 +130,14 @@
     '.tpe-map .land{fill:rgba(216,194,138,.085);stroke:#D8C28A;stroke-width:1.2;stroke-linejoin:round}.tpe-map .bord{fill:none;stroke:rgba(216,194,138,.26);stroke-width:.7}' +
     '.tpe-pin{cursor:pointer;outline:none}.tpe-pin .hit{fill:transparent}.tpe-pin .halo{fill:rgba(227,185,76,.2);transition:r .25s,fill .25s}.tpe-pin .dot{fill:#E3B94C;stroke:#FFF1BE;stroke-width:1.2}' +
     '.tpe-pin .lab{font-family:var(--display,Georgia,serif);font-size:19px;fill:#F4F0E6;paint-order:stroke;stroke:#14213D;stroke-width:5px;stroke-linejoin:round;transition:fill .25s}' +
-    '.tpe-map{position:relative}.tpe-tip{display:none;position:absolute;z-index:3;width:max-content;max-width:min(400px,100%);padding:18px 22px 20px;background:linear-gradient(160deg,#FBF8F0,#F1EADB);color:#14213D;border:1px solid #B8924A;border-radius:4px;box-shadow:0 26px 60px -18px rgba(0,0,0,.75),inset 0 0 0 4px #FBF8F0,inset 0 0 0 5px rgba(184,146,74,.45);pointer-events:none;text-align:left}' +
+    '.tpe-map{position:relative}.tpe-tip{display:none;position:absolute;z-index:3;width:max-content;max-width:min(400px,100%);padding:18px 22px 20px;background:linear-gradient(160deg,#FBF8F0,#F1EADB);color:#14213D;border:1px solid #B8924A;border-radius:4px;box-shadow:0 26px 60px -18px rgba(0,0,0,.75),inset 0 0 0 4px #FBF8F0,inset 0 0 0 5px rgba(184,146,74,.45);text-align:left}' +
     '.tpe-tip.on{display:block}.tpe-tip-c{font-family:var(--display,Georgia,serif);font-size:24px;line-height:1.15}.tpe-tip-w{margin-top:6px;font-family:var(--caps,sans-serif);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#8A6A2A}' +
     '.tpe-tip-row{display:flex;align-items:center;gap:20px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(184,146,74,.5)}.tpe-tip-t{min-width:0}' +
     '.tpe-tip-v{font-family:var(--serif,Georgia,serif);font-style:italic;font-size:17.5px;line-height:1.4}.tpe-tip-h{margin-top:7px;font-family:var(--caps,sans-serif);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A5674}' +
     '.tpe-tip-b{flex:none;text-align:center;padding:9px 16px 11px;border:1px solid #B8924A;outline:1px dashed rgba(184,146,74,.6);outline-offset:-5px}.tpe-tip-b span{display:block;font-family:var(--caps,sans-serif);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#8A6A2A}' +
     '.tpe-tip-b b{display:block;margin-top:2px;font-family:var(--display,Georgia,serif);font-weight:400;font-size:40px;line-height:1;color:#14213D}' +
-    '.tpe-tip-go{display:none;width:100%;margin-top:16px;padding:13px 10px;border:0;border-radius:2px;background:linear-gradient(180deg,#E9CF8A,#B8924A);color:#14213D;font-family:var(--caps,sans-serif);font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-align:center}' +
-    '@media (hover:none),(pointer:coarse){.tpe-tip{pointer-events:auto}.tpe-tip-go{display:block}}' +
+    '.tpe-tip-go{display:block;width:100%;margin-top:16px;padding:13px 10px;border:0;border-radius:2px;background:linear-gradient(180deg,#E9CF8A,#B8924A);color:#14213D;font-family:var(--caps,sans-serif);font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;text-align:center}' +
+    '.tpe-tip-go:hover,.tpe-tip-go:focus-visible{background:linear-gradient(180deg,#F3DFA6,#C9A256);outline:none}' +
     '.tpe-pin .sub{font-family:var(--caps,sans-serif);font-weight:600;letter-spacing:.16em;text-transform:uppercase;fill:#E3C77E;paint-order:stroke;stroke:#14213D;stroke-width:4px;stroke-linejoin:round}.tpe-pin:hover .lab,.tpe-pin:focus-visible .lab{fill:#F1D37A;text-decoration:underline}.tpe-pin.is-on .lab{fill:#F1D37A}.tpe-pin:hover .halo,.tpe-pin:focus-visible .halo,.tpe-pin.is-on .halo{r:17px;fill:rgba(227,185,76,.38)}' +
     '.tpe-pick.is-map{padding-top:36px;padding-bottom:26px}.tpe-pick.is-map .tpe-pick-head{margin-bottom:10px}.tpe-pick.is-map .tpe-pick-head h2{margin-top:10px}.tpe-pick.is-map .tpe-pick-rule{margin:14px auto 12px}.tpe-pick.is-map .tpe-pick-foot{display:none}' +
     '@media (max-width:760px){.tpe-map{max-width:none}.tpe-pin .lab{stroke-width:9px}.tpe-pin .sub{letter-spacing:.02em;text-transform:none;font-weight:500;stroke-width:7px}.tpe-pin .dot{r:11px;stroke-width:2.5px}.tpe-pin .halo{r:19px}.tpe-pin:hover .halo{r:24px}.tpe-pick.is-map{padding:70px 10px 36px}.tpe-pick.is-map .tpe-pick-head{padding:0 10px;margin-bottom:26px}}' +
@@ -395,16 +395,19 @@
             (r.booth ? '<div class="tpe-tip-b"><span>Booth</span><b>' + esc(r.booth) + '</b></div>' : '') + '</div>' +
             '<button type="button" class="tpe-tip-go tpe-pick-card" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '">Choose a time →</button>';
           tip.classList.add('on');
-          var m = map.getBoundingClientRect(), d = g.querySelector('.dot').getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-          var cx = d.left + d.width / 2 - m.left, cy = d.top + d.height / 2 - m.top;
-          var left = Math.max(0, Math.min(m.width - w, cx - w / 2)), above = cy - h - 22 >= -40;
-          tip.style.left = left + 'px'; tip.style.top = (above ? cy - h - 22 : cy + 26) + 'px';
+          /* above the city and its lines when there is room in the window, otherwise below them: never over the city itself */
+          var m = map.getBoundingClientRect(), d = g.querySelector('.dot').getBoundingClientRect(), gr = g.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+          var cx = d.left + d.width / 2 - m.left, left = Math.max(0, Math.min(m.width - w, cx - w / 2));
+          var above = gr.top - h - 4 >= box.getBoundingClientRect().top + 8;
+          tip.style.left = left + 'px'; tip.style.top = (above ? gr.top - h - 4 : gr.bottom + 4) - m.top + 'px';
         };
         box._tipFor = tipFor;
-        box.addEventListener('mouseover', function (e) { if (touch()) return; var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g) tipFor(g); });
-        box.addEventListener('mouseout', function (e) { if (touch()) return; var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) tipFor(null); });
+        /* with a mouse the tile stays a moment after the pointer leaves the city, long enough to reach its button */
+        var away = 0, stay = function () { clearTimeout(away); }, leave = function () { clearTimeout(away); away = setTimeout(function () { tipFor(null); }, 320); };
+        box.addEventListener('mouseover', function (e) { if (touch() || !e.target.closest) return; var g = e.target.closest('g.tpe-pin'); if (g) { stay(); tipFor(g); } else if (e.target.closest('.tpe-tip')) stay(); });
+        box.addEventListener('mouseout', function (e) { if (touch() || !e.target.closest) return; var g = e.target.closest('g.tpe-pin, .tpe-tip'); if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) leave(); });
         box.addEventListener('focusin', function (e) { if (touch()) return; var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g) tipFor(g); });
-        box.addEventListener('focusout', function (e) { if (!touch() && e.target.closest && e.target.closest('g.tpe-pin')) tipFor(null); });
+        box.addEventListener('focusout', function (e) { if (!touch() && e.target.closest && e.target.closest('g.tpe-pin, .tpe-tip') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.tpe-tip'))) leave(); });
         box.addEventListener('click', function (e) { if (touch() && !(e.target.closest && e.target.closest('g.tpe-pin, .tpe-tip'))) tipFor(null); });
         box.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } }); }
     } else box.innerHTML = head +
