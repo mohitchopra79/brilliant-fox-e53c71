@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter+Tight:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="styles.css?v=38">
-<link rel="stylesheet" href="renewal-retreat.css?v=2">
+<link rel="stylesheet" href="renewal-retreat.css?v=3">
 <link rel="preload" as="image" href="images/renewal/hero-canopy.jpg">
 <meta name="description" content="The Renewal Retreat: ten days of somatic movement, restorative yoga and nature in Costa Rica with Tara Campbell — the thermal canyon of Río Perdido and beachfront Hotel Nantipa in Santa Teresa. 16–25 July 2027." />
 <link rel="canonical" href="https://travelpals.us/renewal-retreat.html" />
@@ -117,10 +117,13 @@
 </nav>
 
 <!-- ============ WHY COSTA RICA ============ -->
-<section class="rr-sec rr-ivory rr-why" id="why">
-  <div class="rr-wrap rr-why-inner rr-reveal">
+<!-- Not shown in the page itself: a tab stays with the visitor as they scroll, and opens this note. -->
+<button type="button" class="rr-why-tab" aria-haspopup="dialog" aria-controls="why"><i></i>Why Costa Rica?</button>
+<div class="rr-why" id="why" role="dialog" aria-modal="true" aria-labelledby="rr-why-title" hidden>
+  <div class="rr-why-inner" tabindex="-1">
+    <button type="button" class="rr-why-x" aria-label="Close">×</button>
     <div class="rr-caps rr-gold-d">A note from Travel Pals</div>
-    <h2 class="rr-h2 rr-h2-lg">Why Costa Rica, from a company that knows <em>India?</em></h2>
+    <h2 class="rr-h2 rr-h2-lg" id="rr-why-title">Why Costa Rica, from a company that knows <em>India?</em></h2>
     <div class="rr-orn"><span></span><i></i><span></span></div>
     <div class="rr-prose">
       <p>For more than thirty years, Travel Pals has done one thing: shown travellers India the way we would show it to a friend. So it is fair to ask why our newest journey is on the other side of the world.</p>
@@ -129,7 +132,7 @@
       <p>A place worth sharing, partners we trust, and the right person to guide it. When those three line up, a journey all but plans itself. <strong>The Renewal Retreat</strong> is the result, and we are delighted to offer it to our travellers. India remains our home; this is simply somewhere else we would take a friend.</p>
     </div>
   </div>
-</section>
+</div>
 
 <!-- ============ I · THE JOURNEY ============ -->
 <section class="rr-sec rr-cream" id="journey">
@@ -776,6 +779,21 @@
   <div class="container footer-bottom"><span>© 2026 Travel Pals · Atithi Devo Bhava</span><span>Curated with care · North America · India</span><span><a href="privacy.html">Privacy Policy</a></span></div>
 </footer>
 
+<script>
+(function(){
+  var tab = document.querySelector('.rr-why-tab'), box = document.getElementById('why');
+  if (!tab || !box) return;
+  var inner = box.querySelector('.rr-why-inner'), last = null;
+  function open(){ last = document.activeElement; box.hidden = false; box.scrollTop = 0; document.documentElement.classList.add('rr-why-open');
+    requestAnimationFrame(function(){ box.classList.add('is-in'); }); try { inner.focus({ preventScroll: true }); } catch (e) {} }
+  function close(){ box.classList.remove('is-in'); document.documentElement.classList.remove('rr-why-open');
+    setTimeout(function(){ box.hidden = true; }, 300); if (last && last.focus) { try { last.focus({ preventScroll: true }); } catch (e) {} } }
+  tab.addEventListener('click', open);
+  box.addEventListener('click', function(e){ if (e.target === box || e.target.closest('.rr-why-x')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) close(); });
+  if (location.hash === '#why') open();
+})();
+</script>
 <script src="enquire.js?v=13" defer></script>
 </body>
 </html>
