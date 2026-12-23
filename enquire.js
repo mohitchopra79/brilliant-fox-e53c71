@@ -126,6 +126,13 @@
     '.tpe-pick-booth span{display:block;font-family:var(--caps,inherit);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#D8C28A}' +
     '.tpe-pick-booth b{display:block;margin-top:3px;font-family:var(--display,Georgia,serif);font-weight:400;font-size:27px;line-height:1;color:#F4F0E6}' +
     '.tpe-pick-foot{text-align:center;margin:30px auto 0;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:15.5px;color:rgba(244,240,230,.7)}' +
+    '.tpe-map{max-width:min(1060px,calc((100vh - 340px)*1.6));margin:0 auto}.tpe-map svg{display:block;width:100%;height:auto;overflow:visible}' +
+    '.tpe-map .land{fill:rgba(216,194,138,.085);stroke:#D8C28A;stroke-width:1.2;stroke-linejoin:round}.tpe-map .bord{fill:none;stroke:rgba(216,194,138,.26);stroke-width:.7}' +
+    '.tpe-pin{cursor:pointer;outline:none}.tpe-pin .hit{fill:transparent}.tpe-pin .halo{fill:rgba(227,185,76,.2);transition:r .25s,fill .25s}.tpe-pin .dot{fill:#E3B94C;stroke:#FFF1BE;stroke-width:1.2}' +
+    '.tpe-pin .lab{font-family:var(--display,Georgia,serif);font-size:19px;fill:#F4F0E6;paint-order:stroke;stroke:#14213D;stroke-width:5px;stroke-linejoin:round;transition:fill .25s}' +
+    '.tpe-pin:hover .lab,.tpe-pin:focus-visible .lab{fill:#F1D37A;text-decoration:underline}.tpe-pin:hover .halo,.tpe-pin:focus-visible .halo{r:17px;fill:rgba(227,185,76,.38)}' +
+    '.tpe-pick.is-map{padding-top:36px;padding-bottom:26px}.tpe-pick.is-map .tpe-pick-head{margin-bottom:10px}.tpe-pick.is-map .tpe-pick-head h2{margin-top:10px}.tpe-pick.is-map .tpe-pick-rule{margin:14px auto 12px}.tpe-pick.is-map .tpe-pick-foot{display:none}' +
+    '@media (max-width:760px){.tpe-map{max-width:none}.tpe-pin .lab{font-size:30px;stroke-width:9px}.tpe-pin .dot{r:11px;stroke-width:2.5px}.tpe-pin .halo{r:19px}.tpe-pin:hover .halo{r:24px}.tpe-pick.is-map{padding:70px 10px 36px}.tpe-pick.is-map .tpe-pick-head{padding:0 10px;margin-bottom:26px}}' +
     '.tpe-cal-back{display:none;position:absolute;top:-17px;left:22px;z-index:2;height:36px;padding:0 18px;border-radius:18px;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-family:var(--caps,inherit);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
     '.tpe-cal-back:hover,.tpe-cal-back:focus-visible{background:#B8924A;color:#14213D;outline:none}' +
     '.tpe-cal.has-back .tpe-cal-back{display:block}' +
@@ -334,19 +341,39 @@
   function picker() {
     var rows = [].slice.call(document.querySelectorAll('.shows .show')).map(function (li) {
       var a = li.querySelector('[data-calendly]'), q = function (s) { var n = li.querySelector(s); return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
-      return a && { url: a.getAttribute('data-calendly'), title: a.getAttribute('data-meet') || '', no: q('.show-no'), city: q('.show-where h3'), when: q('.show-when .d'), year: (q('.show-when .y').match(/\d{4}/) || [''])[0], venue: q('.show-where p'), booth: q('.show-booth .n') };
+      return a && { url: a.getAttribute('data-calendly'), title: a.getAttribute('data-meet') || '', no: q('.show-no'), city: q('.show-where h3'), when: q('.show-when .d'), year: (q('.show-when .y').match(/\d{4}/) || [''])[0], venue: q('.show-where p'), booth: q('.show-booth .n'), xy: /^\d+,\d+$/.test(li.getAttribute('data-xy') || '') ? li.getAttribute('data-xy').split(',').map(Number) : null, lab: li.getAttribute('data-lab') || '' };
     }).filter(Boolean);
     if (!rows.length) return false;
     calendar('about:blank', '');
     cal.querySelector('iframe').src = 'about:blank';
-    cal.querySelector('.tpe-pick').innerHTML =
-      '<div class="tpe-pick-head"><div class="tpe-pick-k">Fix a Time · Fifteen Minutes, One to One</div><h2>Choose your show, <em>then your time.</em></h2><div class="tpe-pick-rule"></div>' +
-      '<p>Pick the city nearest you and reserve fifteen minutes with Mohit at the Travel Pals booth. No charge, and no obligation.</p></div>' +
+    var head = '<div class="tpe-pick-head"><div class="tpe-pick-k">Fix a Time · Fifteen Minutes, One to One</div><h2>Choose your show, <em>then your time.</em></h2><div class="tpe-pick-rule"></div>' +
+      '<p>Choose the city nearest you and reserve fifteen minutes with Mohit at the Travel Pals booth. No charge, and no obligation.</p></div>';
+    var foot = '<p class="tpe-pick-foot">Atithi Devo Bhava: the guest is God.</p>';
+    var M = window.tpUSMap, box = cal.querySelector('.tpe-pick');
+    var mapped = M && rows.every(function (r) { return r.xy; });
+    box.classList.toggle('is-map', !!mapped);
+    if (mapped) {
+      /* the shows on a map of the United States: a gold pin and the city's name, and a click on either opens that show's calendar.
+         A row may say where its name sits (data-lab="left" or "below") when the default would run into a neighbour. */
+      box.innerHTML = head + '<div class="tpe-map"><svg viewBox="0 0 ' + M.w + ' ' + M.h + '" role="group" aria-label="Map of the United States with the shows marked">' +
+        '<path class="land" d="' + M.land + '"/><path class="bord" d="' + M.borders + '"/>' + rows.map(function (r) {
+          var x = r.xy[0], y = r.xy[1], pos = r.lab || (x > M.w * 0.7 ? 'left' : 'right'), below = pos === 'below';
+          var edge = below && x < 130, lx = edge ? 2 : below ? x : x + (pos === 'left' ? -20 : 20), an = edge ? 'start' : below ? 'middle' : pos === 'left' ? 'end' : 'start';
+          var words = r.city.split(' '), lines = [r.city];
+          if (r.city.length > 14 && words.length > 2) { var h = Math.ceil(words.length / 2); lines = [words.slice(0, h).join(' '), words.slice(h).join(' ')]; }
+          var top = below ? 1.55 : 0.34 - (lines.length - 1) * 0.55;
+          return '<g class="tpe-pin tpe-pick-card" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '" tabindex="0" role="button" aria-label="' + esc(r.city + ', ' + r.when + ': choose a time') + '">' +
+            '<circle class="hit" cx="' + x + '" cy="' + y + '" r="26"/><circle class="halo" cx="' + x + '" cy="' + y + '" r="12"/><circle class="dot" cx="' + x + '" cy="' + y + '" r="6"/>' +
+            '<text class="lab" x="' + lx + '" y="' + y + '" text-anchor="' + an + '">' + lines.map(function (s, k) { return '<tspan x="' + lx + '" dy="' + (k ? 1.1 : top) + 'em">' + esc(s) + '</tspan>'; }).join('') + '</text></g>';
+        }).join('') + '</svg></div>' + foot;
+      if (!box.getAttribute('data-keys')) { box.setAttribute('data-keys', '1');
+        box.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('g.tpe-pin'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } }); }
+    } else box.innerHTML = head +
       '<div class="tpe-pick-grid">' + rows.map(function (r) {
         return '<button type="button" class="tpe-pick-card" data-url="' + esc(r.url) + '" data-title="' + esc(r.title) + '"><span class="tpe-pick-no">' + esc(r.no) + '</span>' +
           '<span><span class="tpe-pick-city">' + esc(r.city) + '</span><span class="tpe-pick-when">' + esc(r.when) + (r.year ? ' · ' + esc(r.year) : '') + '</span><span class="tpe-pick-venue">' + esc(r.venue) + '</span><span class="tpe-pick-go">Choose a time →</span></span>' +
           (r.booth ? '<span class="tpe-pick-booth"><span>Booth</span><b>' + esc(r.booth) + '</b></span>' : '') + '</button>';
-      }).join('') + '</div><p class="tpe-pick-foot">Atithi Devo Bhava: the guest is God.</p>';
+      }).join('') + '</div>' + foot;
     cal.classList.add('is-pick'); cal.querySelector('.tpe-pick').scrollTop = 0;
     return true;
   }
