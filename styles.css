@@ -1354,3 +1354,9 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 @media (max-width: 1100px) {
   .nav-dropdown-groups .nav-dropdown-menu a { font-size: 16.5px !important; white-space: normal; opacity: 1; }
 }
+
+/* Country headings inside the Group Tours menu (India, Costa Rica). */
+.nav-dropdown-menu li.nav-region { font-family: var(--caps); font-size: 10px; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-deep); padding: 14px 14px 4px; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.nav-dropdown-menu li.nav-region::after { content: ""; flex: 1; height: 1px; background: rgba(184,146,74,0.4); }
+.nav-dropdown-menu li.nav-region:not(:first-child) { margin-top: 6px; padding-top: 18px; }
+.nav-dropdown-menu li.nav-region + li { border-top: 0; }
