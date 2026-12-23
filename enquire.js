@@ -97,9 +97,9 @@
     '.tpe-link:hover,.tpe-link:focus-visible{color:#9E532B;border-color:#9E532B;outline:none}' +
     '.tpe-link.tpe-gold{color:#E3C77E;border-color:rgba(227,199,126,.6)}.tpe-link.tpe-gold:hover,.tpe-link.tpe-gold:focus-visible{color:#FFF1C4;border-color:#FFF1C4}' +
     '.tpe-link-row{text-align:center;margin:34px 0 0}' +
-    '.tpe-cal{position:fixed;inset:0;z-index:980;display:none;align-items:center;justify-content:center;background:rgba(10,16,32,.72);padding:26px}' +
+    '.tpe-cal{position:fixed;inset:0;z-index:980;display:none;align-items:center;justify-content:center;background:rgba(10,16,32,.72);padding:22px 26px}' +
     '.tpe-cal-open .tpe-cal{display:flex}.tpe-cal-open,.tpe-cal-open body{overflow:hidden}' +
-    '.tpe-cal-box{position:relative;width:min(1120px,100%);height:min(860px,100%);background:#fff;border:1px solid #B8924A;border-radius:6px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}' +
+    '.tpe-cal-box{position:relative;width:min(1480px,100%);height:min(960px,100%);background:#fff;border:1px solid #B8924A;border-radius:6px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}' +
     '.tpe-cal-box iframe{display:block;width:100%;height:100%;border:0;border-radius:6px}' +
     '.tpe-cal-x{position:absolute;top:-17px;right:-17px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-size:26px;line-height:1;cursor:pointer;' +
     'display:flex;align-items:center;justify-content:center;padding:0 0 3px;box-shadow:0 8px 22px -6px rgba(0,0,0,.6)}' +
