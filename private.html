@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Private India Tours — Tailor-Made Luxury Journeys | Travel Pals</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="styles.css?v=39">
   <meta name="description" content="Tailor-made private India tours by Travel Pals: design your own journey through Rajasthan, Kerala, the Himalayas and more, at your own pace." />
   <link rel="canonical" href="https://travelpals.us/private.html" />
@@ -96,98 +96,100 @@
   ]
 }
 </script>
-<!-- Page refinement: a finer display face, larger type and more generous spacing, on this page only -->
+<!-- Private journeys page: layout and type for the sections above the itineraries -->
 <style>
-.pj-page > section { --display: 'Cormorant Garamond', 'Libre Baskerville', Baskerville, Georgia, serif; }
-/* headings */
-.pj-page > section h1, .pj-page > section h2, .pj-page > section h3, .pj-page > section h4 { font-weight: 500; letter-spacing: 0; line-height: 1.12; }
-.pj-page > section h1 { font-size: clamp(46px, 6.2vw, 88px) !important; line-height: 1.04; max-width: 15ch !important; }
-.pj-page > section h1 em { font-family: var(--display) !important; font-weight: 500 !important; }
-.pj-page > section h2 { font-size: clamp(34px, 3.7vw, 56px) !important; }
-.pj-page > section h2 em { font-style: italic; color: var(--gold-deep); }
-.pj-page > section.voices h2 em, .pj-page > section.atelier h2 em, .pj-page > section.bleed h2 em { color: var(--gold-soft); }
-.pj-page > section.evisa-band h2 { font-size: clamp(30px, 2.9vw, 44px) !important; }
-.pj-page > section h3[style] { font-size: clamp(30px, 2.7vw, 40px) !important; font-weight: 500 !important; }
-.pj-page > section .highlight h4 { font-size: 25px; line-height: 1.18; margin-bottom: 12px; }
-.pj-page > section .ext-card h4 { font-size: 34px; }
-/* small labels and intros */
-.pj-page > section .eyebrow { font-size: 12.5px; letter-spacing: 0.34em; font-weight: 600; }
-.pj-page > section .sec-head .eyebrow { display: inline-flex; align-items: center; gap: 18px; margin-bottom: 6px; }
-.pj-page > section .sec-head .eyebrow::before, .pj-page > section .sec-head .eyebrow::after { content: ""; width: 38px; height: 1px; background: currentColor; opacity: 0.45; }
-.pj-page > section .lede { font-size: clamp(17.5px, 1.32vw, 20.5px); line-height: 1.75; }
-.pj-page > section .sec-head .lede { max-width: 60ch; }
-.pj-page > section .sec-head { margin-bottom: 60px; }
-.pj-page > section .sec-head h2 { margin-bottom: 14px; }
-.pj-page > section .hr-gold { width: 96px; height: 1px; margin: 26px auto; }
-/* breathing room */
-.pj-page > section { padding: 112px 0; }
-.pj-page > section.tight { padding: 88px 0; }
-.pj-page > .section-divider + section { padding-top: 72px; }
-.pj-page > section:has(+ .section-divider) { padding-bottom: 72px; }
-.pj-page > section.tour-hero, .pj-page > section.bleed { padding: 0; }
-.pj-page > section.bleed > .container { padding-top: 150px; padding-bottom: 150px; }
-.pj-page > section.tour-hero .container { padding-bottom: 76px; }
-.pj-page > section.tour-hero .crumb { letter-spacing: 0.34em; margin-bottom: 22px; }
-.pj-page > section.tour-hero .lede { font-size: clamp(18px, 1.45vw, 22px); max-width: 54ch !important; }
-.pj-page > section.voices { padding: 128px 0 132px; }
-.pj-page > section.places { padding: 128px 0; }
-/* cards */
-.pj-page > section .highlight { padding: 40px 34px 38px; border-color: rgba(184,146,74,0.34); border-radius: 0; box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 18px 40px -30px rgba(20,33,61,0.35); }
-.pj-page > section .highlight p { font-size: 17px; line-height: 1.7; }
-.pj-page > section .highlight .num { font-family: var(--caps); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 18px; }
-.pj-page > section .ext-card p { font-size: 17px; line-height: 1.7; }
-.pj-page > section .ext-card .ext-body { padding: 42px 42px 44px; }
-.pj-page > section .ext-card .ext-img { height: 280px; }
-.pj-page > section .ext-card .ext-meta div .v { font-size: 21px; font-weight: 500; }
-.pj-page > section .ext-grid { gap: 40px; margin-top: 64px; }
-/* the letter */
-.pj-page .pj-letter p { font-size: 19.5px; line-height: 1.85; margin-bottom: 26px; }
-.pj-page .pj-letter p.first { font-family: var(--display); font-weight: 500; font-size: clamp(25px, 2.1vw, 31px); line-height: 1.42; color: var(--ink); margin-bottom: 34px; }
-.pj-page .pj-letter p.first::first-letter { float: left; font-size: 3.5em; line-height: 0.82; padding: 6px 8px 0 0; color: var(--gold-deep); font-weight: 500; }
-.pj-page .pj-letter .sig { font-size: 36px; font-weight: 500; margin-top: 46px; }
-.pj-page .pj-creds { margin-top: 88px; }
-.pj-page .pj-creds div { padding: 34px 18px; }
-.pj-page .pj-creds b { font-size: 34px; font-weight: 500; }
-/* guests' words and detail */
-.pj-page .voice-lead { margin: 12px auto 76px; }
-.pj-page .voice-lead blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(27px, 3vw, 42px); line-height: 1.32; }
-.pj-page .voice { padding: 48px 38px 40px; }
-.pj-page .voices-grid { gap: 30px; }
-.pj-page .voice .trip, .pj-page .voice-lead .trip, .pj-page .pj-detail-quote .trip { font-family: var(--serif); }
-.pj-page .voices-rated { font-size: 27px; font-weight: 500; margin-top: 64px; }
-.pj-page .voices-note { font-size: 18px; line-height: 1.8; }
-.pj-page .pj-detail-grid { gap: 72px; margin-top: 64px; }
-.pj-page .pj-detail-quote { padding: 68px 52px; }
-.pj-page .pj-detail-quote blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.38; }
-.pj-page .pj-detail-quote blockquote + blockquote { font-size: 22px; }
-.pj-page .pj-detail-list li { padding: 26px 0; }
-.pj-page .pj-detail-list h4 { font-size: 26px; }
+.pj-page section.pj-sec { padding: 104px 0; background: var(--paper); }
+.pj-page section.pj-sec h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.18; letter-spacing: -0.012em; }
+.pj-page section.pj-sec .sec-head { margin-bottom: 60px; }
+.pj-page section.pj-sec .sec-head h2 { max-width: 24ch; margin: 14px auto 10px; }
+.pj-page section.pj-sec .sec-head .lede { font-size: 19px; line-height: 1.7; max-width: 62ch; }
+.pj-page section.pj-sec .hr-gold { width: 72px; }
+.pj-page > section:not(.evisa-band):not(.tour-hero) .sec-head h2:not([style*="font-size"]), .pj-page > section.bleed h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.18; letter-spacing: -0.012em; }
+/* letter */
+.pj-letter-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 88px; align-items: start; max-width: 1160px; margin: 0 auto; }
+.pj-photo { margin: 0 0 0 22px; position: sticky; top: 112px; }
+.pj-photo-frame { position: relative; }
+.pj-photo-frame::before { content: ""; position: absolute; inset: 22px 22px -22px -22px; border: 1px solid var(--gold); }
+.pj-photo img { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 38% 50%; box-shadow: 0 30px 60px -34px rgba(20,33,61,0.55); }
+.pj-photo figcaption { margin-top: 42px; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted); }
+.pj-letter h2 { margin: 14px 0 0; max-width: 16ch; }
+.pj-letter .hr-gold { margin: 26px 0 30px; }
+.pj-letter p { font-size: 18.5px; line-height: 1.8; color: var(--ink-soft); margin: 0 0 22px; max-width: 60ch; }
+.pj-letter p.lead { font-family: var(--serif); font-size: 21.5px; line-height: 1.62; color: var(--ink); margin-bottom: 26px; }
+.pj-letter .sig { margin-top: 38px; font-family: var(--display); font-style: italic; font-size: 27px; color: var(--ink); }
+.pj-letter .sig span { display: block; margin-top: 8px; font-family: var(--sans); font-style: normal; font-size: 15px; color: var(--gold-deep); letter-spacing: 0.04em; }
+/* credentials */
+.pj-page section.pj-creds-band { background: var(--ink); padding: 0; }
+.pj-creds { display: grid; grid-template-columns: repeat(5, 1fr); }
+.pj-creds div { padding: 46px 22px 44px; text-align: center; }
+.pj-creds div + div { border-left: 1px solid rgba(216,194,138,0.22); }
+.pj-creds b { display: block; white-space: nowrap; font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--gold-soft); margin-bottom: 10px; }
+.pj-creds span { display: block; font-size: 15px; line-height: 1.5; color: rgba(244,240,230,0.82); max-width: 20ch; margin: 0 auto; }
+/* four reasons */
+.pj-page section.pj-why { background: var(--linen); }
+.pj-why-grid { display: grid; grid-template-columns: 4fr 7fr; gap: 88px; align-items: start; max-width: 1160px; margin: 0 auto; }
+.pj-why-head h2 { margin: 14px 0 0; }
+.pj-why-head .hr-gold { margin: 26px 0 26px; }
+.pj-why-head p { font-size: 18.5px; line-height: 1.75; color: var(--ink-soft); }
+.pj-why-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.pj-why-list > div { border-top: 1px solid rgba(184,146,74,0.55); padding: 28px 0 40px; }
+.pj-why-list h4 { font-size: 23px; margin-bottom: 12px; }
+.pj-why-list p { font-size: 17.5px; line-height: 1.7; color: var(--ink-soft); }
+/* attention to detail */
+.pj-page section.pj-detail { background: var(--paper); }
+.pj-page .pj-detail-grid { gap: 72px; margin-top: 0; align-items: start; }
+.pj-page .pj-detail-quote { position: sticky; top: 108px; padding: 60px 46px; }
+.pj-page .pj-detail-quote blockquote { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.6; }
+.pj-page .pj-detail-quote blockquote + blockquote { font-size: 17px; }
+.pj-page .pj-detail-list li { padding: 24px 0; }
+.pj-page .pj-detail-list h4 { font-size: 21px; margin-bottom: 8px; }
 .pj-page .pj-detail-list p { font-size: 17.5px; line-height: 1.7; }
-.pj-page .pj-stepin .pj-promise { font-family: var(--display); font-weight: 500; font-size: clamp(23px, 2vw, 28px); line-height: 1.5; margin-top: 64px; }
-.pj-page .places-invite { padding: 84px 64px; margin-top: 96px; }
-.pj-page .places-invite h3 { font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; }
-.pj-page .places-invite p { font-size: 19px; line-height: 1.8; }
-@media (max-width: 800px) {
-  .pj-page > section { padding: 72px 0; }
-  .pj-page > section.tight { padding: 60px 0; }
-  .pj-page > .section-divider + section { padding-top: 48px; }
-  .pj-page > section:has(+ .section-divider) { padding-bottom: 48px; }
-  .pj-page > section.voices, .pj-page > section.places { padding: 84px 0; }
-  .pj-page > section.bleed > .container { padding-top: 96px; padding-bottom: 96px; }
-  .pj-page > section .sec-head { margin-bottom: 40px; }
-  .pj-page > section .sec-head .eyebrow::before, .pj-page > section .sec-head .eyebrow::after { width: 20px; }
-  .pj-page > section .sec-head .eyebrow { gap: 12px; letter-spacing: 0.26em; }
-  .pj-page > section .ext-card .ext-body { padding: 32px 26px 34px; }
-  .pj-page > section .ext-card .ext-img { height: 230px; }
-  .pj-page .pj-letter p { font-size: 18.5px; }
-  .pj-page .pj-detail-quote { padding: 48px 28px; }
-  .pj-page .places-invite { padding: 56px 26px; margin-top: 64px; }
-  .pj-page .voice-lead { margin-bottom: 52px; }
-  .pj-page .voices-rated { font-size: 22px; line-height: 1.4; }
+/* step into India */
+.pj-page section.pj-stepin { background: var(--linen); }
+.pj-step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 36px; }
+.pj-step-grid figure { margin: 0; }
+.pj-step-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pj-step-grid img[src*="block-print"] { object-position: 50% 78%; }
+.pj-step-grid figcaption { border-top: 1px solid rgba(184,146,74,0.55); margin-top: 18px; padding-top: 20px; }
+.pj-step-grid h4 { font-size: 22px; margin-bottom: 10px; }
+.pj-step-grid p { font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
+.pj-page .pj-stepin .pj-promise { max-width: 800px; margin: 72px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.75; color: var(--ink); }
+/* guests' words */
+.pj-page section.voices { padding: 112px 0 116px; }
+.voice-lead { max-width: 900px; margin: 30px auto 64px; text-align: center; }
+.voice-lead blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.3vw, 31px); line-height: 1.46; color: var(--linen); margin: 0 0 26px; }
+.voice-lead .who { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-soft); }
+.voice-lead .trip { display: block; margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 14.5px; color: rgba(244,240,230,0.7); }
+.voices-rated { text-align: center; margin: 56px 0 0; font-family: var(--display); font-size: 21px; color: var(--gold-soft); }
+.voices-note { max-width: 720px; margin: 20px auto 0; text-align: center; font-size: 17.5px; line-height: 1.75; color: rgba(244,240,230,0.82); }
+.voices-note + .voices-more { margin-top: 28px; }
+/* how it works */
+.pj-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 1160px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.pj-steps li { padding: 6px 44px 4px; }
+.pj-steps li + li { border-left: 1px solid rgba(184,146,74,0.45); }
+.pj-steps li:first-child { padding-left: 0; } .pj-steps li:last-child { padding-right: 0; }
+.pj-steps .n { display: block; font-family: var(--display); font-style: italic; font-size: 54px; line-height: 1; color: var(--gold); margin-bottom: 22px; }
+.pj-steps h4 { font-size: 23px; margin-bottom: 12px; }
+.pj-steps p { font-size: 17.5px; line-height: 1.7; color: var(--ink-soft); }
+@media (max-width: 960px) {
+  .pj-page section.pj-sec { padding: 72px 0; }
+  .pj-letter-grid, .pj-why-grid { grid-template-columns: 1fr; gap: 56px; }
+  .pj-photo { max-width: 460px; margin-left: 22px; position: relative; top: 0; order: 2; }
+  .pj-creds { grid-template-columns: repeat(2, 1fr); }
+  .pj-creds div { padding: 30px 12px; }
+  .pj-creds b { font-size: 25px; }
+  .pj-creds div + div { border-left: 0; }
+  .pj-creds div:last-child { grid-column: 1 / -1; }
+  .pj-step-grid { grid-template-columns: repeat(2, 1fr); gap: 44px 24px; }
+  .pj-page .pj-detail-quote { position: relative; top: 0; }
+  .pj-steps { grid-template-columns: 1fr; }
+  .pj-steps li { padding: 34px 0 !important; }
+  .pj-steps li + li { border-left: 0; border-top: 1px solid rgba(184,146,74,0.45); }
+  .pj-page section.voices { padding: 80px 0; }
 }
-@media (max-width: 520px) {
-  .pj-page > section .sec-head .eyebrow { display: block; }
-  .pj-page > section .sec-head .eyebrow::before, .pj-page > section .sec-head .eyebrow::after { display: none; }
+@media (max-width: 600px) {
+  .pj-why-list, .pj-step-grid { grid-template-columns: 1fr; }
+  .pj-letter p { font-size: 18px; } .pj-letter p.lead { font-size: 20px; }
 }
 </style>
 </head>
@@ -224,46 +226,33 @@
     <p class="lede" style="color:rgba(251,247,238,0.9); margin-top:20px; max-width:60ch;">Private journeys for couples, families and friends, planned for you by the family that has been welcoming travellers to India since 1996.</p>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
-<!-- WHY TRAVEL PALS -->
-<style>
-.pj-letter { max-width: 760px; margin: 0 auto; }
-.pj-letter p { font-size: 19px; line-height: 1.8; color: var(--ink-soft); margin: 0 0 22px; }
-.pj-letter p.first { font-family: var(--serif); font-size: 21px; color: var(--ink); }
-.pj-letter .sig { margin-top: 34px; font-family: var(--display); font-style: italic; font-size: 24px; color: var(--ink); }
-.pj-letter .sig span { display: block; margin-top: 8px; font-family: var(--caps); font-style: normal; font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-deep); }
-.pj-why .highlight h4 { font-size: 21px; }
-.pj-creds { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1180px; margin: 64px auto 0; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
-.pj-creds div { flex: 1 1 200px; padding: 26px 18px; text-align: center; }
-.pj-creds div + div { border-left: 1px solid rgba(184,146,74,0.35); }
-.pj-creds b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--ink); margin-bottom: 8px; }
-.pj-creds span { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.6; display: block; }
-@media (max-width: 700px) { .pj-creds div { flex-basis: 50%; } .pj-creds div + div { border-left: 0; } }
-.pj-stepin .pj-promise { max-width: 760px; margin: 48px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.75; color: var(--ink); }
-.voice-lead { max-width: 880px; margin: 40px auto 0; text-align: center; }
-.voice-lead blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 31px); line-height: 1.45; color: var(--linen); margin: 0 0 24px; }
-.voice-lead .who { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-soft); }
-.voice-lead .trip { display: block; margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 14.5px; color: rgba(244,240,230,0.7); }
-.voices-rated { text-align: center; margin: 44px 0 0; font-family: var(--display); font-size: 20px; color: var(--gold-soft); }
-.voices-note { max-width: 720px; margin: 22px auto 0; text-align: center; font-size: 17px; line-height: 1.75; color: rgba(244,240,230,0.82); }
-.voices-note + .voices-more { margin-top: 26px; }
-</style>
-<section style="background:var(--paper);">
+<!-- A LETTER FROM THE FAMILY -->
+<section class="pj-sec pj-letter-sec">
   <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow">A Word From Our Family</span>
-      <h2 style="margin-top:16px;">India is our home. <em>Let us show you around.</em></h2>
-      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+    <div class="pj-letter-grid">
+      <figure class="pj-photo">
+        <div class="pj-photo-frame"><img src="images/roag-chai-jaipur.jpg" alt="Travel Pals guests at a chai stall in Jaipur&#x27;s Pink City" loading="lazy" decoding="async"></div>
+        <figcaption>Our guests at a chai stall in Jaipur's Pink City</figcaption>
+      </figure>
+      <div class="pj-letter">
+        <span class="eyebrow">A Word From Our Family</span>
+        <h2>India is our home. Let us show you around.</h2>
+        <div class="hr-gold"></div>
+        <p class="lead">Our father, Harish Kumar Chopra, welcomed his first Travel Pals guests in 1996. He had no grand office, only a deep love for this country and a belief that a visitor should be looked after the way you would look after a friend who has come to stay.</p>
+        <p>We are his sons, Mohit and Amit, and we still work that way. In all these years we have learned one simple thing: no two travellers want the same India. One dreams of the Taj Mahal at first light. Another comes for tigers, or temples, or a quiet week in the hills with a good book.</p>
+        <p>So we do not sell a fixed tour. We ask about you first: how many days you have, what you love, and how you like to travel. Then we build a journey that is yours alone.</p>
+        <p>The people you meet in India will not be strangers to us. We know your driver by name. Before you arrive, one of us looks over his car and sits with him over a cup of tea to talk about your journey. We choose each guide with the same care, so that by the time you shake hands, you are already expected.</p>
+        <p>India can feel like a great deal to take on. That is exactly why we are here. With the practical things taken care of, you are free to do what you came for: wander the bazaar, taste the food, talk with people, and let India in.</p>
+        <p class="sig">Mohit &amp; Amit Chopra<span>Directors, Travel Pals</span></p>
+      </div>
     </div>
-    <div class="pj-letter">
-      <p class="first">Our father, Harish Kumar Chopra, welcomed his first Travel Pals guests in 1996. He had no grand office, only a deep love for this country and a belief that a visitor should be looked after the way you would look after a friend who has come to stay.</p>
-      <p>We are his sons, Mohit and Amit, and we still work that way. In all these years we have learned one simple thing: no two travellers want the same India. One dreams of the Taj Mahal at first light. Another comes for tigers, or temples, or a quiet week in the hills with a good book.</p>
-      <p>So we do not sell a fixed tour. We ask about you first: how many days you have, what you love, and how you like to travel. Then we build a journey that is yours alone.</p>
-      <p>The people you meet in India will not be strangers to us. We know your driver by name. Before you arrive, one of us looks over his car and sits with him over a cup of tea to talk about your journey. We choose each guide with the same care, so that by the time you shake hands, you are already expected.</p>
-      <p>India can feel like a great deal to take on. That is exactly why we are here. With the practical things taken care of, you are free to do what you came for: wander the bazaar, taste the food, talk with people, and let India in.</p>
-      <p class="sig">Mohit &amp; Amit Chopra<span>Directors · Travel Pals</span></p>
-    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="pj-creds-band" aria-label="Our credentials">
+  <div class="container">
     <div class="pj-creds">
       <div><b>1996</b><span>Our first guests</span></div>
       <div><b>Approved</b><span>Ministry of Tourism, Government of India</span></div>
@@ -273,34 +262,22 @@
     </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
-<section class="tight pj-why">
+<!-- WHY OUR GUESTS SEE MORE -->
+<section class="pj-sec pj-why">
   <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow">Why Our Guests See More of India</span>
-      <h2 style="margin-top:16px;">Four reasons we can show you more.</h2>
-    </div>
-    <div class="highlights">
-      <div class="highlight">
-        <div class="num">— I</div>
-        <h4>We live here</h4>
-        <p>India is our home, and our family has spent three decades learning it. Every hotel we suggest is one we have stayed in ourselves.</p>
+    <div class="pj-why-grid">
+      <div class="pj-why-head">
+        <span class="eyebrow">Why Our Guests See More of India</span>
+        <h2>Four reasons we can show you more.</h2>
+        <div class="hr-gold"></div>
+        <p>A travel company abroad can book India. We live in it, and that changes what we are able to arrange for you.</p>
       </div>
-      <div class="highlight">
-        <div class="num">— II</div>
-        <h4>Doors open for us</h4>
-        <p>We have had Parliament House opened for a visiting group and chartered steam trains into the Himalayas. If something matters to you, ask us.</p>
-      </div>
-      <div class="highlight">
-        <div class="num">— III</div>
-        <h4>One of us is with you</h4>
-        <p>A named person in our office stays in touch every day you travel. Want a slower morning or an extra day? Changes are made straight away.</p>
-      </div>
-      <div class="highlight">
-        <div class="num">— IV</div>
-        <h4>If plans change, we rebuild</h4>
-        <p>A delayed flight, a change of heart, a doctor needed at short notice. We have handled each of these before, calmly, and we will again.</p>
+      <div class="pj-why-list">
+        <div><h4>We live here</h4><p>India is our home, and our family has spent three decades learning it. Every hotel we suggest is one we have stayed in ourselves.</p></div>
+        <div><h4>Doors open for us</h4><p>We have had Parliament House opened for a visiting group and chartered steam trains into the Himalayas. If something matters to you, ask us.</p></div>
+        <div><h4>One of us is with you</h4><p>A named person in our office stays in touch every day you travel. Want a slower morning or an extra day? Changes are made straight away.</p></div>
+        <div><h4>If plans change, we rebuild</h4><p>A delayed flight, a change of heart, a doctor needed at short notice. We have handled each of these before, calmly, and we will again.</p></div>
       </div>
     </div>
   </div>
@@ -325,7 +302,7 @@
 .pj-detail-list p { font-size: 16.5px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
 @media (max-width: 900px) { .pj-detail-grid { grid-template-columns: 1fr; gap: 40px; } .pj-detail-quote { padding: 44px 28px; } .pj-detail-list li { grid-template-columns: 1fr; gap: 6px; } }
 </style>
-<section class="pj-detail" style="background:var(--ivory);">
+<section class="pj-sec pj-detail">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Attention to Detail</span>
@@ -353,21 +330,21 @@
 </section>
 
 <!-- STEP INTO INDIA -->
-<section class="pj-stepin" style="background:var(--paper);">
+<section class="pj-sec pj-stepin">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Step Into India</span>
-      <h2 style="margin-top:16px;">Most visitors see India through a window. <em>We would rather you stepped in.</em></h2>
+      <h2>Most visitors see India through a window. We would rather you stepped in.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
       <p class="lede">India's heritage is not only in its monuments. It is in a kitchen, a market, a wedding procession, a loom. Guests join in when they feel safe enough to, so we build the comfort first and let the courage follow.</p>
     </div>
-    <div class="highlights">
-      <div class="highlight"><h4>A morning on a village farm</h4><p>Milk the cow, churn the butter, then sit down to chai and hot rotis from the clay stove. Nobody is in a hurry.</p></div>
-      <div class="highlight"><h4>Cook in a family kitchen</h4><p>Shop for the vegetables together, then cook with the lady of the house. Her recipe card, in her own handwriting, goes home with you.</p></div>
-      <div class="highlight"><h4>Make something by hand</h4><p>Carve and print your own cloth with a family of block printers, or sit beside a weaver at the loom.</p></div>
-      <div class="highlight"><h4>Travel like a local</h4><p>A cycle rickshaw through the old streets, or a short train ride with chai through the window. You choose how adventurous.</p></div>
-      <div class="highlight"><h4>Serve at the Golden Temple</h4><p>Roll rotis in the community kitchen at Amritsar, help serve the meal, then sit and eat with everyone.</p></div>
-      <div class="highlight"><h4>Be a guest, not a tourist</h4><p>Walk with a wedding procession where a family welcomes you, or share Diwali lamps and sweets in a family's living room.</p></div>
+    <div class="pj-step-grid">
+      <figure><img src="images/hl-village.jpg" alt="A village woman carrying her child, with women in bright veils behind her" loading="lazy" decoding="async"><figcaption><h4>A morning on a village farm</h4><p>Milk the cow, churn the butter, then sit down to chai and hot rotis from the clay stove. Nobody is in a hurry.</p></figcaption></figure>
+      <figure><img src="images/hl-market.jpg?v=2" alt="A market stall heaped with tomatoes, cucumbers, cabbages, carrots and white radish" loading="lazy" decoding="async"><figcaption><h4>Cook in a family kitchen</h4><p>Shop for the vegetables together, then cook with the lady of the house. Her recipe card, in her own handwriting, goes home with you.</p></figcaption></figure>
+      <figure><img src="images/stitching-block-print.jpg" alt="A guest trying hand block-printing at a textile workshop" loading="lazy" decoding="async"><figcaption><h4>Make something by hand</h4><p>Carve and print your own cloth with a family of block printers, or sit beside a weaver at the loom.</p></figcaption></figure>
+      <figure><img src="images/hawa-mahal-jaipur.jpg" alt="Decorated horses passing the Hawa Mahal, Jaipur" loading="lazy" decoding="async"><figcaption><h4>Travel like a local</h4><p>A cycle rickshaw through the old streets, or a short train ride with chai through the window. You choose how adventurous.</p></figcaption></figure>
+      <figure><img src="images/roag-golden-temple.jpg" alt="The Golden Temple at Amritsar reflected in its sacred pool" loading="lazy" decoding="async"><figcaption><h4>Serve at the Golden Temple</h4><p>Roll rotis in the community kitchen at Amritsar, help serve the meal, then sit and eat with everyone.</p></figcaption></figure>
+      <figure><img src="images/hl-henna.jpg" alt="Guests in sarees holding out their hands and arms, freshly painted with henna" loading="lazy" decoding="async"><figcaption><h4>Be a guest, not a tourist</h4><p>Walk with a wedding procession where a family welcomes you, or share Diwali lamps and sweets in a family's living room.</p></figcaption></figure>
     </div>
     <p class="pj-promise">A friend from our family is at your side throughout. Safe water and clean kitchens are quietly taken care of. And everything is your choice: say no at any time and no one minds. Watching counts too.</p>
   </div>
@@ -399,38 +376,23 @@
   </div>
 </section>
 
-<section>
-  <div class="container-narrow" style="text-align:center;">
-    <span class="eyebrow">How It Works</span>
-    <h2 style="margin-top:16px;">Three conversations, one journey.</h2>
-    <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-    <p class="lede">We don't sell packages. We listen, propose and refine until the journey feels like yours. Your first itinerary costs nothing and commits you to nothing.</p>
-  </div>
-</section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
-
-<section class="tight">
+<!-- HOW IT WORKS -->
+<section class="pj-sec pj-how">
   <div class="container">
-    <div class="highlights">
-      <div class="highlight">
-        <div class="num">— 01</div>
-        <h4>The Conversation</h4>
-        <p>Tell us how long you have, who's travelling, what moves you. Forts and palaces? Wildlife? Wellness in Kerala? Textiles, food, festivals? We listen first.</p>
-      </div>
-      <div class="highlight">
-        <div class="num">— 02</div>
-        <h4>The Proposal</h4>
-        <p>Within a week, a hand-built itinerary: boutique stays, private guides, the small experiences that turn a trip into a memory. We refine until it feels right.</p>
-      </div>
-      <div class="highlight">
-        <div class="num">— 03</div>
-        <h4>The Journey</h4>
-        <p>A marigold welcome at the airport, a WhatsApp number that is always answered, and a team across India, ready to adjust on the day if the day needs adjusting.</p>
-      </div>
+    <div class="sec-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Three conversations, one journey.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">We don't sell packages. We listen, propose and refine until the journey feels like yours. Your first itinerary costs nothing and commits you to nothing.</p>
     </div>
+    <ol class="pj-steps">
+      <li><span class="n">1</span><h4>The conversation</h4><p>Tell us how long you have, who is travelling and what moves you. Forts and palaces? Wildlife? Wellness in Kerala? Textiles, food, festivals? We listen first.</p></li>
+      <li><span class="n">2</span><h4>The proposal</h4><p>Within a week, a hand-built itinerary: boutique stays, private guides, and the small experiences that turn a trip into a memory. We refine until it feels right.</p></li>
+      <li><span class="n">3</span><h4>The journey</h4><p>A marigold welcome at the airport, a WhatsApp number that is always answered, and a team across India, ready to adjust on the day if the day needs adjusting.</p></li>
+    </ol>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
+
 
 
 <script src="enquire.js?v=18" defer></script>
