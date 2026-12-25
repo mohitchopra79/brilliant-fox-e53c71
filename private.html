@@ -212,6 +212,52 @@
   </div>
 </section>
 
+<!-- ATTENTION TO DETAIL: the quotation is word for word from TripAdvisor (full review in testimonials.js) -->
+<style>
+.pj-detail-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; max-width: 1240px; margin: 56px auto 0; align-items: stretch; }
+.pj-detail-quote { background: var(--ink); border: 1px solid var(--gold); padding: 56px 44px; position: relative; display: flex; flex-direction: column; justify-content: center; text-align: center; margin: 0; }
+.pj-detail-quote::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(216,194,138,0.28); pointer-events: none; }
+.pj-detail-quote .stars { color: var(--gold-soft); letter-spacing: 0.32em; font-size: 16px; margin-bottom: 24px; }
+.pj-detail-quote blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.55; color: var(--linen); margin: 0 0 22px; }
+.pj-detail-quote blockquote + blockquote { font-size: 18px; color: rgba(244,240,230,0.85); }
+.pj-detail-quote figcaption { margin-top: 12px; position: relative; }
+.pj-detail-quote .who { display: block; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-soft); }
+.pj-detail-quote .trip { display: inline-block; margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 14.5px; color: rgba(244,240,230,0.7); text-decoration: none; }
+.pj-detail-list { list-style: none; margin: 0; padding: 0; }
+.pj-detail-list li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid rgba(184,146,74,0.4); }
+.pj-detail-list li:last-child { border-bottom: 1px solid rgba(184,146,74,0.4); }
+.pj-detail-list .when { font-family: var(--caps); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; padding-top: 5px; }
+.pj-detail-list h4 { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--ink); margin: 0 0 6px; }
+.pj-detail-list p { font-size: 16.5px; line-height: 1.6; color: var(--ink-soft); margin: 0; }
+@media (max-width: 900px) { .pj-detail-grid { grid-template-columns: 1fr; gap: 40px; } .pj-detail-quote { padding: 44px 28px; } .pj-detail-list li { grid-template-columns: 1fr; gap: 6px; } }
+</style>
+<section class="pj-detail" style="background:var(--ivory);">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Attention to Detail</span>
+      <h2 style="margin-top:16px;">The small things <em>are</em> the journey.</h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">Anyone can book a hotel and a car. What our guests remember is everything in between, the things that were thought of before they had to ask. Here is what we do for every guest, every time.</p>
+    </div>
+    <div class="pj-detail-grid">
+      <figure class="pj-detail-quote">
+        <div class="stars" aria-label="5 out of 5">★★★★★</div>
+        <blockquote>“Everything was perfectly planned and coordinated, with an exceptional level of attention to detail. The choice of hotels and lodges was excellent, and the guides and drivers were simply outstanding.”</blockquote>
+        <blockquote>“From start to finish, everything ran seamlessly. We felt in very good hands throughout the journey.”</blockquote>
+        <figcaption><span class="who">Catherine · Tel Aviv, Israel</span><a class="trip" href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">TripAdvisor · December 2026</a></figcaption>
+      </figure>
+      <ul class="pj-detail-list">
+        <li><span class="when">Before you fly</span><div><h4>Your journey is rehearsed</h4><p>One of us inspects your car and sits with your driver to talk through your days. Each guide is walked through your itinerary, and told what matters to you.</p></div></li>
+        <li><span class="when">When you land</span><div><h4>A garland and a familiar name</h4><p>You are met at the airport with marigolds and your name on a board. If you would like a wheelchair or a little extra help, it is arranged ahead.</p></div></li>
+        <li><span class="when">Where you stay</span><div><h4>Hotels we know from the inside</h4><p>Every hotel and lodge we suggest is one we have stayed in ourselves, so we know which rooms have the view and which are quiet.</p></div></li>
+        <li><span class="when">Every day</span><div><h4>One person who knows your trip</h4><p>A named member of our team stays in touch throughout. At stations and airports, someone who speaks the language is there to see you through.</p></div></li>
+        <li><span class="when">Every evening</span><div><h4>We ask how the day felt</h4><p>And we listen. If you would like tomorrow slower, shorter or entirely different, it is changed straight away.</p></div></li>
+        <li><span class="when">When you are home</span><div><h4>We ask what we could do better</h4><p>Every guest is asked, and every answer is read. It is how the next journey becomes a little better than the last.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- STEP INTO INDIA -->
 <section class="pj-stepin" style="background:var(--paper);">
   <div class="container">
