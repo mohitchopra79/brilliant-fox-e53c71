@@ -17,6 +17,8 @@
   var TA = 'https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html';
   /* Copied word for word from the Travel Pals page on TripAdvisor. `date` only sets the order (newest first). */
   var CURATED = [
+    { name: "Catherine", hometown: "Tel Aviv, Israel", rating: 5, source: "TripAdvisor · December 2026", date: "2026-12-15", url: TA,
+      text: "We had an absolutely wonderful trip to India, made truly unforgettable thanks to the outstanding organisation and professionalism of Jagdeep, our travel organiser, Everything was perfectly planned and coordinated, with an exceptional level of attention to detail. The choice of hotels and lodges was excellent, and the guides and drivers were simply outstanding. A very special mention goes to Raj, whose knowledge, kindness and passion made our experience even more memorable. From start to finish, everything ran seamlessly. We felt in very good hands throughout the journey. A huge thank you for organising such an incredible trip with such care, dedication and expertise. We could not have asked for a better experience and would wholeheartedly recommend your services to anyone planning a trip to India!" },
     { name: "Kay H", hometown: "", rating: 5, source: "TripAdvisor · November 2026", date: "2026-11-28", url: TA,
       text: "Travel Pals coordinated all the logistics in superior, outstanding fashion! Our guide was second to none! The personal attention from him and the agency made the experience so very special. I highly recommend them!" },
     { name: "Laura B", hometown: "", rating: 5, source: "TripAdvisor · November 2026", date: "2026-11-15", url: TA,
