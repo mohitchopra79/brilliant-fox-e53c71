@@ -171,6 +171,42 @@
 .pj-steps .n { display: block; font-family: var(--display); font-style: italic; font-size: 54px; line-height: 1; color: var(--gold); margin-bottom: 22px; }
 .pj-steps h4 { font-size: 23px; margin-bottom: 12px; }
 .pj-steps p { font-size: 17.5px; line-height: 1.7; color: var(--ink-soft); }
+/* lower half */
+.pj-page section.pj-itins, .pj-page section.pj-themes, .pj-page section.related-guides { background: var(--linen); }
+.pj-page section.places, .pj-page section.pj-addons { background: var(--paper); padding: 104px 0; }
+.pj-page section.pj-itins h3[style] { font-weight: 400; }
+.pj-page section.pj-itins a > div p[style], .pj-page section.pj-itins .pj-feature-in p[style] { font-size: 17px !important; line-height: 1.65; }
+.pj-page section.places .ext-grid { margin-top: 0; gap: 36px; }
+.pj-page section.places .ext-card { background: var(--linen); }
+.pj-page section.places .ext-card p { font-size: 17px; line-height: 1.7; }
+.pj-page section.places .ext-card .ext-body { padding: 38px 38px 40px; }
+.pj-page .places-invite { margin-top: 88px; padding: 76px 60px; }
+.pj-page .places-invite h3 { font-size: clamp(27px, 2.8vw, 40px); }
+.pj-page .places-invite p { font-size: 18.5px; line-height: 1.75; }
+.pj-page section.pj-themes .pj-why-list > div { padding-bottom: 34px; }
+.pj-page section.pj-addons .pj-addon-grid { margin-top: 0 !important; gap: 36px !important; }
+.pj-page section.pj-addons .pj-addon-grid > div { background: var(--linen) !important; }
+.pj-page section.pj-addons .pj-addon-grid p { font-size: 17px !important; line-height: 1.7; }
+.pj-page section.pj-addons .pj-addon-grid h3 { font-size: clamp(25px, 2.2vw, 31px) !important; }
+.pj-sub { text-align: center; font-size: clamp(25px, 2.4vw, 34px); font-weight: 400; margin: 0 0 48px; }
+.pj-ruled { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; max-width: 1160px; margin: 0 auto; }
+.pj-ruled > div { border-top: 1px solid rgba(184,146,74,0.55); padding: 26px 0 38px; }
+.pj-ruled .k { display: block; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--gold-deep); margin-bottom: 10px; }
+.pj-ruled h4 { font-size: 22px; margin-bottom: 10px; }
+.pj-ruled p { font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
+.pj-ruled-note { text-align: center; color: var(--ink-soft); font-size: 18px; line-height: 1.75; margin: 28px auto 0; max-width: 60ch; }
+.pj-page section.related-guides .highlight { border-radius: 0; border-color: rgba(184,146,74,0.4); padding: 34px 30px; }
+.pj-page section.related-guides .highlight p { font-size: 17px; }
+.pj-page section.bleed > .container { padding-top: 132px; padding-bottom: 132px; }
+.pj-page section.bleed .lede { font-size: 19px; }
+@media (max-width: 960px) {
+  .pj-page section.places, .pj-page section.pj-addons { padding: 72px 0; }
+  .pj-ruled { grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .pj-page .places-invite { padding: 52px 26px; margin-top: 60px; }
+  .pj-page section.places .ext-card .ext-body { padding: 30px 26px 32px; }
+  .pj-page section.bleed > .container { padding-top: 88px; padding-bottom: 88px; }
+}
+@media (max-width: 600px) { .pj-ruled { grid-template-columns: 1fr; } }
 @media (max-width: 960px) {
   .pj-page section.pj-sec { padding: 72px 0; }
   .pj-letter-grid, .pj-why-grid { grid-template-columns: 1fr; gap: 56px; }
@@ -399,11 +435,11 @@
 
 
 <!-- Suggestive Itinerary feature -->
-<section style="background:var(--linen);">
+<section class="pj-sec pj-itins">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Five Starting Points</span>
-      <h2 style="margin-top:16px;">Five suggestive itineraries, to set the imagination going.</h2>
+      <h2>Five sample itineraries, to set the imagination going.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
       <p class="lede">Five sample journeys of different shapes, tiers and ambitions, distilled from three decades of custom tours. Read them, borrow from them, ignore them. Your version will be one of a kind.</p>
     </div>
@@ -543,7 +579,7 @@
 .places-invite .pi-call { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--linen); text-decoration: none; border-bottom: 1px solid rgba(216,194,138,0.6); padding-bottom: 4px; }
 @media (max-width: 700px) { .places-invite { padding: 48px 26px; } }
 </style>
-<section class="places" id="places">
+<section class="pj-sec places" id="places">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Ideas &amp; Places of Interest</span>
@@ -739,32 +775,34 @@
     </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
-<section style="background:var(--linen);">
+<section class="pj-sec pj-themes">
   <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow">Itinerary Themes</span>
-      <h2 style="margin-top:16px;">Or begin with a theme.</h2>
-    </div>
-    <div class="highlights">
-      <div class="highlight"><h4><a href="golden-triangle.html">The Golden Triangle</a></h4><p>Delhi, Agra and Jaipur for first-time travellers. Six to ten days of monuments, marigolds and a dawn at the Taj.</p></div>
-      <div class="highlight"><h4>Royal Rajasthan</h4><p>Two to three weeks through Jaipur, Jodhpur, Udaipur, Jaisalmer: heritage havelis, lake palaces, camel dunes at Khuri.</p></div>
-      <div class="highlight"><h4>Kerala &amp; the South</h4><p>Backwater houseboats, Cochin spice markets, hill-station tea plantations, Ayurvedic retreats on the Malabar coast.</p></div>
-      <div class="highlight"><h4>The Himalayan North</h4><p>Ladakh's monasteries, Shimla's colonial bones, the toy train to Darjeeling, Bhutan as an extension if time allows.</p></div>
-      <div class="highlight"><h4>Wildlife &amp; Wilderness</h4><p>Tigers at Ranthambore and Bandhavgarh, leopards at Jhalana, the one-horned rhinoceros at Kaziranga, jungle lodges throughout.</p></div>
-      <div class="highlight"><h4>Festivals &amp; Fairs</h4><p>Holi in Mathura, Diwali in Jaipur, the Pushkar camel fair, Onam in Kerala, the Hornbill Festival in Nagaland, with the journey timed and built around the date.</p></div>
+    <div class="pj-why-grid">
+      <div class="pj-why-head">
+        <span class="eyebrow">Itinerary Themes</span>
+        <h2>Or begin with a theme.</h2>
+        <div class="hr-gold"></div>
+        <p>Some travellers start with a place. Others start with what they love. Either way, we build the journey around it.</p>
+      </div>
+      <div class="pj-why-list">
+        <div><h4><a href="golden-triangle.html">The Golden Triangle</a></h4><p>Delhi, Agra and Jaipur for first-time travellers. Six to ten days of monuments, marigolds and a dawn at the Taj.</p></div>
+        <div><h4>Royal Rajasthan</h4><p>Two to three weeks through Jaipur, Jodhpur, Udaipur, Jaisalmer: heritage havelis, lake palaces, camel dunes at Khuri.</p></div>
+        <div><h4>Kerala &amp; the South</h4><p>Backwater houseboats, Cochin spice markets, hill-station tea plantations, Ayurvedic retreats on the Malabar coast.</p></div>
+        <div><h4>The Himalayan North</h4><p>Ladakh's monasteries, Shimla's colonial bones, the toy train to Darjeeling, Bhutan as an extension if time allows.</p></div>
+        <div><h4>Wildlife &amp; Wilderness</h4><p>Tigers at Ranthambore and Bandhavgarh, leopards at Jhalana, the one-horned rhinoceros at Kaziranga, jungle lodges throughout.</p></div>
+        <div><h4>Festivals &amp; Fairs</h4><p>Holi in Mathura, Diwali in Jaipur, the Pushkar camel fair, Onam in Kerala, the Hornbill Festival in Nagaland, with the journey timed and built around the date.</p></div>
+      </div>
     </div>
   </div>
 </section>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 <!-- LAYER IN: WILDLIFE & PURE AWAKENING -->
-<section class="pj-addons" style="background:var(--ivory);">
+<section class="pj-sec pj-addons">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Two Layers Worth Adding</span>
-      <h2 style="margin-top:16px;">Add a forest. Or a week of stillness.</h2>
+      <h2>Add a forest. Or a week of stillness.</h2>
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
       <p class="lede">Two things travellers rarely think to ask for, and almost always thank us for afterwards: a few nights in a tiger reserve, and an unhurried stay at Ananda in the Himalayas. Neither needs its own holiday. Both fold into a private journey without pulling it apart.</p>
     </div>
@@ -855,41 +893,17 @@
     <div style="margin-top:72px;">
       <div class="sec-head">
         <span class="eyebrow">Combinations That Work</span>
-        <h2 style="margin-top:16px; font-size:clamp(24px,2.6vw,36px);">Six ways our travellers put them together.</h2>
+        <h3 class="pj-sub">Six ways our travellers put them together.</h3>
       </div>
-      <div class="highlights">
-        <div class="highlight">
-          <div class="num">— 10 nights</div>
-          <h4>Golden Triangle &amp; Ranthambore</h4>
-          <p>Delhi, the Taj at dawn and Jaipur, then three tiger drives from a tented camp at the Ranthambore gate. The gentlest way to add a forest to a first trip.</p>
-        </div>
-        <div class="highlight">
-          <div class="num">— 16 nights</div>
-          <h4>Ananda, then Rajasthan</h4>
-          <p>Seven nights of therapy in the Himalayan foothills first, then Jaipur, Jodhpur and Udaipur at half the usual speed, because by then you will want it that way.</p>
-        </div>
-        <div class="highlight">
-          <div class="num">— 14 nights</div>
-          <h4>Kerala &amp; Kabini</h4>
-          <p>Cochin, a kettuvallam houseboat through the backwaters and the Munnar tea hills, then elephant herds and the black panther on the Kabini reservoir.</p>
-        </div>
-        <div class="highlight">
-          <div class="num">— 18 nights</div>
-          <h4>Tigers, the Taj &amp; a Quiet Week</h4>
-          <p>Bandhavgarh and Kanha for the forests, Agra for the Taj Mahal, and a closing week at Ananda so the journey ends rested.</p>
-        </div>
-        <div class="highlight">
-          <div class="num">— 12 nights</div>
-          <h4>Lions &amp; the West</h4>
-          <p>Mumbai's island city and Elephanta, the Gir forest for wild Asiatic lions, then Udaipur's lake palaces to finish. Best December to April.</p>
-        </div>
-        <div class="highlight">
-          <div class="num">— 15 nights</div>
-          <h4>Rhino &amp; the Ganges</h4>
-          <p>Kolkata, four nights at Kaziranga for the one-horned rhino, then Varanasi for the evening aarti and Delhi for the flight home.</p>
-        </div>
+      <div class="pj-ruled">
+        <div><span class="k">10 nights</span><h4>Golden Triangle &amp; Ranthambore</h4><p>Delhi, the Taj at dawn and Jaipur, then three tiger drives from a tented camp at the Ranthambore gate. The gentlest way to add a forest to a first trip.</p></div>
+        <div><span class="k">16 nights</span><h4>Ananda, then Rajasthan</h4><p>Seven nights of therapy in the Himalayan foothills first, then Jaipur, Jodhpur and Udaipur at half the usual speed, because by then you will want it that way.</p></div>
+        <div><span class="k">14 nights</span><h4>Kerala &amp; Kabini</h4><p>Cochin, a kettuvallam houseboat through the backwaters and the Munnar tea hills, then elephant herds and the black panther on the Kabini reservoir.</p></div>
+        <div><span class="k">18 nights</span><h4>Tigers, the Taj &amp; a Quiet Week</h4><p>Bandhavgarh and Kanha for the forests, Agra for the Taj Mahal, and a closing week at Ananda so the journey ends rested.</p></div>
+        <div><span class="k">12 nights</span><h4>Lions &amp; the West</h4><p>Mumbai's island city and Elephanta, the Gir forest for wild Asiatic lions, then Udaipur's lake palaces to finish. Best December to April.</p></div>
+        <div><span class="k">15 nights</span><h4>Rhino &amp; the Ganges</h4><p>Kolkata, four nights at Kaziranga for the one-horned rhino, then Varanasi for the evening aarti and Delhi for the flight home.</p></div>
       </div>
-      <p style="text-align:center; color:var(--muted); font-size:15.5px; margin:34px auto 0; max-width:62ch;">Every one of these is a starting point. Tell us which animal you came for, or how you would like to feel when you land home, and we will build the rest of the journey around it.</p>
+      <p class="pj-ruled-note">Every one of these is a starting point. Tell us which animal you came for, or how you would like to feel when you land home, and we will build the rest of the journey around it.</p>
       <div style="text-align:center; margin-top:28px;"><a class="btn" href="contact.html">Start the conversation</a></div>
     </div>
 
@@ -901,7 +915,6 @@
   .pj-addons .pj-addon-grid { grid-template-columns: 1fr !important; max-width: 620px !important; }
 }
 </style>
-<div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 <section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/udaipur-lake-night.jpg" alt="Udaipur&#x27;s City Palace lit at night across Lake Pichola" loading="lazy" decoding="async">
   <div class="container">
@@ -917,7 +930,7 @@
 
 
 <!-- related-guides -->
-<section class="related-guides">
+<section class="pj-sec related-guides">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Before You Go</span>
