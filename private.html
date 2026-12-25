@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Private India Tours — Tailor-Made Luxury Journeys | Travel Pals</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
 <link rel="stylesheet" href="styles.css?v=39">
   <meta name="description" content="Tailor-made private India tours by Travel Pals: design your own journey through Rajasthan, Kerala, the Himalayas and more, at your own pace." />
   <link rel="canonical" href="https://travelpals.us/private.html" />
@@ -96,8 +96,102 @@
   ]
 }
 </script>
+<!-- Page refinement: a finer display face, larger type and more generous spacing, on this page only -->
+<style>
+.pj-page > section { --display: 'Cormorant Garamond', 'Libre Baskerville', Baskerville, Georgia, serif; }
+/* headings */
+.pj-page > section h1, .pj-page > section h2, .pj-page > section h3, .pj-page > section h4 { font-weight: 500; letter-spacing: 0; line-height: 1.12; }
+.pj-page > section h1 { font-size: clamp(46px, 6.2vw, 88px) !important; line-height: 1.04; max-width: 15ch !important; }
+.pj-page > section h1 em { font-family: var(--display) !important; font-weight: 500 !important; }
+.pj-page > section h2 { font-size: clamp(34px, 3.7vw, 56px) !important; }
+.pj-page > section h2 em { font-style: italic; color: var(--gold-deep); }
+.pj-page > section.voices h2 em, .pj-page > section.atelier h2 em, .pj-page > section.bleed h2 em { color: var(--gold-soft); }
+.pj-page > section.evisa-band h2 { font-size: clamp(30px, 2.9vw, 44px) !important; }
+.pj-page > section h3[style] { font-size: clamp(30px, 2.7vw, 40px) !important; font-weight: 500 !important; }
+.pj-page > section .highlight h4 { font-size: 25px; line-height: 1.18; margin-bottom: 12px; }
+.pj-page > section .ext-card h4 { font-size: 34px; }
+/* small labels and intros */
+.pj-page > section .eyebrow { font-size: 12.5px; letter-spacing: 0.34em; font-weight: 600; }
+.pj-page > section .sec-head .eyebrow { display: inline-flex; align-items: center; gap: 18px; margin-bottom: 6px; }
+.pj-page > section .sec-head .eyebrow::before, .pj-page > section .sec-head .eyebrow::after { content: ""; width: 38px; height: 1px; background: currentColor; opacity: 0.45; }
+.pj-page > section .lede { font-size: clamp(17.5px, 1.32vw, 20.5px); line-height: 1.75; }
+.pj-page > section .sec-head .lede { max-width: 60ch; }
+.pj-page > section .sec-head { margin-bottom: 60px; }
+.pj-page > section .sec-head h2 { margin-bottom: 14px; }
+.pj-page > section .hr-gold { width: 96px; height: 1px; margin: 26px auto; }
+/* breathing room */
+.pj-page > section { padding: 112px 0; }
+.pj-page > section.tight { padding: 88px 0; }
+.pj-page > .section-divider + section { padding-top: 72px; }
+.pj-page > section:has(+ .section-divider) { padding-bottom: 72px; }
+.pj-page > section.tour-hero, .pj-page > section.bleed { padding: 0; }
+.pj-page > section.bleed > .container { padding-top: 150px; padding-bottom: 150px; }
+.pj-page > section.tour-hero .container { padding-bottom: 76px; }
+.pj-page > section.tour-hero .crumb { letter-spacing: 0.34em; margin-bottom: 22px; }
+.pj-page > section.tour-hero .lede { font-size: clamp(18px, 1.45vw, 22px); max-width: 54ch !important; }
+.pj-page > section.voices { padding: 128px 0 132px; }
+.pj-page > section.places { padding: 128px 0; }
+/* cards */
+.pj-page > section .highlight { padding: 40px 34px 38px; border-color: rgba(184,146,74,0.34); border-radius: 0; box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 18px 40px -30px rgba(20,33,61,0.35); }
+.pj-page > section .highlight p { font-size: 17px; line-height: 1.7; }
+.pj-page > section .highlight .num { font-family: var(--caps); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 18px; }
+.pj-page > section .ext-card p { font-size: 17px; line-height: 1.7; }
+.pj-page > section .ext-card .ext-body { padding: 42px 42px 44px; }
+.pj-page > section .ext-card .ext-img { height: 280px; }
+.pj-page > section .ext-card .ext-meta div .v { font-size: 21px; font-weight: 500; }
+.pj-page > section .ext-grid { gap: 40px; margin-top: 64px; }
+/* the letter */
+.pj-page .pj-letter p { font-size: 19.5px; line-height: 1.85; margin-bottom: 26px; }
+.pj-page .pj-letter p.first { font-family: var(--display); font-weight: 500; font-size: clamp(25px, 2.1vw, 31px); line-height: 1.42; color: var(--ink); margin-bottom: 34px; }
+.pj-page .pj-letter p.first::first-letter { float: left; font-size: 3.5em; line-height: 0.82; padding: 6px 8px 0 0; color: var(--gold-deep); font-weight: 500; }
+.pj-page .pj-letter .sig { font-size: 36px; font-weight: 500; margin-top: 46px; }
+.pj-page .pj-creds { margin-top: 88px; }
+.pj-page .pj-creds div { padding: 34px 18px; }
+.pj-page .pj-creds b { font-size: 34px; font-weight: 500; }
+/* guests' words and detail */
+.pj-page .voice-lead { margin: 12px auto 76px; }
+.pj-page .voice-lead blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(27px, 3vw, 42px); line-height: 1.32; }
+.pj-page .voice { padding: 48px 38px 40px; }
+.pj-page .voices-grid { gap: 30px; }
+.pj-page .voice .trip, .pj-page .voice-lead .trip, .pj-page .pj-detail-quote .trip { font-family: var(--serif); }
+.pj-page .voices-rated { font-size: 27px; font-weight: 500; margin-top: 64px; }
+.pj-page .voices-note { font-size: 18px; line-height: 1.8; }
+.pj-page .pj-detail-grid { gap: 72px; margin-top: 64px; }
+.pj-page .pj-detail-quote { padding: 68px 52px; }
+.pj-page .pj-detail-quote blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(25px, 2.2vw, 32px); line-height: 1.38; }
+.pj-page .pj-detail-quote blockquote + blockquote { font-size: 22px; }
+.pj-page .pj-detail-list li { padding: 26px 0; }
+.pj-page .pj-detail-list h4 { font-size: 26px; }
+.pj-page .pj-detail-list p { font-size: 17.5px; line-height: 1.7; }
+.pj-page .pj-stepin .pj-promise { font-family: var(--display); font-weight: 500; font-size: clamp(23px, 2vw, 28px); line-height: 1.5; margin-top: 64px; }
+.pj-page .places-invite { padding: 84px 64px; margin-top: 96px; }
+.pj-page .places-invite h3 { font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; }
+.pj-page .places-invite p { font-size: 19px; line-height: 1.8; }
+@media (max-width: 800px) {
+  .pj-page > section { padding: 72px 0; }
+  .pj-page > section.tight { padding: 60px 0; }
+  .pj-page > .section-divider + section { padding-top: 48px; }
+  .pj-page > section:has(+ .section-divider) { padding-bottom: 48px; }
+  .pj-page > section.voices, .pj-page > section.places { padding: 84px 0; }
+  .pj-page > section.bleed > .container { padding-top: 96px; padding-bottom: 96px; }
+  .pj-page > section .sec-head { margin-bottom: 40px; }
+  .pj-page > section .sec-head .eyebrow::before, .pj-page > section .sec-head .eyebrow::after { width: 20px; }
+  .pj-page > section .sec-head .eyebrow { gap: 12px; letter-spacing: 0.26em; }
+  .pj-page > section .ext-card .ext-body { padding: 32px 26px 34px; }
+  .pj-page > section .ext-card .ext-img { height: 230px; }
+  .pj-page .pj-letter p { font-size: 18.5px; }
+  .pj-page .pj-detail-quote { padding: 48px 28px; }
+  .pj-page .places-invite { padding: 56px 26px; margin-top: 64px; }
+  .pj-page .voice-lead { margin-bottom: 52px; }
+  .pj-page .voices-rated { font-size: 22px; line-height: 1.4; }
+}
+@media (max-width: 520px) {
+  .pj-page > section .sec-head .eyebrow { display: block; }
+  .pj-page > section .sec-head .eyebrow::before, .pj-page > section .sec-head .eyebrow::after { display: none; }
+}
+</style>
 </head>
-<body>
+<body class="pj-page">
 
 <header class="nav">
   <div class="nav-inner">
@@ -339,78 +433,6 @@
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
 
 
-<!-- Journey planner, private journeys only: four questions, one suggested itinerary (logic in journey-atelier.js) -->
-<section class="atelier" id="atelier" data-mode="private">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow">Let us help you begin your planning</span>
-      <h2 style="margin-top:16px;">Your private journey, <em>in four steps.</em></h2>
-      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
-      <p class="lede">Answer four questions and watch our private journeys narrow to the one that suits you, with a note on how we would shape it around you.</p>
-    </div>
-    <form class="atelier-form" novalidate>
-      <div class="atelier-fields">
-        <div class="atelier-field">
-          <span class="num">i.</span>
-          <label for="at-days">Your time</label>
-          <select id="at-days" name="days" required>
-            <option value="">Choose a length</option>
-            <option value="d7">7 days</option>
-            <option value="d10">8 to 10 days</option>
-            <option value="d14">11 to 14 days</option>
-            <option value="d18">15 to 18 days</option>
-            <option value="d22">19 days or more</option>
-          </select>
-          <p class="atelier-note"></p>
-        </div>
-        <div class="atelier-field">
-          <span class="num">ii.</span>
-          <span class="atelier-label" id="at-interest-label">What draws you</span>
-          <div class="atelier-ticks" role="group" aria-labelledby="at-interest-label">
-            <label><input type="checkbox" name="interest" value="history"><span>History</span></label>
-            <label><input type="checkbox" name="interest" value="culture"><span>Culture</span></label>
-            <label><input type="checkbox" name="interest" value="heritage"><span>Heritage</span></label>
-            <label><input type="checkbox" name="interest" value="art"><span>Art &amp; Craft</span></label>
-            <label><input type="checkbox" name="interest" value="wildlife"><span>Wildlife</span></label>
-            <label><input type="checkbox" name="interest" value="wellness"><span>Wellness</span></label>
-          </div>
-          <p class="atelier-note">Tick all that apply</p>
-        </div>
-        <div class="atelier-field">
-          <span class="num">iii.</span>
-          <label for="at-pace">Your pace</label>
-          <select id="at-pace" name="pace" required>
-            <option value="">Choose a tempo</option>
-            <option value="leisurely">Leisurely</option>
-            <option value="balanced">Balanced</option>
-            <option value="spirited">Spirited</option>
-          </select>
-          <p class="atelier-note"></p>
-        </div>
-        <div class="atelier-field">
-          <span class="num">iv.</span>
-          <label for="at-tier">Your category</label>
-          <select id="at-tier" name="tier" required>
-            <option value="">Choose a category</option>
-            <option value="luxury">Luxury</option>
-            <option value="deluxe">Deluxe</option>
-          </select>
-          <p class="atelier-note"></p>
-        </div>
-      </div>
-      <div class="atelier-narrow">
-        <p class="atelier-count" role="status" aria-live="polite"></p>
-        <ul class="atelier-field-list"></ul>
-      </div>
-      <div class="atelier-submit">
-        <button type="submit" class="atelier-btn">Show my journey</button>
-        <p class="atelier-hint" role="status" aria-live="polite"></p>
-      </div>
-    </form>
-    <div class="atelier-result" aria-live="polite" hidden></div>
-  </div>
-</section>
-<script src="journey-atelier.js?v=13" defer></script>
 <script src="enquire.js?v=18" defer></script>
 
 
