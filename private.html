@@ -140,6 +140,19 @@
 .pj-letter .sig { margin-top: 34px; font-family: var(--display); font-style: italic; font-size: 24px; color: var(--ink); }
 .pj-letter .sig span { display: block; margin-top: 8px; font-family: var(--caps); font-style: normal; font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-deep); }
 .pj-why .highlight h4 { font-size: 21px; }
+.pj-creds { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1180px; margin: 64px auto 0; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+.pj-creds div { flex: 1 1 200px; padding: 26px 18px; text-align: center; }
+.pj-creds div + div { border-left: 1px solid rgba(184,146,74,0.35); }
+.pj-creds b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--ink); margin-bottom: 8px; }
+.pj-creds span { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.6; display: block; }
+@media (max-width: 700px) { .pj-creds div { flex-basis: 50%; } .pj-creds div + div { border-left: 0; } }
+.pj-stepin .pj-promise { max-width: 760px; margin: 48px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.75; color: var(--ink); }
+.voice-lead { max-width: 880px; margin: 40px auto 0; text-align: center; }
+.voice-lead blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 31px); line-height: 1.45; color: var(--linen); margin: 0 0 24px; }
+.voice-lead .who { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-soft); }
+.voice-lead .trip { display: block; margin-top: 8px; font-family: var(--display); font-style: italic; font-size: 14.5px; color: rgba(244,240,230,0.7); }
+.voices-rated { text-align: center; margin: 44px 0 0; font-family: var(--display); font-size: 20px; color: var(--gold-soft); }
+.voices-rated + .voices-more { margin-top: 18px; }
 </style>
 <section style="background:var(--paper);">
   <div class="container">
@@ -149,12 +162,19 @@
       <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
     </div>
     <div class="pj-letter">
-      <p class="first">We are two brothers, Mohit and Amit Chopra, and we have been planning journeys through India since 1996.</p>
-      <p>In all those years we have learned one simple thing: no two travellers want the same India. One dreams of the Taj Mahal at first light. Another comes for tigers, or temples, or a quiet week in the hills with a good book.</p>
+      <p class="first">Our father, Harish Kumar Chopra, welcomed his first Travel Pals guests in 1996. He had no grand office, only a deep love for this country and a belief that a visitor should be looked after the way you would look after a friend who has come to stay.</p>
+      <p>We are his sons, Mohit and Amit, and we still work that way. In all these years we have learned one simple thing: no two travellers want the same India. One dreams of the Taj Mahal at first light. Another comes for tigers, or temples, or a quiet week in the hills with a good book.</p>
       <p>So we do not sell a fixed tour. We ask about you first: how many days you have, what you love, and how you like to travel. Then we build a journey that is yours alone.</p>
-      <p>India can feel like a great deal to take on. That is exactly why we are here. Someone from our team meets you at the airport. Your own car and driver are waiting each morning. A guide we know personally walks beside you in every city, and one of us is always a phone call away.</p>
-      <p>With the practical things taken care of, you are free to do what you came for: wander the bazaar, taste the food, talk with people, and let India in.</p>
-      <p class="sig">Mohit &amp; Amit Chopra<span>Founders · Travel Pals</span></p>
+      <p>The people you meet in India will not be strangers to us. We know your driver by name. Before you arrive, one of us looks over his car and sits with him over a cup of tea to talk about your journey. We choose each guide with the same care, so that by the time you shake hands, you are already expected.</p>
+      <p>India can feel like a great deal to take on. That is exactly why we are here. With the practical things taken care of, you are free to do what you came for: wander the bazaar, taste the food, talk with people, and let India in.</p>
+      <p class="sig">Mohit &amp; Amit Chopra<span>Directors · Travel Pals</span></p>
+    </div>
+    <div class="pj-creds">
+      <div><b>1996</b><span>Our first guests</span></div>
+      <div><b>Approved</b><span>Ministry of Tourism, Government of India</span></div>
+      <div><b>1998–99</b><span>National Tourism Award</span></div>
+      <div><b>Member</b><span>Indian Association of Tour Operators</span></div>
+      <div><b>5.0</b><span>From 42 reviews on TripAdvisor</span></div>
     </div>
   </div>
 </section>
@@ -164,30 +184,51 @@
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">Why Our Guests See More of India</span>
-      <h2 style="margin-top:16px;">Four things we do differently.</h2>
+      <h2 style="margin-top:16px;">Four reasons we can show you more.</h2>
     </div>
     <div class="highlights">
       <div class="highlight">
         <div class="num">— I</div>
         <h4>We live here</h4>
-        <p>India is not a page in our brochure. It is our home, and we have spent thirty years learning it, one road and one season at a time.</p>
+        <p>India is our home, and our family has spent three decades learning it. Every hotel we suggest is one we have stayed in ourselves.</p>
       </div>
       <div class="highlight">
         <div class="num">— II</div>
-        <h4>We have been there first</h4>
-        <p>Every hotel we suggest is one we have stayed in ourselves. Every guide is someone we have met in person and would trust with our own family.</p>
+        <h4>Doors open for us</h4>
+        <p>We have had Parliament House opened for a visiting group and chartered steam trains into the Himalayas. If something matters to you, ask us.</p>
       </div>
       <div class="highlight">
         <div class="num">— III</div>
-        <h4>Beyond the famous sights</h4>
-        <p>The Taj Mahal, certainly. But also a toy train into the Himalayas, cave temples two thousand years old, and a houseboat on the Kerala backwaters, joined up comfortably.</p>
+        <h4>One of us is with you</h4>
+        <p>A named person in our office stays in touch every day you travel. Want a slower morning or an extra day? Changes are made straight away.</p>
       </div>
       <div class="highlight">
         <div class="num">— IV</div>
-        <h4>Never alone, never rushed</h4>
-        <p>Our own team looks after you from the first welcome to the last goodbye. Want a slower morning or an extra day? Tell us, and we change the plan.</p>
+        <h4>If plans change, we rebuild</h4>
+        <p>A delayed flight, a change of heart, a doctor needed at short notice. We have handled each of these before, calmly, and we will again.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- STEP INTO INDIA -->
+<section class="pj-stepin" style="background:var(--paper);">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">Step Into India</span>
+      <h2 style="margin-top:16px;">Most visitors see India through a window. <em>We would rather you stepped in.</em></h2>
+      <div style="display:flex;justify-content:center;"><div class="hr-gold"></div></div>
+      <p class="lede">India's heritage is not only in its monuments. It is in a kitchen, a market, a wedding procession, a loom. Guests join in when they feel safe enough to, so we build the comfort first and let the courage follow.</p>
+    </div>
+    <div class="highlights">
+      <div class="highlight"><h4>A morning on a village farm</h4><p>Milk the cow, churn the butter, then sit down to chai and hot rotis from the clay stove. Nobody is in a hurry.</p></div>
+      <div class="highlight"><h4>Cook in a family kitchen</h4><p>Shop for the vegetables together, then cook with the lady of the house. Her recipe card, in her own handwriting, goes home with you.</p></div>
+      <div class="highlight"><h4>Make something by hand</h4><p>Carve and print your own cloth with a family of block printers, or sit beside a weaver at the loom.</p></div>
+      <div class="highlight"><h4>Travel like a local</h4><p>A cycle rickshaw through the old streets, or a short train ride with chai through the window. You choose how adventurous.</p></div>
+      <div class="highlight"><h4>Serve at the Golden Temple</h4><p>Roll rotis in the community kitchen at Amritsar, help serve the meal, then sit and eat with everyone.</p></div>
+      <div class="highlight"><h4>Be a guest, not a tourist</h4><p>Walk with a wedding procession where a family welcomes you, or share Diwali lamps and sweets in a family's living room.</p></div>
+    </div>
+    <p class="pj-promise">A friend from our family is at your side throughout. Safe water and clean kitchens are quietly taken care of. And everything is your choice: say no at any time and no one minds. Watching counts too.</p>
   </div>
 </section>
 
@@ -198,6 +239,11 @@
       <span class="eyebrow">In Our Guests' Words</span>
       <h2 style="margin-top:16px;">What it feels like to travel with us.</h2>
     </div>
+    <!-- From a letter in the company's files, as published on travelpals.in/story -->
+    <figure class="voice-lead">
+      <blockquote>“We have, as you know, been visiting the Far East since 1953, and this has been by far the most efficient and well thought through trip that we have ever made.”</blockquote>
+      <figcaption><span class="who">His Honour Judge John Bull Q.C. · Guildford, England</span><span class="trip">By letter · January 1997</span></figcaption>
+    </figure>
     <div class="voices-grid n3">
       <figure class="voice"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Travel Pals' planning and execution were outstanding and we heartily recommend them to anyone planning a trip to India. They are the best travel agency we've ever worked with; and we travel extensively.”</blockquote><figcaption><span class="who">Thomas M · McLean, Virginia</span><a class="trip" href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">TripAdvisor · November 2019</a></figcaption></figure>
       <figure class="voice"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Hotel, airport, train and car transfers were seamless and we always had someone a phone call away to help us if needed. The hotels were top-notch and the service was far beyond our expectations. There was great attention paid to our personal safety and we never felt locked into our itinerary.”</blockquote><figcaption><span class="who">Laura B</span><a class="trip" href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">TripAdvisor · November 2026</a></figcaption></figure>
@@ -206,6 +252,7 @@
       <figure class="voice"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“When checking in for flights or trains there was always someone there who spoke the language and could smooth over any travel wrinkles.”</blockquote><figcaption><span class="who">2love2hike</span><a class="trip" href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">TripAdvisor · September 2022</a></figcaption></figure>
       <figure class="voice"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Their attention to detail was great and they really listened to our concerns and ideas.”</blockquote><figcaption><span class="who">Farringford · United Kingdom</span><a class="trip" href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">TripAdvisor · April 2023</a></figcaption></figure>
     </div>
+    <p class="voices-rated">★★★★★ &nbsp;Rated 5.0 from 42 reviews on TripAdvisor</p>
     <div class="voices-more"><a class="btn-text" href="https://www.tripadvisor.ca/Attraction_Review-g304551-d13321942-Reviews-Travel_Pals_India-New_Delhi_National_Capital_Territory_of_Delhi.html" target="_blank" rel="noopener">Read every review on TripAdvisor →</a></div>
   </div>
 </section>
