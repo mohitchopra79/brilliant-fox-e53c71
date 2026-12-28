@@ -74,12 +74,19 @@
     '.tpe-drawer .field{margin-bottom:14px}' +
     '.tpe-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}' +
     '.tpe-drawer button.btn{width:100%;cursor:pointer;margin-top:6px;white-space:normal;line-height:1.35}' +
+    '.tpe-more{display:block;width:100%;margin:2px 0 12px;padding:10px 0;background:none;border:0;border-bottom:1px solid rgba(184,146,74,.45);' +
+    'font:600 12.5px/1.3 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5A20;cursor:pointer;text-align:left}' +
+    '.tpe-more:hover,.tpe-more:focus-visible{color:#9E532B;outline:none}' +
+    '.tpe-optional[hidden]{display:none}' +
     '.tpe-fine{font-size:13.5px;color:#2D3654;text-align:center;margin:14px 0 0}' +
     '@media (max-width:760px){' +
     '.tpe-tab{top:auto;bottom:0;left:0;right:0;transform:none;writing-mode:horizontal-tb;padding:17px 12px;text-align:center;font-size:13px;box-shadow:0 -10px 30px -12px rgba(10,16,32,.5)}' +
     '.tpe-tab:hover,.tpe-tab:focus-visible{padding-left:12px}' +
     'body.tpe-has-tab{padding-bottom:52px}' +
-    '.tpe-drawer{padding:30px 22px 34px;border-left:0;border-top:3px solid #B8924A}' +
+    '.tpe-drawer{padding:22px 20px 28px;border-left:0;border-top:3px solid #B8924A}' +
+    '.tpe-drawer h2{font-size:22px;margin-bottom:4px}' +
+    '.tpe-sub{font-size:14.5px;margin-bottom:14px}' +
+    '.tpe-drawer .field{margin-bottom:11px}' +
     '}' +
     '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}' +
     /* Prompts placed between the sections of a page, each opening the form. */
@@ -99,6 +106,7 @@
     '.tpe-link-row{text-align:center;margin:34px 0 0}' +
     '.tpe-cal{position:fixed;inset:0;z-index:980;display:none;align-items:center;justify-content:center;background:rgba(10,16,32,.72);padding:22px 26px}' +
     '.tpe-cal-open .tpe-cal{display:flex}.tpe-cal-open,.tpe-cal-open body{overflow:hidden}' +
+    '.tpe-open .tp-cc{display:none}' +
     '.tpe-cal-box{position:relative;width:min(1480px,100%);height:min(960px,100%);background:#fff;border:1px solid #B8924A;border-radius:6px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}' +
     '.tpe-cal-box iframe{display:block;width:100%;height:100%;border:0;border-radius:6px}' +
     '.tpe-cal-x{position:absolute;top:-17px;right:-17px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #B8924A;background:#14213D;color:#F4F0E6;font-size:26px;line-height:1;cursor:pointer;' +
@@ -191,7 +199,7 @@
     var st = el('style'); st.textContent = CSS + (document.querySelector('link[href*="styles.css"]') ? '' : FALLBACK); document.head.appendChild(st);
 
     tab = el('button', 'tpe-tab'); tab.type = 'button'; tab.textContent = IS_RETREAT ? 'Enquire about the retreat' : IS_GROUP ? 'Ask about this tour' : 'Request itinerary & price';
-    tab.addEventListener('click', function () { open({}); });
+    tab.addEventListener('click', function () { open({ source: 'sticky_bar' }); });
 
     back = el('div', 'tpe-back'); back.addEventListener('click', close);
 
@@ -214,27 +222,32 @@
         /* Spam trap: hidden from people and from browser autofill; filled in by bots. */
         '<div style="display:none;" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" /></div>' +
         '<div class="field"><label for="tpe-name">Your Name</label><input id="tpe-name" type="text" name="Name" placeholder="Full name" autocomplete="name" required /></div>' +
-        '<div class="tpe-two">' +
-          '<div class="field"><label for="tpe-email">Email Address</label><input id="tpe-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" required /></div>' +
+        '<div class="field"><label for="tpe-email">Email Address</label><input id="tpe-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" required /></div>' +
+        (IS_RETREAT
+          ? '<div class="field"><label for="tpe-when">Room preference</label><select id="tpe-when" name="Room preference"><option>Twin sharing</option><option>Single occupancy</option><option>Not sure yet</option></select><input type="hidden" name="Travel dates" value="16–25 July 2027" /></div>'
+          : '<div class="field"><label for="tpe-when">' + WHEN[0] + '</label><input id="tpe-when" type="text" name="Travel dates" placeholder="' + WHEN[1] + '"' + (IS_GROUP ? '' : ' required') + ' /></div>') +
+        '<button type="button" class="tpe-more" aria-expanded="false" aria-controls="tpe-optional">Add optional details</button>' +
+        '<div class="tpe-optional" id="tpe-optional" hidden>' +
           '<div class="field"><label for="tpe-phone">Phone (optional)</label><input id="tpe-phone" type="tel" name="Phone" placeholder="+1 555 555 5555" autocomplete="tel" /></div>' +
-        '</div>' +
-        '<div class="tpe-two">' +
-          (IS_RETREAT
-            ? '<div class="field"><label for="tpe-when">Room preference</label><select id="tpe-when" name="Room preference"><option>Twin sharing</option><option>Single occupancy</option><option>Not sure yet</option></select><input type="hidden" name="Travel dates" value="16–25 July 2027" /></div>'
-            : '<div class="field"><label for="tpe-when">' + WHEN[0] + '</label><input id="tpe-when" type="text" name="Travel dates" placeholder="' + WHEN[1] + '" /></div>') +
           '<div class="field"><label for="tpe-pax">Travellers</label><select id="tpe-pax" name="Travellers"><option>2</option><option>1</option><option>3–4</option><option>5–8</option><option>9 or more</option></select></div>' +
+          (IS_GROUP ? '' : '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
+            '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>') +
+          '<div class="field"><label for="tpe-journey">' + JLABEL + '</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
+          '<div class="field"><label for="tpe-msg">' + (IS_GROUP ? 'Your question' : 'Anything you would love to see or do?') + '</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="' +
+            (IS_RETREAT ? 'Availability, rooms, flights to Liberia, dietary needs…' : IS_GROUP ? 'Availability, single rooms, flights, extending your stay…' : 'Palaces, tigers, textiles, food, a special occasion…') + '"></textarea></div>' +
         '</div>' +
-        (IS_GROUP ? '' : '<div class="field"><label for="tpe-budget">Budget per person (excluding flights)</label><select id="tpe-budget" name="Budget per person">' +
-          '<option value="">Please choose</option>' + (PAGE_BUDGETS[PAGE] || BUDGETS).map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>') +
-        '<div class="field"><label for="tpe-journey">' + JLABEL + '</label><select id="tpe-journey" name="Journey of interest">' + opts + '</select></div>' +
-        '<div class="field"><label for="tpe-msg">' + (IS_GROUP ? 'Your question' : 'Anything you would love to see or do?') + '</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="' +
-          (IS_RETREAT ? 'Availability, rooms, flights to Liberia, dietary needs…' : IS_GROUP ? 'Availability, single rooms, flights, extending your stay…' : 'Palaces, tigers, textiles, food, a special occasion…') + '"></textarea></div>' +
         '<button type="submit" class="btn">' + SEND + '</button>' +
         '<p class="tpe-msg" role="status" style="display:none;margin:12px 0 0;padding:10px 14px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#14213D;"></p>' +
         '<p class="tpe-fine">No obligation. We never share your details.</p>' +
       '</form>';
     form = drawer.querySelector('form');
     drawer.querySelector('.tpe-x').addEventListener('click', close);
+    drawer.querySelector('.tpe-more').addEventListener('click', function () {
+      var box = document.getElementById('tpe-optional'), openMore = box.hasAttribute('hidden');
+      if (openMore) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
+      this.setAttribute('aria-expanded', openMore ? 'true' : 'false');
+      this.textContent = openMore ? 'Hide optional details' : 'Add optional details';
+    });
 
     /* Real typing, clicking or tapping in the form marks the visitor as a person. Scripts that fill fields directly do not fire these. */
     ['keydown', 'pointerdown', 'touchstart'].forEach(function (ev) {
@@ -290,6 +303,11 @@
     /* A link written for one part of the page starts the message for the visitor, unless they have already typed their own. */
     var box = form.elements.Message;
     if (o.ask !== undefined && (!box.value || box.value === lastAsk)) { box.value = o.ask; lastAsk = o.ask; }
+    if (o.ask || o.brief) {
+      var extra = document.getElementById('tpe-optional'), more = drawer.querySelector('.tpe-more');
+      if (extra) extra.removeAttribute('hidden');
+      if (more) { more.setAttribute('aria-expanded', 'true'); more.textContent = 'Hide optional details'; }
+    }
     /* A meeting at a travel show: the same form, asking for a day and time instead of a budget. */
     meet = o.meet || '';
     drawer.querySelector('h2').textContent = meet ? 'Book fifteen minutes at the show' : TITLE;
@@ -305,6 +323,11 @@
     else note.style.display = 'none';
     lastFocus = document.activeElement;
     document.documentElement.classList.add('tpe-open');
+    try {
+      if (typeof window.gtag === 'function' && !window['ga-disable-G-3V0J6M56XW']) {
+        window.gtag('event', 'enquiry_open', { from_page: PAGE, source: o.source || (o.meet ? 'show_meeting' : 'page') });
+      }
+    } catch (err) {}
     setTimeout(function () { try { document.getElementById('tpe-name').focus({ preventScroll: true }); } catch (e) {} }, 360);
   }
   function close() {
@@ -496,7 +519,7 @@
       /* Cream between two cream sections would vanish, so those alternate with navy; beside a dark section the cream band stands out. */
       var a = ASKS[n % ASKS.length], bar = el('div', 'tpe-ask' + (!isDark(sec) && !isDark(next) && n % 2 === 0 ? ' tpe-dark' : ''));
       bar.appendChild(el('p', '', a[0]));
-      var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({}); }); bar.appendChild(b);
+      var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({ source: 'section_prompt' }); }); bar.appendChild(b);
       sec.parentNode.insertBefore(bar, next); since = 0; n++;
     });
     /* A long section, such as the day-by-day itinerary, gets its prompts between its own entries. */
@@ -519,7 +542,7 @@
         if (tops[i + 1] - mark < gap || end - tops[i + 1] < gap * 0.5) return;
         var a = ASKS[n % ASKS.length], bar = el('div', 'tpe-ask tpe-in' + (dark ? ' tpe-dark' : ''));
         bar.appendChild(el('p', '', a[0]));
-        var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({}); }); bar.appendChild(b);
+        var b = el('button', '', a[1].replace(/&/g, '&amp;') + ' →'); b.type = 'button'; b.addEventListener('click', function () { open({ source: 'section_prompt' }); }); bar.appendChild(b);
         best.insertBefore(bar, kids[i + 1]); mark = tops[i + 1]; n++;
       });
     });

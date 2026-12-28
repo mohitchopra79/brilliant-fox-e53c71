@@ -83,7 +83,15 @@ var TP_ADS_ID = '';
     '.tp-cc button:hover,.tp-cc button:focus-visible{background:#F4F0E6;color:#14213D;border-color:#F4F0E6;outline:none}' +
     '.tp-cc-link{background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85}' +
     '.tp-cc-link:hover{opacity:1}' +
-    '@media (max-width:640px){.tp-cc{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch;gap:18px;padding:26px 22px 20px}.tp-cc-b button{flex:1;padding:14px 10px}}';
+    '.tp-cc{left:16px;right:16px;bottom:16px;max-width:920px;gap:16px;padding:12px 16px}' +
+    '.tp-cc:before{display:none}.tp-cc-h{display:none}.tp-cc-p{font-size:13.5px;line-height:1.4}' +
+    '.tp-cc button{padding:10px 14px}' +
+    '@media (max-width:760px){.tp-cc{left:8px;right:8px;bottom:8px;max-width:none;flex-direction:row;align-items:center;gap:8px;padding:6px 8px}' +
+    '.tp-cc:before{display:none}.tp-cc-h{display:none}.tp-cc-p{font-size:11px;line-height:1.3}' +
+    '.tp-cc-p .tp-cc-full{display:none}.tp-cc-p .tp-cc-short{display:inline}' +
+    '.tp-cc-b{gap:6px}.tp-cc button{padding:7px 9px;font-size:10.5px;letter-spacing:.06em}' +
+    'body.tpe-has-tab .tp-cc{bottom:56px}}' +
+    'html.tpe-open .tp-cc{display:none}.tp-cc-short{display:none}';
   var banner = null;
 
   function closeBanner() {
@@ -108,7 +116,7 @@ var TP_ADS_ID = '';
     banner.setAttribute('aria-label', 'Cookie preferences');
     banner.innerHTML =
       '<div class="tp-cc-t"><p class="tp-cc-h">A note on cookies</p>' +
-      '<p class="tp-cc-p">We use Google Analytics cookies to see which pages our guests find useful, and Google Ads cookies to learn which of our advertisements lead to an enquiry. We never sell your information. <a href="privacy.html">Privacy policy</a></p></div>' +
+      '<p class="tp-cc-p"><span class="tp-cc-full">We use Google Analytics cookies to see which pages our guests find useful, and Google Ads cookies to learn which of our advertisements lead to an enquiry. We never sell your information. </span><span class="tp-cc-short">Cookies help us see which pages and ads are useful. </span><a href="privacy.html">Privacy policy</a></p></div>' +
       '<div class="tp-cc-b"><button type="button" data-v="denied">Decline</button><button type="button" data-v="granted">Accept</button></div>';
     banner.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');
@@ -151,6 +159,10 @@ var TP_ADS_ID = '';
     else if (/(^|\/)contact\.html/.test(href)) name = 'enquire_click';
     else if (/(^|\/)evisa\.html/.test(href)) name = 'evisa_click';
     if (name) track(name, { link_text: (a.textContent || '').trim().slice(0, 80), from_page: page });
+  }, true);
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest && e.target.closest('.tpe-tab');
+    if (tab) track('sticky_enquiry_click', { link_text: (tab.textContent || '').trim().slice(0, 80), from_page: page });
   }, true);
   document.addEventListener('submit', function (e) {
     var f = e.target;
