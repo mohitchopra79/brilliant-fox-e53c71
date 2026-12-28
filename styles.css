@@ -1391,3 +1391,85 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
 .site-footer .nav-dur { display: block; margin-top: 3px; font-family: var(--caps); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.72; }
 .site-footer .nav-dur b { font-weight: 600; letter-spacing: 0.06em; }
 .site-footer .nav-dur i { font-style: normal; font-size: 5px; margin: 0 5px; position: relative; top: -2px; color: var(--gold-soft); }
+
+/* ---------- Ad landing pages: hero enquiry, trust, and mobile first screen ---------- */
+.ad-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; }
+.ad-hero-cta { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--ink) !important; }
+.ad-hero-cta:hover, .ad-hero-cta:focus-visible { background: var(--gold-soft) !important; border-color: var(--gold-soft) !important; color: var(--ink) !important; }
+.ad-hero-link { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.08em; color: var(--linen); text-decoration: none; border-bottom: 1px solid rgba(216,194,138,0.7); padding-bottom: 2px; }
+.ad-hero-link:hover, .ad-hero-link:focus-visible { color: var(--gold-soft); border-color: var(--gold-soft); }
+.ad-trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; font-family: var(--caps); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244,240,230,0.92); }
+.ad-trust span { position: relative; padding-left: 14px; }
+.ad-trust span::before { content: "✦"; position: absolute; left: 0; color: var(--gold-soft); font-size: 9px; top: 2px; }
+.ad-trust-band { background: var(--ink); color: var(--linen); padding: 16px 0; border-top: 1px solid rgba(216,194,138,0.28); }
+.ad-trust-band .ad-trust { margin: 0; justify-content: center; color: rgba(244,240,230,0.92); }
+@media (max-width: 760px) {
+  .ad-hero-actions { margin-top: 16px; gap: 10px 16px; }
+  .ad-hero-cta { width: 100%; }
+  .ad-hero-link { font-size: 13px; }
+  .ad-trust { margin-top: 14px; gap: 6px 12px; font-size: 10.5px; letter-spacing: 0.08em; }
+  body.tpe-has-tab .gt-hero,
+  body.tpe-has-tab .suggestive-hero,
+  body.tpe-has-tab .tour-hero { padding-bottom: 148px; }
+  .gt-hero { min-height: 0; padding-top: 88px; align-items: flex-start; }
+  .gt-hero .crumb { margin-bottom: 14px; }
+  .gt-hero h1 { margin-bottom: 12px; font-size: clamp(30px, 9vw, 40px); }
+  body.tpe-has-tab .gt-hero .meta { display: none !important; }
+  body.tpe-has-tab .gt-hero .lede { font-size: 15.5px !important; line-height: 1.45; }
+  body.tpe-has-tab .gt-hero { padding-bottom: 148px !important; }
+  .suggestive-hero { min-height: 0; padding-top: 88px; align-items: flex-start; }
+  .suggestive-hero .crumb { margin-bottom: 14px; }
+  .suggestive-hero h1 { margin-bottom: 12px; font-size: clamp(30px, 8.4vw, 40px); }
+  body.tpe-has-tab .suggestive-hero .meta { display: none !important; }
+  body.tpe-has-tab .suggestive-hero .lede { font-size: 15.5px !important; line-height: 1.45; }
+  body.tpe-has-tab .suggestive-hero { padding-bottom: 148px !important; }
+  .tour-hero { min-height: 0 !important; height: auto !important; padding-top: 88px; align-items: flex-start; }
+  .tour-hero .lede { font-size: 15.5px; }
+  body.tpe-has-tab .lp-hero { padding: 88px 0 168px !important; }
+  .lp-hero .lede { font-size: 15.5px !important; }
+  .lp-price { margin-top: 12px; padding: 10px 0; font-size: 16px; }
+  .lp-price strong { font-size: 22px; }
+  .ad-lede-full { display: none !important; }
+  .ad-lede-short { display: inline !important; }
+}
+.ad-lede-short { display: none; }
+@media (min-width: 761px) {
+  body.tpe-has-tab .gt-hero,
+  body.tpe-has-tab .suggestive-hero {
+    align-items: flex-end !important;
+    min-height: 100vh !important;
+    padding-top: 108px !important;
+    /* Header is sticky, so a 100vh hero extends below the fold; extra padding keeps trust and CTAs above the cookie strip. */
+    padding-bottom: 196px !important;
+  }
+  body.tpe-has-tab .tour-hero,
+  body.tpe-has-tab .lp-hero {
+    align-items: flex-end !important;
+    min-height: 100vh !important;
+    height: auto !important;
+    padding-top: 108px !important;
+    padding-bottom: 210px !important;
+  }
+  /* Keep the first-screen enquiry actions above the cookie strip on shorter desktop windows. */
+  body.tpe-has-tab .suggestive-hero h1 {
+    font-size: clamp(36px, 4.6vw, 62px) !important;
+    max-width: 16ch;
+    margin-bottom: 16px;
+  }
+  body.tpe-has-tab .suggestive-hero .lede {
+    font-size: 17.5px;
+    line-height: 1.5;
+  }
+  body.tpe-has-tab .suggestive-hero .crumb { margin-bottom: 16px; }
+  body.tpe-has-tab .suggestive-hero .meta,
+  body.tpe-has-tab .gt-hero .meta { margin-top: 28px; padding-top: 20px; }
+  body.tpe-has-tab .lp-hero h1 { font-size: clamp(32px, 3.3vw, 46px) !important; }
+  body.tpe-has-tab .lp-hero .lede { margin-top: 10px !important; }
+  body.tpe-has-tab .lp-price { margin-top: 12px; padding: 8px 0; }
+  body.tpe-has-tab .lp-price strong { font-size: 22px; }
+  body.tpe-has-tab .lp-hero .ad-hero-actions { margin-top: 16px; }
+  body.tpe-has-tab .lp-hero .ad-trust { margin-top: 12px; }
+}
+@media (min-width: 761px) and (max-height: 860px) {
+  body.tpe-has-tab .suggestive-hero .meta { display: none !important; }
+}
