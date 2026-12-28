@@ -49,6 +49,13 @@
 .bk-msg { margin: 0 0 14px; }
 .bk-check { display: flex !important; gap: 12px; align-items: flex-start; text-transform: none !important; letter-spacing: 0 !important; font-family: var(--sans) !important; font-size: 16px !important; color: var(--ink-soft) !important; cursor: pointer; }
 .bk-check input { width: 18px !important; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--terracotta-deep); }
+.bk-pan { text-transform: uppercase; letter-spacing: 0.22em; font-variant-numeric: lining-nums; }
+.bk-pan::placeholder { letter-spacing: 0.22em; opacity: .45; }
+.bk-pan.ok { border-color: var(--gold) !important; box-shadow: 0 0 0 1px var(--gold); }
+.bk-pan.bad { border-color: var(--terracotta-deep) !important; }
+.bk-hint { font-family: var(--serif); font-style: italic; font-size: 14.5px; color: var(--ink-soft); margin: 8px 0 0; }
+.bk-hint.bad { color: var(--terracotta-deep); }
+.bk-hint.ok { color: var(--gold-deep); }
 .bk-note { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-soft); margin: 6px 0 20px; }
 .bk-thanks { background: var(--paper); border: 1px solid var(--terracotta-deep); padding: 22px 28px; margin-bottom: 36px; text-align: center; }
 .bk-thanks-k { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px; }
@@ -182,6 +189,7 @@
         <div class="field"><label for="bk-country">Country</label><select id="bk-country" name="Country" autocomplete="country-name" required><option value="">Please choose</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>New Zealand</option><option>Ireland</option><option>India</option><option>South Africa</option><option>Singapore</option><option>United Arab Emirates</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Other</option></select></div>
       </div>
       <div class="field"><label for="bk-nat">Nationality, as shown on passport</label><input id="bk-nat" type="text" name="Nationality" required /></div>
+      <div class="field" id="bk-pan-wrap" style="display:none;"><label for="bk-pan">PAN · Permanent Account Number</label><input id="bk-pan" type="text" name="PAN" class="bk-pan" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="ABCPK1234F" aria-describedby="bk-pan-hint" disabled /><p id="bk-pan-hint" class="bk-hint">For guests resident in India. Ten characters, exactly as printed on your PAN card. We need it for your tax invoice.</p></div>
 
       <h3 class="bk-h">Your party</h3>
       <div class="bk-two">
@@ -222,7 +230,7 @@
   </div>
 </section>
 
-<script src="booking.js?v=1" defer></script>
+<script src="booking.js?v=2" defer></script>
 
 <!-- evisa-cta -->
 <section class="evisa-band">

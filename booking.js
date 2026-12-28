@@ -137,6 +137,30 @@
   }
   pax.addEventListener('change', companions); companions();
 
+  /* PAN: asked only of guests resident in India. The check is on the format alone
+     (five letters, four digits, one letter; the fourth letter is the holder type). It cannot tell whether the PAN is genuine. */
+  var country = $('#bk-country'), pan = $('#bk-pan'), panHint = $('#bk-pan-hint'), PAN_HINT = panHint.textContent, PAN_RE = /^[A-Z]{3}[ABCFGHJLPT][A-Z][0-9]{4}[A-Z]$/;
+  function panCheck(final) {
+    var val = pan.value = pan.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10), ok = PAN_RE.test(val);
+    var bad = !ok && !pan.disabled && (final || val.length === 10) && (final || val.length > 0);
+    var why = !val ? 'Please enter your PAN.' : val.length < 10 ? 'A PAN has ten characters. You have entered ' + val.length + '.'
+      : 'That does not look like a PAN. It should read as five letters, four digits and one letter, for example ABCPK1234F.';
+    pan.setCustomValidity(ok || pan.disabled ? '' : why);
+    pan.classList.toggle('ok', ok); pan.classList.toggle('bad', bad);
+    panHint.classList.toggle('ok', ok); panHint.classList.toggle('bad', bad);
+    panHint.textContent = ok ? 'Thank you. That PAN is in the correct format.' : bad ? why : PAN_HINT;
+    return ok;
+  }
+  function panShow() {
+    var on = country.value === 'India';
+    $('#bk-pan-wrap').style.display = on ? '' : 'none'; pan.disabled = !on; pan.required = on;
+    if (!on) pan.value = '';
+    panCheck(false);
+  }
+  pan.addEventListener('input', function () { panCheck(false); });
+  pan.addEventListener('blur', function () { if (pan.value) panCheck(true); });
+  country.addEventListener('change', panShow); panShow();
+
   $('#bk-extra').addEventListener('change', function () { $('#bk-extra-wrap').style.display = this.value === 'Yes, please' ? '' : 'none'; });
 
   /* Every request is filed in the Travel Pals app (Lead Pipeline, stage New, source Website), which also emails the sales desk
@@ -169,7 +193,7 @@
     var lines = [['Booking form', v('Type')], ['Tour', v('Tour')], ['Departure', v('Departure')], ['Travellers', v('Travellers')]];
     $$('input', others).forEach(function (i) { if (!i.disabled && i.value) lines.push([i.name, clean(i.value)]); });
     lines = lines.concat([['Room sharing', v('Room sharing')], ['Flights', v('Flight arrangements')], ['Requests', v('Additional arrangements') === 'Yes, please' ? v('Additional details') || 'Yes, please ask me' : ''],
-      ['Nationality', v('Nationality')], ['Address', [v('Street address'), v('City'), v('State or province'), v('Postal code'), v('Country')].filter(Boolean).join(', ')],
+      ['Nationality', v('Nationality')], ['PAN', pan.disabled ? '' : v('PAN')], ['Address', [v('Street address'), v('City'), v('State or province'), v('Postal code'), v('Country')].filter(Boolean).join(', ')],
       ['Newsletter', form.elements.Newsletter.checked ? 'Yes' : 'No']]);
     fileLead({
       name: v('Primary traveller'), email: v('Email'), phone: v('Phone'), source: 'Website', source_detail: 'Booking form · ' + (tourSel.value || 'booking.html'),
