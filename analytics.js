@@ -87,9 +87,9 @@ var TP_ADS_ID = '';
     '.tp-cc:before{display:none}.tp-cc-h{display:none}.tp-cc-p{font-size:13.5px;line-height:1.4}' +
     '.tp-cc button{padding:10px 14px}' +
     '@media (max-width:760px){.tp-cc{left:8px;right:8px;bottom:8px;max-width:none;flex-direction:row;align-items:center;gap:8px;padding:6px 8px}' +
-    '.tp-cc:before{display:none}.tp-cc-h{display:none}.tp-cc-p{font-size:11px;line-height:1.3}' +
+    '.tp-cc:before{display:none}.tp-cc-h{display:none}.tp-cc-p{font-size:12px;line-height:1.35}' +
     '.tp-cc-p .tp-cc-full{display:none}.tp-cc-p .tp-cc-short{display:inline}' +
-    '.tp-cc-b{gap:6px}.tp-cc button{padding:7px 9px;font-size:10.5px;letter-spacing:.06em}' +
+    '.tp-cc-b{gap:6px}.tp-cc button{min-width:44px;min-height:44px;padding:10px 12px;font-size:11px;letter-spacing:.06em}' +
     'body.tpe-has-tab .tp-cc{bottom:56px}}' +
     'html.tpe-open .tp-cc{display:none}.tp-cc-short{display:none}';
   var banner = null;

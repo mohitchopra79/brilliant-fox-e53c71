@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex, follow" />
 <meta name="description" content="Private luxury journeys through India, designed around you by a family of India specialists since 1994. Your own car, driver and guides. From US$2,195 per person." />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=48">
+<link rel="stylesheet" href="styles.css?v=49">
 <link rel="preload" as="image" href="images/jal-mahal-jaipur-800.jpg" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/jal-mahal-jaipur.jpg" media="(min-width: 761px)" fetchpriority="high">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#14213D">
-<script src="analytics.js?v=8" defer></script>
-<script src="enquire.js?v=19" defer></script>
+<script src="analytics.js?v=9" defer></script>
+<script src="enquire.js?v=20" defer></script>
 <style>
   /* Landing-page-only styles. Everything else comes from styles.css; the enquiry form lives in enquire.js. */
   .lp-nav .nav-inner { justify-content: space-between; }
@@ -28,7 +28,7 @@
   .lp-hero-text { max-width: 640px; }
   .lp-price { margin-top: 22px; padding: 14px 0; border-top: 1px solid rgba(216,194,138,0.45); border-bottom: 1px solid rgba(216,194,138,0.45); font-family: var(--serif); font-size: 19px; color: var(--linen); }
   .lp-price strong { color: var(--gold-soft); font-weight: 400; font-size: 26px; }
-  .lp-price span { display: block; font-family: var(--caps); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(244,240,230,0.75); margin-top: 6px; }
+  .lp-price > span { display: block; font-family: var(--caps); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(244,240,230,0.75); margin-top: 6px; }
   .lp-proof { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 26px; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(244,240,230,0.9); }
   .lp-proof a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(216,194,138,0.6); }
   .lp-proof .stars { color: var(--gold-soft); letter-spacing: 0.2em; }
@@ -53,13 +53,17 @@
     .lp-nav .btn { display: none; }
     .voices-grid.n3 { grid-template-columns: 1fr; }
   }
+  @media (max-width: 760px) {
+    .lp-hero::after { background: linear-gradient(180deg, rgba(20,33,61,0.78) 0%, rgba(20,33,61,0.8) 48%, rgba(20,33,61,0.9) 100%) !important; }
+    .lp-price span { letter-spacing: 0.12em; }
+  }
 </style>
 </head>
 <body class="tpe-has-tab">
 
 <header class="nav lp-nav">
   <div class="nav-inner">
-    <a href="index.html" class="brand"><div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" width="247" height="380"></div><div><div class="brand-name">Travel Pals</div><span class="brand-tag">Curated Journeys</span></div></a>
+    <a href="index.html" class="brand"><div class="brand-mark"><img src="images/logo-namaste.png" alt="Namaste — Travel Pals India tours logo" width="82" height="126"></div><div><div class="brand-name">Travel Pals</div><span class="brand-tag">Curated Journeys</span></div></a>
     <div class="lp-nav-right">
       <a class="lp-phone" href="tel:+15875865189">+1 587 586 5189</a>
       <a href="#" data-enquire="" class="btn">Request Itinerary &amp; Price</a>
@@ -74,7 +78,7 @@
       <h1 style="max-width:19ch; font-size:clamp(36px, 4vw, 54px); line-height:1.12;">A journey through India, shaped <em style="font-family:var(--serif); font-style:italic; color:var(--linen-2); font-weight:400;">entirely around you.</em></h1>
       <p class="lede" style="color:rgba(251,247,238,0.92); margin-top:16px; max-width:52ch;"><span class="ad-lede-full">Your own car, driver and expert guides. India's finest palace hotels. An itinerary no one else has travelled, designed by a family that has welcomed guests to India since 1994.</span><span class="ad-lede-short">Your own car, driver and guides, with palace hotels and an itinerary shaped around you.</span></p>
       <div class="lp-price">Private journeys from <strong>US$2,195</strong> per person
-        <span>6 nights · twin sharing · fully tailor-made</span>
+        <span>6 nights · twin sharing · <span class="nowrap">fully tailor-made</span></span>
       </div>
       <div class="ad-hero-actions">
         <a href="#" class="btn ad-hero-cta" data-enquire="">Get my itinerary &amp; price</a>
@@ -204,7 +208,7 @@
 
       <div class="lp-card">
         <div style="background:var(--ivory); border:1px solid var(--ivory-2); transition: box-shadow .3s ease; height:100%;" onmouseover="this.style.boxShadow='0 24px 60px -20px rgba(26,31,58,0.25)'" onmouseout="this.style.boxShadow='none'">
-          <div class="has-bg-img" style="background-size:cover; background-position:center; height:280px; position:relative;"><img class="bg-img" src="images/taj-mahal-agra.jpg" alt="The Taj Mahal and its reflecting pool, Agra" loading="lazy" decoding="async" width="1600" height="1066">
+          <div class="has-bg-img" style="background-size:cover; background-position:center; height:280px; position:relative;"><img class="bg-img" src="images/taj-mahal-agra.jpg" srcset="images/taj-mahal-agra-800.jpg 800w, images/taj-mahal-agra.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="The Taj Mahal and its reflecting pool, Agra" loading="lazy" decoding="async" width="1600" height="1066">
             <div style="position:absolute; top:24px; left:24px; background:var(--linen); color:var(--ink); font-family:var(--caps); font-size:11.5px; letter-spacing:0.32em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--terracotta-deep);">Sample Journey · I</div>
           </div>
           <div style="padding:40px 36px;">
@@ -219,7 +223,7 @@
 
       <div class="lp-card">
         <div style="background:var(--ivory); border:1px solid var(--ivory-2); transition: box-shadow .3s ease; height:100%;" onmouseover="this.style.boxShadow='0 24px 60px -20px rgba(26,31,58,0.25)'" onmouseout="this.style.boxShadow='none'">
-          <div class="has-bg-img" style="background-size:cover; background-position:center; height:280px; position:relative;"><img class="bg-img" src="images/kerala-houseboat-backwaters.jpg" alt="A houseboat on the palm-lined backwaters of Kerala" loading="lazy" decoding="async" width="1400" height="788">
+          <div class="has-bg-img" style="background-size:cover; background-position:center; height:280px; position:relative;"><img class="bg-img" src="images/kerala-houseboat-backwaters.jpg" srcset="images/kerala-houseboat-backwaters-800.jpg 800w, images/kerala-houseboat-backwaters.jpg 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="A houseboat on the palm-lined backwaters of Kerala" loading="lazy" decoding="async" width="1400" height="788">
             <div style="position:absolute; top:24px; left:24px; background:var(--linen); color:var(--ink); font-family:var(--caps); font-size:11.5px; letter-spacing:0.32em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--terracotta-deep);">Sample Journey · II</div>
           </div>
           <div style="padding:40px 36px;">
@@ -234,7 +238,7 @@
 
       <div class="lp-card">
         <div style="background:var(--ivory); border:1px solid var(--ivory-2); transition: box-shadow .3s ease; height:100%;" onmouseover="this.style.boxShadow='0 24px 60px -20px rgba(26,31,58,0.25)'" onmouseout="this.style.boxShadow='none'">
-          <div class="has-bg-img" style="background-size:cover; background-position:center; height:280px; position:relative;"><img class="bg-img" src="images/himalaya-peaks.jpg" alt="Snow-covered Himalayan peaks above a pine forest" loading="lazy" decoding="async" width="1400" height="934">
+          <div class="has-bg-img" style="background-size:cover; background-position:center; height:280px; position:relative;"><img class="bg-img" src="images/himalaya-peaks.jpg" srcset="images/himalaya-peaks-800.jpg 800w, images/himalaya-peaks.jpg 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="Snow-covered Himalayan peaks above a pine forest" loading="lazy" decoding="async" width="1400" height="934">
             <div style="position:absolute; top:24px; left:24px; background:var(--linen); color:var(--ink); font-family:var(--caps); font-size:11.5px; letter-spacing:0.32em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--terracotta-deep);">Sample Journey · III</div>
           </div>
           <div style="padding:40px 36px;">
@@ -250,7 +254,7 @@
       <div class="lp-card">
         <div style="background:var(--ivory); border:1px solid var(--ivory-2); transition: box-shadow .3s ease; height:100%;" onmouseover="this.style.boxShadow='0 24px 60px -20px rgba(26,31,58,0.25)'" onmouseout="this.style.boxShadow='none'">
           <div class="has-bg-img" style="height:280px; position:relative;">
-            <img class="bg-img" src="images/amber-fort-jaipur.jpg" alt="Amber Fort above Maota Lake, Jaipur" width="1400" height="1680" loading="lazy" decoding="async">
+            <img class="bg-img" src="images/amber-fort-jaipur.jpg" srcset="images/amber-fort-jaipur-800.jpg 800w, images/amber-fort-jaipur.jpg 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="Amber Fort above Maota Lake, Jaipur" width="1400" height="1680" loading="lazy" decoding="async">
             <div style="position:absolute; top:24px; left:24px; background:var(--terracotta-deep); color:var(--linen); font-family:var(--caps); font-size:11.5px; letter-spacing:0.32em; text-transform:uppercase; padding:8px 14px; font-weight:600;">Sample Journey · IV</div>
           </div>
           <div style="padding:40px 36px;">
@@ -335,7 +339,7 @@
   </div>
 </section>
 
-<section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/udaipur-lake-night.jpg" alt="Udaipur&#x27;s City Palace lit at night across Lake Pichola" loading="lazy" decoding="async" width="1400" height="1050">
+<section class="has-bg-img bleed" style="padding:0;"><img class="bg-img" src="images/udaipur-lake-night.jpg" srcset="images/udaipur-lake-night-800.jpg 800w, images/udaipur-lake-night.jpg 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="Udaipur&#x27;s City Palace lit at night across Lake Pichola" loading="lazy" decoding="async" width="1400" height="1050">
   <div class="container">
     <span class="eyebrow">When You Are Ready</span>
     <h2 style="margin-top:16px; max-width:20ch;">Interested? Ask for a detailed itinerary and price.</h2>
