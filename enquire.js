@@ -63,9 +63,12 @@
     '.tpe-open .tpe-back{opacity:1;pointer-events:auto}' +
     '.tpe-drawer{position:fixed;top:0;right:0;bottom:0;z-index:960;width:min(480px,100vw);background:#FBF8F0;color:#14213D;' +
     'border-left:3px solid #B8924A;box-shadow:-30px 0 80px -30px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .35s ease;' +
-    'overflow-y:auto;-webkit-overflow-scrolling:touch;padding:34px 34px 40px;visibility:hidden}' +
+    'overflow:hidden;display:flex;flex-direction:column;padding:34px 34px 0;visibility:hidden}' +
     '.tpe-open .tpe-drawer{transform:none;visibility:visible}' +
-    '.tpe-x{position:absolute;top:14px;right:16px;background:none;border:0;font-size:30px;line-height:1;color:#2D3654;cursor:pointer;padding:6px 10px}' +
+    'html.tpe-open,html.tpe-open body{overflow:hidden}' +
+    '.tpe-drawer-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}' +
+    '.tpe-drawer-foot{flex:none;padding:12px 0 28px;background:#FBF8F0;border-top:1px solid rgba(184,146,74,.28)}' +
+    '.tpe-x{position:absolute;top:10px;right:10px;background:none;border:0;font-size:30px;line-height:1;color:#2D3654;cursor:pointer;padding:0;min-width:44px;min-height:44px}' +
     '.tpe-x:hover{color:#9E532B}' +
     '.tpe-drawer h2{font-size:25px;line-height:1.2;margin:0 34px 6px 0;color:#14213D}' +
     '.tpe-sub{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;color:#2D3654;font-size:15.5px;margin:0 0 20px}' +
@@ -74,7 +77,7 @@
     '.tpe-drawer .field{margin-bottom:14px}' +
     '.tpe-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}' +
     '.tpe-drawer button.btn{width:100%;cursor:pointer;margin-top:6px;white-space:normal;line-height:1.35}' +
-    '.tpe-more{display:block;width:100%;margin:2px 0 12px;padding:10px 0;background:none;border:0;border-bottom:1px solid rgba(184,146,74,.45);' +
+    '.tpe-more{display:flex;align-items:center;width:100%;margin:2px 0 12px;padding:10px 0;min-height:44px;background:none;border:0;border-bottom:1px solid rgba(184,146,74,.45);' +
     'font:600 12.5px/1.3 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5A20;cursor:pointer;text-align:left}' +
     '.tpe-more:hover,.tpe-more:focus-visible{color:#9E532B;outline:none}' +
     '.tpe-optional[hidden]{display:none}' +
@@ -83,10 +86,12 @@
     '.tpe-tab{top:auto;bottom:0;left:0;right:0;transform:none;writing-mode:horizontal-tb;padding:17px 12px;text-align:center;font-size:13px;box-shadow:0 -10px 30px -12px rgba(10,16,32,.5)}' +
     '.tpe-tab:hover,.tpe-tab:focus-visible{padding-left:12px}' +
     'body.tpe-has-tab{padding-bottom:52px}' +
-    '.tpe-drawer{padding:22px 20px 28px;border-left:0;border-top:3px solid #B8924A}' +
+    '.tpe-drawer{padding:18px 20px 0;border-left:0;border-top:3px solid #B8924A}' +
+    '.tpe-drawer-foot{padding:10px 0 18px}' +
     '.tpe-drawer h2{font-size:22px;margin-bottom:4px}' +
     '.tpe-sub{font-size:14.5px;margin-bottom:14px}' +
     '.tpe-drawer .field{margin-bottom:11px}' +
+    '.tpe-drawer button.btn{min-height:48px}' +
     '}' +
     '@media (max-width:420px){.tpe-two{grid-template-columns:1fr}}' +
     /* Prompts placed between the sections of a page, each opening the form. */
@@ -99,7 +104,7 @@
     'font:600 12.5px/1 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:filter .2s,transform .2s}' +
     '.tpe-ask button:hover,.tpe-ask button:focus-visible{filter:brightness(1.08);transform:translateY(-1px);outline:none}' +
     /* A question written for one part of the page, as a link that opens the form with that question already in it. */
-    '.tpe-link{display:inline-block;margin-top:18px;font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.4;color:#8A6418;' +
+    '.tpe-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-size:16.5px;line-height:1.4;color:#8A6418;' +
     'text-decoration:none;border-bottom:1px solid rgba(184,146,74,.7);padding-bottom:3px;cursor:pointer;transition:color .2s,border-color .2s,letter-spacing .2s}' +
     '.tpe-link:hover,.tpe-link:focus-visible{color:#9E532B;border-color:#9E532B;outline:none}' +
     '.tpe-link.tpe-gold{color:#E3C77E;border-color:rgba(227,199,126,.6)}.tpe-link.tpe-gold:hover,.tpe-link.tpe-gold:focus-visible{color:#FFF1C4;border-color:#FFF1C4}' +
@@ -186,7 +191,25 @@
     try { fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(o) }).catch(function () {}); } catch (e) {}
   }
 
-  var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null, lastAsk = '', meet = '';
+  var drawer, back, tab, form, shownAt = Date.now(), human = 0, lastFocus = null, lastAsk = '', meet = '', lockY = 0;
+  function lockPage() {
+    lockY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add('tpe-open');
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + lockY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  function unlockPage() {
+    document.documentElement.classList.remove('tpe-open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, lockY);
+  }
   var TITLE = IS_RETREAT ? 'Enquire about the retreat' : IS_GROUP ? 'Ask about this tour' : 'Request your itinerary and price';
   var WHEN = IS_RETREAT ? ['Room preference', ''] : IS_GROUP ? ['Departure you prefer', 'Date, or flexible'] : ['When would you travel?', 'e.g. October 2027'];
   var SEND = IS_RETREAT ? 'Send my enquiry →' : IS_GROUP ? 'Send my question →' : 'Request a detailed itinerary with price →';
@@ -208,10 +231,11 @@
     drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true'); drawer.setAttribute('aria-label', TITLE);
     drawer.innerHTML =
       '<button type="button" class="tpe-x" aria-label="Close">×</button>' +
+      '<div class="tpe-drawer-scroll">' +
       '<h2>' + TITLE + '</h2>' +
       '<p class="tpe-sub">Tell us a little. We reply personally within one business day.</p>' +
       '<p class="tpe-for"></p>' +
-      '<form action="https://formsubmit.co/' + TO + '" method="POST">' +
+      '<form id="tpe-form" action="https://formsubmit.co/' + TO + '" method="POST">' +
         '<input type="hidden" name="_subject" value="' + (IS_RETREAT ? 'Renewal Retreat enquiry from travelpals.us' : IS_GROUP ? 'Group tour question from travelpals.us' : 'Private India enquiry from travelpals.us') + '" />' +
         '<input type="hidden" name="_cc" value="' + CC + '" />' +
         '<input type="hidden" name="_template" value="table" />' +
@@ -222,7 +246,7 @@
         /* Spam trap: hidden from people and from browser autofill; filled in by bots. */
         '<div style="display:none;" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" /></div>' +
         '<div class="field"><label for="tpe-name">Your Name</label><input id="tpe-name" type="text" name="Name" placeholder="Full name" autocomplete="name" required /></div>' +
-        '<div class="field"><label for="tpe-email">Email Address</label><input id="tpe-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" required /></div>' +
+        '<div class="field"><label for="tpe-email">Email Address</label><input id="tpe-email" type="email" name="Email" placeholder="you@example.com" autocomplete="email" inputmode="email" required /></div>' +
         (IS_RETREAT
           ? '<div class="field"><label for="tpe-when">Room preference</label><select id="tpe-when" name="Room preference"><option>Twin sharing</option><option>Single occupancy</option><option>Not sure yet</option></select><input type="hidden" name="Travel dates" value="16–25 July 2027" /></div>'
           : '<div class="field"><label for="tpe-when">' + WHEN[0] + '</label><input id="tpe-when" type="text" name="Travel dates" placeholder="' + WHEN[1] + '"' + (IS_GROUP ? '' : ' required') + ' /></div>') +
@@ -236,10 +260,13 @@
           '<div class="field"><label for="tpe-msg">' + (IS_GROUP ? 'Your question' : 'Anything you would love to see or do?') + '</label><textarea id="tpe-msg" name="Message" rows="3" placeholder="' +
             (IS_RETREAT ? 'Availability, rooms, flights to Liberia, dietary needs…' : IS_GROUP ? 'Availability, single rooms, flights, extending your stay…' : 'Palaces, tigers, textiles, food, a special occasion…') + '"></textarea></div>' +
         '</div>' +
-        '<button type="submit" class="btn">' + SEND + '</button>' +
         '<p class="tpe-msg" role="status" style="display:none;margin:12px 0 0;padding:10px 14px;background:#EFE9DB;border-left:2px solid #B8924A;font-size:15px;color:#14213D;"></p>' +
+      '</form>' +
+      '</div>' +
+      '<div class="tpe-drawer-foot">' +
+        '<button type="submit" class="btn" form="tpe-form">' + SEND + '</button>' +
         '<p class="tpe-fine">No obligation. We never share your details.</p>' +
-      '</form>';
+      '</div>';
     form = drawer.querySelector('form');
     drawer.querySelector('.tpe-x').addEventListener('click', close);
     drawer.querySelector('.tpe-more').addEventListener('click', function () {
@@ -265,7 +292,7 @@
       if (tries === 0 && Date.now() - shownAt < 3000) { hold(e); return; }
       /* Browser autofill sometimes fills the hidden trap for a real visitor. If a person has been using the form, empty it and send. */
       if (hp.value) { if (human < 2 && tries === 0) { hold(e); return; } if (human < 2) { e.preventDefault(); return; } hp.value = ''; }
-      var btn = form.querySelector('button.btn');
+      var btn = drawer.querySelector('.tpe-drawer-foot button.btn');
       if (!window.fetch) { btn.textContent = 'Sending your request…'; return; }
       e.preventDefault(); btn.disabled = true; btn.textContent = 'Sending your request…';
       var v = function (n) { var el = form.elements[n]; return el ? String(el.value || '').replace(/\s+/g, ' ').trim() : ''; };
@@ -279,6 +306,7 @@
       }).then(function (j) {
         if (j.repeat) emailCopy(form);
         form.style.display = 'none'; drawer.querySelector('.tpe-for').style.display = 'none';
+        drawer.querySelector('.tpe-drawer-foot').style.display = 'none';
         drawer.querySelector('h2').textContent = 'Thank you';
         drawer.querySelector('.tpe-sub').textContent = 'Your request has reached us. We will reply personally within one business day, and a confirmation is on its way to your inbox.';
       }).catch(function () { form.submit(); });
@@ -316,13 +344,15 @@
     form.elements['Travel dates'].placeholder = meet ? 'e.g. Saturday, 2pm' : WHEN[1];
     var bf = document.getElementById('tpe-budget'); if (bf) bf.closest('.field').style.display = meet ? 'none' : '';
     drawer.querySelector('label[for="tpe-journey"]').textContent = meet ? 'Journey you are curious about' : JLABEL;
-    form.querySelector('button.btn').textContent = meet ? 'Request my fifteen minutes →' : SEND;
+    drawer.querySelector('.tpe-drawer-foot button.btn').textContent = meet ? 'Request my fifteen minutes →' : SEND;
+    drawer.querySelector('.tpe-drawer-foot').style.display = '';
+    form.style.display = '';
     var note = drawer.querySelector('.tpe-for');
     if (meet) { note.innerHTML = 'Meeting at: <b></b>'; note.querySelector('b').textContent = meet; note.style.display = 'block'; journey = ''; }
     if (journey && journey !== 'Help me decide') { note.innerHTML = IS_GROUP ? 'You are asking about: <b></b>.' : 'Your starting point: <b></b>. We will tailor it to you.'; note.querySelector('b').textContent = ALIAS[journey] || journey; note.style.display = 'block'; }
     else note.style.display = 'none';
     lastFocus = document.activeElement;
-    document.documentElement.classList.add('tpe-open');
+    lockPage();
     try {
       if (typeof window.gtag === 'function' && !window['ga-disable-G-3V0J6M56XW']) {
         window.gtag('event', 'enquiry_open', { from_page: PAGE, source: o.source || (o.meet ? 'show_meeting' : 'page') });
@@ -331,7 +361,8 @@
     setTimeout(function () { try { document.getElementById('tpe-name').focus({ preventScroll: true }); } catch (e) {} }, 360);
   }
   function close() {
-    document.documentElement.classList.remove('tpe-open');
+    if (!document.documentElement.classList.contains('tpe-open')) return;
+    unlockPage();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
 
