@@ -158,7 +158,11 @@ var TP_ADS_ID = '';
     else if (/(^|\/)booking\.html/.test(href)) name = 'book_now_click';
     else if (/(^|\/)contact\.html/.test(href)) name = 'enquire_click';
     else if (/(^|\/)evisa\.html/.test(href)) name = 'evisa_click';
-    if (name) track(name, { link_text: (a.textContent || '').trim().slice(0, 80), from_page: page });
+    if (name) {
+      var params = { link_text: (a.textContent || '').trim().slice(0, 80), from_page: page };
+      if (name === 'whatsapp_click') params.link_source = a.classList.contains('tp-wa') ? 'floating_button' : 'in_page';
+      track(name, params);
+    }
   }, true);
   document.addEventListener('click', function (e) {
     var tab = e.target.closest && e.target.closest('.tpe-tab');
