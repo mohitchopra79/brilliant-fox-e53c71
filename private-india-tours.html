@@ -11,8 +11,8 @@
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librebaskerville/v24/kmKnZrc3Hgbbcjq75U4uslyuy4kn0qNZaxMaC82U.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librebaskerville/v24/kmKhZrc3Hgbbcjq75U4uslyuy4kn0qNcWxEQDO-Wyrs.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=optional">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="styles.css?v=51">
 <link rel="preload" as="image" href="images/jal-mahal-jaipur-800.jpg" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/jal-mahal-jaipur.jpg" media="(min-width: 761px)" fetchpriority="high">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -44,7 +44,7 @@
   @font-face {
     font-family: "Source Sans 3 Fallback";
     src: local("Arial"), local("Helvetica"), local("Liberation Sans");
-    size-adjust: 93.3%;
+    size-adjust: 84%;
     ascent-override: 102%;
     descent-override: 40%;
     line-gap-override: 0%;
@@ -81,6 +81,8 @@
   .lp-hero::after { background: linear-gradient(100deg, rgba(20,33,61,0.9) 0%, rgba(20,33,61,0.66) 48%, rgba(20,33,61,0.2) 100%) !important; }
   .lp-hero .container { padding-bottom: 0; }
   .lp-hero-text { max-width: 640px; }
+  /* 19ch changes with the fallback face and rewraps the heading; em keeps the approved wrap. */
+  .lp-hero h1 { max-width: 13.57em !important; }
   .lp-price { margin-top: 22px; padding: 14px 0; border-top: 1px solid rgba(216,194,138,0.45); border-bottom: 1px solid rgba(216,194,138,0.45); font-family: var(--serif); font-size: 19px; color: var(--linen); }
   .lp-price strong { color: var(--gold-soft); font-weight: 400; font-size: 26px; }
   .lp-price > span { display: block; font-family: var(--caps); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(244,240,230,0.75); margin-top: 6px; }

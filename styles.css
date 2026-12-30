@@ -1505,6 +1505,12 @@ a.guide-link .btn-text { margin-top: auto; align-self: flex-start; }
   color: rgba(244,240,230,0.86);
 }
 .ad-proof-office { color: var(--gold-soft); letter-spacing: 0.1em; }
+@media (max-width: 760px) {
+  .lp-hero .ad-trust,
+  .lp-hero .ad-proof,
+  .gt-hero .ad-trust,
+  .gt-hero .ad-proof { padding-right: 68px; }
+}
 .gt-more { margin: 28px auto 0; max-width: 1180px; }
 .gt-more > summary {
   display: flex; align-items: center; justify-content: center; gap: 8px;
