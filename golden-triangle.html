@@ -4,11 +4,57 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>Private Golden Triangle Tour — Delhi, Agra &amp; Jaipur, 6 Nights | Travel Pals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librebaskerville/v24/kmKnZrc3Hgbbcjq75U4uslyuy4kn0qNZaxMaC82U.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librebaskerville/v24/kmKhZrc3Hgbbcjq75U4uslyuy4kn0qNcWxEQDO-Wyrs.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="stylesheet" href="styles.css?v=51">
 <link rel="preload" as="image" href="images/taj-mahal-agra-800.jpg" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/taj-mahal-agra.jpg" media="(min-width: 761px)" fetchpriority="high">
 <style>
+  /* Metric-matched fallbacks so the first paint does not jump when the webfonts arrive. */
+  @font-face {
+    font-family: "Libre Baskerville Fallback";
+    src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+    size-adjust: 128.54%;
+    ascent-override: 97%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Libre Baskerville Fallback";
+    src: local("Georgia Italic"), local("Times New Roman Italic"), local("Liberation Serif Italic");
+    font-style: italic;
+    size-adjust: 114.97%;
+    ascent-override: 97%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+    size-adjust: 84%;
+    ascent-override: 102%;
+    descent-override: 40%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial Bold"), local("Helvetica Bold"), local("Liberation Sans Bold");
+    font-weight: 600 700;
+    size-adjust: 89.2%;
+    ascent-override: 102%;
+    descent-override: 40%;
+    line-gap-override: 0%;
+  }
+  :root {
+    --display: "Libre Baskerville", "Libre Baskerville Fallback", Baskerville, Georgia, serif;
+    --serif: "Libre Baskerville", "Libre Baskerville Fallback", Baskerville, Georgia, serif;
+    --sans: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", Helvetica, Arial, sans-serif;
+    --caps: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
 .gt-hero {
   position: relative;
   min-height: 88vh;
@@ -30,7 +76,7 @@
 .gt-hero .container { position: relative; z-index: 1; }
 .gt-hero .crumb { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 28px; }
 .gt-hero .gt-title { display: inline-block; max-width: 100%; }
-.gt-hero h1 { font-family: var(--display); font-size: clamp(34px, 5.4vw, 76px); line-height: 1.14; color: var(--linen); white-space: nowrap; letter-spacing: -0.015em; margin-bottom: 24px; }
+.gt-hero h1 { font-family: var(--display); font-size: clamp(32px, 4.4vw, 58px); line-height: 1.16; color: var(--linen); white-space: normal; letter-spacing: -0.015em; margin-bottom: 24px; max-width: 18ch; }
 /* Polished gold: light catching the top of each letter, a dark horizon through the middle, warm reflected light below */
 .gt-hero h1 .gold {
   color: #D9B255;
@@ -50,7 +96,7 @@
 .gt-hero .lede { color: rgba(251,247,238,0.9); width: 0; min-width: 100%; max-width: none; font-size: 20px; line-height: 1.6; text-align: justify; text-wrap: wrap; hyphens: none; }
 @media (max-width: 760px) {
   .gt-hero .gt-title { display: block; }
-  .gt-hero h1 { white-space: normal; font-size: clamp(34px, 10.5vw, 48px); }
+  .gt-hero h1 { white-space: normal; font-size: clamp(30px, 8.4vw, 40px); max-width: none; }
   .gt-hero h1 .gold { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .gt-hero h1 em { display: block; }
   .gt-hero .lede { width: auto; min-width: 0; text-align: left; font-size: 18px; }
@@ -63,6 +109,7 @@
 .gt-hero-price { margin-top: 18px; padding: 12px 0; border-top: 1px solid rgba(216,194,138,0.45); border-bottom: 1px solid rgba(216,194,138,0.45); font-family: var(--serif); font-size: 18px; color: var(--linen); }
 .gt-hero-price strong { color: var(--gold-soft); font-weight: 400; font-size: 24px; }
 .gt-hero-price > span { display: block; font-family: var(--caps); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,240,230,0.88); margin-top: 6px; }
+.gt-hero-price .gt-deluxe-link { display: inline-block; margin-top: 10px; font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--linen); border-bottom: 1px solid rgba(216,194,138,0.7); padding-bottom: 2px; }
 @media (max-width: 760px) {
   .gt-hero-price { margin-top: 10px; padding: 8px 0; font-size: 16px; }
   .gt-hero-price strong { font-size: 22px; }
@@ -77,7 +124,10 @@
 
 /* Core itinerary day stack */
 .core-itin { background: var(--linen); padding: 96px 0; }
-.day-stack { max-width: 1180px; margin: 56px auto 0; }
+.itin-summary { list-style: none; max-width: 720px; margin: 40px auto 0; padding: 0; border-top: 1px solid rgba(184,146,74,0.35); }
+.itin-summary li { display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(184,146,74,0.28); font-family: var(--display); font-size: 20px; color: var(--ink); }
+.itin-summary span { font-family: var(--caps); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; align-self: center; }
+.day-stack { max-width: 1180px; margin: 28px auto 0; }
 .day-card { background: var(--ivory); padding: 0 0 0 48px; margin-bottom: 4px; display: grid; grid-template-columns: 140px 1fr 340px; gap: 40px; align-items: stretch; border-left: 2px solid var(--terracotta-deep); }
 .day-card > div { padding: 40px 0; }
 .day-photo { margin: 0; position: relative; min-height: 240px; overflow: hidden; }
@@ -204,15 +254,11 @@
 .season-head { padding: 0 0 14px; font-family: var(--caps); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); border-bottom: 1px solid var(--gold); }
 .season-note { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.55; color: rgba(251,247,238,0.78); }
 .tier-box.deluxe .season-note { color: var(--ink-soft); }
-.show-prices { margin: 22px 0 0; padding: 0; list-style: none; }
-.show-prices li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(184,146,74,0.28); font-size: 16px; color: var(--ink-soft); }
-.show-prices b { font-family: var(--display); font-weight: 400; color: var(--ink); }
 .season { padding: 22px 0; border-bottom: 1px solid rgba(212,184,150,0.28); }
 .season .lbl { display: block; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 6px; }
 .season .when { display: block; font-family: var(--display); font-size: 20px; color: var(--linen); line-height: 1.3; white-space: nowrap; }
 .season .k { display: none; font-family: var(--caps); font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--linen-2); margin-bottom: 6px; }
 .season .amt { display: block; font-family: var(--display); font-size: 30px; color: var(--linen); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
-.season .show-price .k, .season .show-price .amt { color: var(--gold); }
 .season-foot { margin: 16px 0 0; text-align: left; font-family: var(--serif); font-style: italic; font-size: 14.5px; color: rgba(251,247,238,0.72); }
 .tier-box .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
 .tier-box .btn:not(.btn-ghost) { background: var(--gold); border-color: var(--gold); color: var(--ink); }
@@ -231,20 +277,9 @@
 .tier-box.deluxe .season { border-bottom-color: var(--ivory-2); }
 .tier-box.deluxe .season .lbl, .tier-box.deluxe .season .k { color: var(--ink-soft); }
 .tier-box.deluxe .season .when, .tier-box.deluxe .season .amt { color: var(--ink); }
-.tier-box.deluxe .season .show-price .k, .tier-box.deluxe .season .show-price .amt { color: var(--gold-deep); }
 .tier-box.deluxe .season-foot { color: var(--ink-soft); }
 .tier-box.deluxe .btn-ghost { color: var(--ink); border-color: var(--ink); }
-.show-offer { margin-top: 32px; background: var(--linen); border: 1px solid var(--gold); padding: 56px 56px 52px; text-align: center; }
-.show-offer .eyebrow { color: var(--gold-deep); }
-.show-offer h3 { font-family: var(--display); font-size: 32px; color: var(--ink); margin: 14px 0 0; line-height: 1.2; }
-.show-offer h3::after { content: ""; display: block; width: 48px; height: 1px; background: var(--gold); margin: 22px auto; }
-.show-offer > p { color: var(--ink-soft); font-size: 17px; line-height: 1.75; max-width: 64ch; margin: 0 auto; }
-.show-steps { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: st; }
-.show-steps li { counter-increment: st; border-top: 1px solid var(--gold); padding-top: 20px; }
-.show-steps li::before { content: "0" counter(st); display: block; font-family: var(--display); font-size: 22px; color: var(--gold-deep); margin-bottom: 10px; }
-.show-steps li strong { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--ink); margin-bottom: 6px; }
-.show-steps li span { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-.show-offer .actions { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.price-promise { margin: 36px auto 0; max-width: 36ch; text-align: center; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.45; color: var(--ink); }
 @media (max-width: 860px) {
   .tier-switch button { padding: 16px 26px; flex: 1; }
   .tier-box { padding: 44px 26px 36px; }
@@ -257,10 +292,8 @@
   .season .k { display: block; }
   .season .amt { font-size: 26px; }
   .season .when { white-space: normal; }
-  .show-offer { padding: 36px 26px; }
-  .show-steps { grid-template-columns: 1fr 1fr; }
+  .price-promise { font-size: 19px; padding: 0 8px; }
 }
-@media (max-width: 480px) { .show-steps { grid-template-columns: 1fr; } }
 
 .tier-hotels.with-photos > div { padding: 0 0 22px; }
 .tier-hotels .th-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 22px; background: #0d1830; cursor: pointer; }
@@ -434,11 +467,13 @@
   <div class="container">
     <div class="crumb">Private Journeys · <span class="nowrap">Delhi · Agra · Jaipur</span></div>
     <div class="gt-title">
-    <h1><span class="gold">The Golden Triangle,</span> <em>privately.</em></h1>
+    <h1><span class="gold">The Taj Mahal at sunrise,</span> <em>and the Golden Triangle, privately.</em></h1>
     <p class="lede"><span class="ad-lede-full">India's most-loved itinerary, refined over thirty years and arranged for you alone. Six nights across Delhi, the capital since the British Raj, Mughal Agra and Rajput Jaipur, two in each, with your own car, driver and guides, on whatever dates you choose.</span><span class="ad-lede-short">Six nights across Delhi, Agra and Jaipur, with your own car, driver and guides, on the dates you choose.</span></p>
     </div>
-    <div class="gt-hero-price">From <strong>US$1,823</strong> per person
-      <span>6 nights · twin sharing · <span class="nowrap">Deluxe or Luxury</span></span>
+    <div class="gt-hero-price">Luxury with Oberoi from <strong>US$2,493</strong> per person
+      <span>Summer 2027 starting price · Apr 16 – Sep 30, 2027</span>
+      <span>6 nights · twin sharing</span>
+      <a class="gt-deluxe-link" href="#price">Deluxe hotels and prices</a>
     </div>
     <div class="ad-hero-actions">
       <a href="#" class="btn ad-hero-cta" data-enquire="Golden Triangle: Delhi, Agra, Jaipur">Get my itinerary &amp; price</a>
@@ -446,6 +481,11 @@
       <a class="ad-hero-link" href="tel:+15875865189">Call +1 587 586 5189</a>
     </div>
     <p class="ad-trust"><span>5.0 on TripAdvisor (42 reviews)</span><span>National Tourism Award</span><span>Oberoi &amp; Taj stays</span></p>
+    <aside class="ad-proof">
+      <blockquote>“Our guide was second to none! The personal attention from him and the agency made the experience so very special.”</blockquote>
+      <p class="ad-proof-attr">Kay H · TripAdvisor · November 2026</p>
+      <p class="ad-proof-office">US office in Phoenix · Reply within one business day</p>
+    </aside>
     <div class="meta">
       <div><span class="k">Journey</span><span class="v">6 N / 7 D</span></div>
       <div><span class="k">Stays</span><span class="v">2 nights in each city</span></div>
@@ -586,6 +626,17 @@
       <p class="lede">Delhi for the Old &amp; New, Agra for the Taj at dawn, Jaipur for the Pink City and Amber Fort. Every day below can be moved, lengthened or slowed to suit you.</p>
     </div>
 
+    <ol class="itin-summary">
+      <li><span>Day 01</span> Arrive Delhi</li>
+      <li><span>Day 02</span> Delhi · Old &amp; New</li>
+      <li><span>Day 03</span> Delhi to Agra by train</li>
+      <li><span>Day 04</span> Agra · the Taj at dawn</li>
+      <li><span>Day 05</span> Agra to Jaipur, via Fatehpur Sikri</li>
+      <li><span>Day 06</span> Jaipur · the Pink City</li>
+      <li><span>Day 07</span> Jaipur to Delhi and departure</li>
+    </ol>
+    <details class="gt-more">
+      <summary><span class="gt-more-closed">Read more</span><span class="gt-more-open">Read less</span> · day-by-day itinerary</summary>
     <div class="day-stack">
       <div class="day-card">
         <div><div class="day-num">Day 01</div><div class="day-where">Arrive Delhi</div></div>
@@ -648,6 +699,7 @@
         <figure class="day-photo"><img src="images/jal-mahal-jaipur.jpg" srcset="images/jal-mahal-jaipur-800.jpg 800w, images/jal-mahal-jaipur.jpg 1600w" sizes="(max-width: 800px) 100vw, 340px" alt="Jal Mahal, the water palace on Man Sagar Lake, Jaipur" loading="lazy" decoding="async" width="1600" height="1066"><figcaption>Jal Mahal, Jaipur</figcaption></figure>
       </div>
     </div>
+    </details>
   </div>
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
@@ -715,12 +767,10 @@
             <div role="cell"><span class="lbl">Season 2027 – 28</span><span class="when">Oct 1, 2027 – Mar 31, 2028</span></div>
             <div role="cell"><span class="k">Starting from</span><span class="amt">$4,709</span></div>
           </div>
-          <p class="season-foot">Per person, on double sharing. These are the prices for a journey booked with us online or by phone.</p>
-          <p class="season-note">A lower travel-show price is offered only to guests who meet us in person at one of our travel-show booths. It is not available when you enquire from this page. <a href="#show-offer" style="color:inherit; border-bottom:1px solid currentColor;">How the show price works</a></p>
+          <p class="season-foot">Per person, on double sharing.</p>
         </div>
         <div class="actions">
           <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Luxury%20category." class="btn">Request a Luxury Quote</a>
-          <a href="#show-offer" class="btn btn-ghost">Travel show price, explained</a>
         </div>
       </div>
     </div>
@@ -751,41 +801,15 @@
             <div role="cell"><span class="lbl">Season 2027 – 28</span><span class="when">Oct 1, 2027 – Mar 31, 2028</span></div>
             <div role="cell"><span class="k">Starting from</span><span class="amt">$2,266</span></div>
           </div>
-          <p class="season-foot">Per person, on double sharing. These are the prices for a journey booked with us online or by phone.</p>
-          <p class="season-note">A lower travel-show price is offered only to guests who meet us in person at one of our travel-show booths. It is not available when you enquire from this page. <a href="#show-offer" style="color:inherit; border-bottom:1px solid currentColor;">How the show price works</a></p>
+          <p class="season-foot">Per person, on double sharing.</p>
         </div>
         <div class="actions">
           <a href="contact.html?interest=gt&amp;brief=Golden%20Triangle%2C%20Deluxe%20category." class="btn">Request a Deluxe Quote</a>
-          <a href="#show-offer" class="btn btn-ghost">Travel show price, explained</a>
         </div>
       </div>
     </div>
 
-    <div class="tier-panel" style="margin-top:0;">
-      <div class="show-offer" id="show-offer">
-        <span class="eyebrow">The Travel Show Price</span>
-        <h3>Meet us in person, and travel for less.</h3>
-        <p>We keep our best price for travellers we have met. The figures on this page are the prices for a journey arranged online or by phone. Come to our booth at one of the travel shows and the same journey is yours at the travel show price, in either category and in every season. That show price is reserved for guests who meet us in person; it is not offered through this website.</p>
-        <ul class="show-prices">
-          <li><span>Luxury · Season 2026–27</span><b>$3,197</b></li>
-          <li><span>Luxury · Summer 2027</span><b>$1,919</b></li>
-          <li><span>Luxury · Season 2027–28</span><b>$3,625</b></li>
-          <li><span>Deluxe · Season 2026–27</span><b>$1,369</b></li>
-          <li><span>Deluxe · Summer 2027</span><b>$1,072</b></li>
-          <li><span>Deluxe · Season 2027–28</span><b>$1,515</b></li>
-        </ul>
-        <p>Per person, on double sharing, and only when a deposit is placed after we have met at the show.</p>
-        <ol class="show-steps">
-          <li><strong>Meet us at the show</strong><span>Find the Travel Pals booth in your city and say namaste.</span></li>
-          <li><strong>Understand the tour</strong><span>We walk you through the journey, day by day and hotel by hotel.</span></li>
-          <li><strong>Tell us your interests</strong><span>Your dates, your pace, and anything you would like added.</span></li>
-          <li><strong>Register with a deposit</strong><span>We put your journey together, and your deposit secures the show price.</span></li>
-        </ol>
-        <div class="actions">
-          <a href="travel-shows.html" class="btn">See Where to Meet Us</a>
-        </div>
-      </div>
-    </div>
+    <p class="price-promise">The price we quote is the price you pay.</p>
 
     <p style="text-align:center; max-width:62ch; margin:40px auto 0; font-size:15px; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Prices are in USD, per person on double sharing, for a minimum of two travelling together. Extensions are priced individually; see the section below.</p>
   </div>
@@ -884,7 +908,7 @@ var HOTEL_SLIDES = {
       </div>
     </div>
     <p class="tpe-link-row" style="margin:30px 0 6px;"><a href="#" class="tpe-link" data-enquire data-ask="Is this included in the price? ">Wondering whether something is covered? Ask before you decide →</a></p>
-    <p class="no-fees"><span>No hidden fees or supplement costs</span><em>The price we quote is the price you pay.</em></p>
+    <p class="no-fees"><span>No hidden fees or supplement costs</span></p>
   </div>
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
@@ -901,6 +925,8 @@ var HOTEL_SLIDES = {
       <p class="lede">These hours do the same for your journey. Step out of the monuments and into everyday India, as a guest of the people who live it, and the taste of the country will last long after you are home.</p>
     </div>
 
+    <details class="gt-more gt-more-dark">
+      <summary><span class="gt-more-closed">Read more</span><span class="gt-more-open">Read less</span> · local experiences</summary>
     <div class="gthl-grid">
       <article class="gthl-card">
         <figure class="ph"><img src="images/hl-village.jpg" alt="A village woman carrying her child, with women in bright veils behind her" loading="lazy" decoding="async" width="600" height="400"></figure>
@@ -946,6 +972,7 @@ var HOTEL_SLIDES = {
     </div>
 
     <p class="gthl-foot">Each is private to your party and arranged by us, at your pace.</p>
+    </details>
   </div>
 </section>
 
@@ -959,8 +986,9 @@ var HOTEL_SLIDES = {
       <p class="lede">Eleven extensions, designed to slot before or after the triangle. Add as many as your time allows; up to 21 nights in all.</p>
     </div>
 
-    <button type="button" class="gt-fold-toggle" aria-expanded="false" aria-controls="gt-ext-grid">Show 11 optional extensions</button>
-    <div class="ext-grid gt-fold-body" id="gt-ext-grid">
+    <details class="gt-more">
+      <summary><span class="gt-more-closed">Read more</span><span class="gt-more-open">Read less</span> · 11 optional extensions</summary>
+    <div class="ext-grid" id="gt-ext-grid">
 
       <div class="ext-card">
         <div class="has-bg-img ext-img"><img class="bg-img" src="images/varanasi-ghats.jpg" srcset="images/varanasi-ghats-800.jpg 800w, images/varanasi-ghats.jpg 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="Boats moored below the temples on the ghats of Varanasi" loading="lazy" decoding="async" width="1400" height="1050">
@@ -1150,6 +1178,7 @@ var HOTEL_SLIDES = {
     </div>
 
     <p style="text-align:center; max-width:60ch; margin:48px auto 0; color:var(--ink-soft); font-style:italic; font-family:var(--serif);">Mix and match. Common combinations include Triangle + Varanasi + Udaipur (10 nights), or the full sweep of Triangle + Ranthambore + Udaipur + Varanasi (12 nights).</p>
+    </details>
   </div>
 </section>
 <div class="section-divider"><span class="ornament"><span class="dot"></span><span class="stroke"></span><span class="dot center"></span><span class="stroke"></span><span class="dot"></span></span></div>
@@ -1181,8 +1210,9 @@ var HOTEL_SLIDES = {
       <span>More Private Journeys</span>
       <h2>A few other ways of exploring the Indian subcontinent.</h2>
     </div>
-    <button type="button" class="gt-fold-toggle" aria-expanded="false" aria-controls="gt-others-grid">Show other private journeys</button>
-    <div class="tp-others-grid gt-fold-body" id="gt-others-grid">
+    <details class="gt-more">
+      <summary><span class="gt-more-closed">Read more</span><span class="gt-more-open">Read less</span> · other private journeys</summary>
+    <div class="tp-others-grid" id="gt-others-grid">
       <a href="private-exotic-luxury.html" class="tp-other">
         <img src="images/udaipur-lake-night.jpg" srcset="images/udaipur-lake-night-800.jpg 800w, images/udaipur-lake-night.jpg 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="Udaipur's City Palace lit at night across Lake Pichola" loading="lazy" decoding="async" width="1400" height="1050">
         <div class="tp-other-body">
@@ -1244,6 +1274,7 @@ var HOTEL_SLIDES = {
         </div>
       </a>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1271,17 +1302,22 @@ var HOTEL_SLIDES = {
       <span class="eyebrow">Before You Go</span>
       <h2 style="margin-top:16px;">Reading for this journey.</h2>
     </div>
+    <details class="gt-more">
+      <summary><span class="gt-more-closed">Read more</span><span class="gt-more-open">Read less</span> · travel guides</summary>
     <div class="highlights">
       <a class="highlight guide-link" href="golden-triangle-itinerary.html"><span class="num">India travel guide</span><h4>Golden Triangle Itinerary</h4><p>Delhi, Agra and Jaipur day by day: how many days you need, the best order, and extension ideas.</p><span class="btn-text">Read the guide →</span></a>
       <a class="highlight guide-link" href="best-time-to-visit-rajasthan.html"><span class="num">India travel guide</span><h4>Best Time to Visit Rajasthan</h4><p>Month-by-month weather, the cool October–March season, and when the great fairs and festivals fall.</p><span class="btn-text">Read the guide →</span></a>
       <a class="highlight guide-link" href="india-visa-for-tourists.html"><span class="num">India travel guide</span><h4>India Tourist e-Visa Guide</h4><p>Who can apply, the online steps, validity and cost, and the mistakes to avoid.</p><span class="btn-text">Read the guide →</span></a>
     </div>
     <p style="text-align:center; margin-top:36px;"><a href="guides.html" class="btn-text">All India travel guides →</a></p>
+    </details>
   </div>
 </section>
 <!-- evisa-cta -->
 <section class="evisa-band">
   <div class="container">
+    <details class="gt-more">
+      <summary><span class="gt-more-closed">Read more</span><span class="gt-more-open">Read less</span> · Indian e-Visa</summary>
     <div class="evisa-card">
       <div class="evisa-main">
         <span class="eyebrow">Before You Travel</span>
@@ -1296,6 +1332,7 @@ var HOTEL_SLIDES = {
         <a class="evisa-link" href="https://airsuvidha.civilaviation.gov.in/" target="_blank" rel="noopener">Open the official portal →</a>
       </aside>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1326,18 +1363,6 @@ var HOTEL_SLIDES = {
     links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   }
-  document.querySelectorAll('.gt-fold-toggle').forEach(function (toggle) {
-    var panel = document.getElementById(toggle.getAttribute('aria-controls'));
-    if (!panel) return;
-    toggle.addEventListener('click', function () {
-      var open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      panel.classList.toggle('is-open', open);
-      toggle.textContent = open
-        ? (panel.id === 'gt-ext-grid' ? 'Hide optional extensions' : 'Hide other private journeys')
-        : (panel.id === 'gt-ext-grid' ? 'Show 11 optional extensions' : 'Show other private journeys');
-    });
-  });
 })();
 </script>
 </body>
