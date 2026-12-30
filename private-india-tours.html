@@ -6,8 +6,13 @@
 <title>Private Luxury India Tours — Tailor-Made by Travel Pals</title>
 <meta name="robots" content="noindex, follow" />
 <meta name="description" content="Private luxury journeys through India, designed around you by a family of India specialists since 1994. Your own car, driver and guides. From US$2,195 per person." />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librebaskerville/v24/kmKnZrc3Hgbbcjq75U4uslyuy4kn0qNZaxMaC82U.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/librebaskerville/v24/kmKhZrc3Hgbbcjq75U4uslyuy4kn0qNcWxEQDO-Wyrs.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=optional">
+<link rel="stylesheet" href="styles.css?v=50">
 <link rel="preload" as="image" href="images/jal-mahal-jaipur-800.jpg" media="(max-width: 760px)" fetchpriority="high">
 <link rel="preload" as="image" href="images/jal-mahal-jaipur.jpg" media="(min-width: 761px)" fetchpriority="high">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -18,8 +23,57 @@
 <script src="whatsapp.js?v=2" defer></script>
 <script src="enquire.js?v=20" defer></script>
 <style>
+  /* Metric-matched fallbacks so the first paint does not jump when the webfonts arrive. */
+  @font-face {
+    font-family: "Libre Baskerville Fallback";
+    src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+    size-adjust: 128.54%;
+    ascent-override: 97%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Libre Baskerville Fallback";
+    src: local("Georgia Italic"), local("Times New Roman Italic"), local("Liberation Serif Italic");
+    font-style: italic;
+    size-adjust: 114.97%;
+    ascent-override: 97%;
+    descent-override: 27%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+    size-adjust: 93.3%;
+    ascent-override: 102%;
+    descent-override: 40%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: "Source Sans 3 Fallback";
+    src: local("Arial Bold"), local("Helvetica Bold"), local("Liberation Sans Bold");
+    font-weight: 600 700;
+    size-adjust: 89.2%;
+    ascent-override: 102%;
+    descent-override: 40%;
+    line-gap-override: 0%;
+  }
+  :root {
+    --display: "Libre Baskerville", "Libre Baskerville Fallback", Baskerville, Georgia, serif;
+    --serif: "Libre Baskerville", "Libre Baskerville Fallback", Baskerville, Georgia, serif;
+    --sans: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", Helvetica, Arial, sans-serif;
+    --caps: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
   /* Landing-page-only styles. Everything else comes from styles.css; the enquiry form lives in enquire.js. */
   .lp-nav .nav-inner { justify-content: space-between; }
+  .lp-kicker {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.3;
+    color: var(--linen-2);
+    margin: 0 0 12px;
+  }
   .lp-nav-right { display: flex; align-items: center; gap: 22px; }
   .lp-phone { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.14em; color: var(--ink); text-decoration: none; white-space: nowrap; }
   .lp-phone:hover { color: var(--terracotta-deep); }
@@ -57,6 +111,7 @@
   @media (max-width: 760px) {
     .lp-hero::after { background: linear-gradient(180deg, rgba(20,33,61,0.78) 0%, rgba(20,33,61,0.8) 48%, rgba(20,33,61,0.9) 100%) !important; }
     .lp-price span { letter-spacing: 0.12em; }
+    .lp-kicker { font-size: 17px; margin-bottom: 8px; }
   }
 </style>
 </head>
@@ -76,6 +131,7 @@
   <div class="container">
     <div class="lp-hero-text">
       <div class="crumb">Private · Tailor-Made · Luxury</div>
+      <p class="lp-kicker">You tell us. We design it.</p>
       <h1 style="max-width:19ch; font-size:clamp(36px, 4vw, 54px); line-height:1.12;">A journey through India, shaped <em style="font-family:var(--serif); font-style:italic; color:var(--linen-2); font-weight:400;">entirely around you.</em></h1>
       <p class="lede" style="color:rgba(251,247,238,0.92); margin-top:16px; max-width:52ch;"><span class="ad-lede-full">Your own car, driver and expert guides. India's finest palace hotels. An itinerary no one else has travelled, designed by a family that has welcomed guests to India since 1994.</span><span class="ad-lede-short">Your own car, driver and guides, with palace hotels and an itinerary shaped around you.</span></p>
       <div class="lp-price">Private journeys from <strong>US$2,195</strong> per person
@@ -87,6 +143,11 @@
         <a class="ad-hero-link" href="tel:+15875865189">Call +1 587 586 5189</a>
       </div>
       <p class="ad-trust"><span>5.0 on TripAdvisor (42 reviews)</span><span>National Tourism Award</span><span>Oberoi &amp; Taj stays</span></p>
+      <aside class="ad-proof">
+        <blockquote>“Our guide was second to none! The personal attention from him and the agency made the experience so very special.”</blockquote>
+        <p class="ad-proof-attr">Kay H · TripAdvisor · November 2026</p>
+        <p class="ad-proof-office">US office in Phoenix · Reply within one business day</p>
+      </aside>
     </div>
   </div>
 </section>
